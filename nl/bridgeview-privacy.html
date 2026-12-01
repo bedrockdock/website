@@ -1,0 +1,336 @@
+<!doctype html>
+<!-- Gemaakt door tools/build-nl.js uit ../bridgeview-privacy.html. Niet hier aanpassen. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161D23">
+<title>Privacyverklaring Bridgeview | BedrockDock</title>
+<meta name="description" content="Wat Bridgeview bewaart, waar het blijft en wat het verstuurt. Kort gezegd: er gaat niets naar BedrockDock. Geen account, geen telemetrie, geen tracking.">
+<link rel="canonical" href="https://bedrockdock.com/nl/bridgeview-privacy.html">
+<link rel="alternate" hreflang="en" href="https://bedrockdock.com/bridgeview-privacy.html">
+<link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/bridgeview-privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/bridgeview-privacy.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3.26 -3.26 46.52 46.52'%3E%3Crect x='-3.26' y='-3.26' width='46.52' height='46.52' rx='10.2' fill='%230B3C49'/%3E%3Cpath d='M3,5 L37,5 L35.31,14 L4.69,14 Z' fill='%232FA4B5'/%3E%3Cpath d='M4.69,14 L35.31,14 L34,21 L6,21 Z' fill='%2313808E'/%3E%3Ccircle cx='31.2' cy='10.2' r='2.2' fill='%23F2A31B'/%3E%3Cpath d='M3,5 L37,5 L34,21 L6,21 Z M14.33,5 L15.33,21 M25.67,5 L24.67,21' fill='none' stroke='%23C9E0E4' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M20,21.5 V39.5 M11,30.5 H29 M13.64,24.14 L26.36,36.86 M26.36,24.14 L13.64,36.86' fill='none' stroke='%23F2A31B' stroke-width='1.7' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='30.5' r='6.5' fill='none' stroke='%23F2A31B' stroke-width='2.2'/%3E%3Ccircle cx='20' cy='30.5' r='2' fill='%23F2A31B'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BedrockDock">
+<meta property="og:url" content="https://bedrockdock.com/nl/bridgeview-privacy.html">
+<meta property="og:title" content="Privacyverklaring Bridgeview | BedrockDock">
+<meta property="og:description" content="Wat Bridgeview bewaart, waar het blijft en wat het verstuurt. Kort gezegd: er gaat niets naar BedrockDock. Geen account, geen telemetrie, geen tracking.">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --l0: #161D23;
+  --l1: #1B242B;
+  --l2: #212C34;
+  --l3: #28353E;
+  --line: #3A4A55;
+  --text: #E8ECEE;
+  --muted: #9FACB4;
+  --stone: #6B7983;
+  --accent: #E8590C;
+  --accent-text: #FF7A33;
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --wrap: 1180px;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px); color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--l0);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.1875rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.025em; line-height: 1.12; }
+p { margin: 0; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: rgba(22, 29, 35, .86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(58, 74, 85, .55);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.03em; }
+.brand b { font-weight: 700; }
+.brand span { font-weight: 500; color: var(--accent-text); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.lang { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang button {
+  font-family: var(--display); font-weight: 700; font-size: .82rem; letter-spacing: .02em;
+  color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: #161D23; }
+
+/* ---------- Pagina ---------- */
+.page { padding: clamp(40px, 7vw, 88px) 0 clamp(72px, 10vw, 120px); }
+.crumb { font-family: var(--display); font-size: .95rem; font-weight: 500; color: var(--muted); text-decoration: none; display: inline-flex; gap: 8px; margin-bottom: 28px; }
+.crumb:hover { color: var(--text); }
+.eyebrow { font-family: var(--display); font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 16px; }
+h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; max-width: 16ch; }
+.updated { margin-top: 18px; font-family: var(--display); font-size: .95rem; color: var(--stone); }
+
+.summary {
+  margin-top: clamp(36px, 5vw, 56px); max-width: 760px;
+  background: var(--l3); border: 1px solid var(--accent); border-radius: 18px; padding: clamp(24px, 4vw, 36px);
+}
+.summary p { font-family: var(--display); font-weight: 500; font-size: clamp(1.2rem, 2.2vw, 1.5rem); letter-spacing: -0.015em; line-height: 1.35; }
+.summary ul { margin: 18px 0 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 6px; }
+.summary li::marker { color: var(--accent-text); }
+
+.doc { max-width: 760px; margin-top: clamp(48px, 7vw, 80px); display: grid; gap: clamp(40px, 5vw, 56px); }
+.doc section { display: grid; gap: 14px; }
+.doc h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 700; }
+.doc p { color: var(--muted); }
+.doc ul { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 8px; }
+.doc li::marker { color: var(--accent-text); }
+.doc li strong { color: var(--text); font-weight: 500; }
+.doc a { color: var(--accent-text); text-underline-offset: 3px; }
+.doc code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: .85em; color: var(--text); background: var(--l2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; word-break: break-all; }
+.contact { font-family: var(--display); font-weight: 500; }
+
+/* Footer = bedrock */
+footer { background: #34444F; padding: 44px 0 48px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+footer p { color: #C2CCD2; font-size: 1rem; }
+footer .brand { font-size: 1.25rem; }
+footer .brand span { color: #FF8A4D; }
+
+@media (max-width: 520px) { body { font-size: 1.125rem; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, naar de homepage">
+      <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="0" y="80" width="120" height="36" rx="6" fill="#6B7983"/>
+        <rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/>
+        <rect x="28" y="4" width="64" height="34" rx="6" fill="#E8590C"/>
+      </svg>
+      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
+    </a>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Taal / Language" data-alt="../bridgeview-privacy.html">
+        <button type="button" data-lang="nl" aria-pressed="true">NL</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <a class="crumb" href="bridgeview.html" data-i18n="crumb">← Bridgeview</a>
+    <p class="eyebrow" data-i18n="eyebrow">Privacy</p>
+    <h1 data-i18n="h1">Privacyverklaring Bridgeview</h1>
+    <p class="updated" data-i18n="updated">Laatst bijgewerkt: 1 december 2026</p>
+
+    <div class="summary">
+      <p data-i18n="sum.p">Bridgeview stuurt niets naar BedrockDock. Je verbindingen blijven op je computer, of in de database die je organisatie kiest.</p>
+      <ul>
+        <li data-i18n="sum.a">Geen account bij ons, geen telemetrie, geen statistieken, geen crashrapporten.</li>
+        <li data-i18n="sum.b">Geen wachtwoorden in de lijst met verbindingen.</li>
+        <li data-i18n="sum.c">We zien alleen wat je ons zelf stuurt, zoals een e-mail of een licentieaanvraag.</li>
+      </ul>
+    </div>
+
+    <div class="doc">
+      <section>
+        <h2 data-i18n="who.h">Wie we zijn</h2>
+        <p data-i18n="who.p">Bridgeview is gemaakt door BedrockDock. Deze verklaring geldt voor de Bridgeview-app voor Windows, zowel de versie uit onze installer als die uit de Microsoft Store, en voor de licentieaanvraag op onze website.</p>
+        <p data-i18n="who.kvk">BedrockDock staat ingeschreven bij de Kamer van Koophandel onder nummer 42216279.</p>
+        <p><span data-i18n="who.q">Vragen over privacy:</span> <a class="contact" href="mailto:info@bedrockdock.com">info@bedrockdock.com</a></p>
+      </section>
+
+      <section>
+        <h2 data-i18n="local.h">Wat Bridgeview op je computer bewaart</h2>
+        <p data-i18n="local.p">Bridgeview bewaart zijn gegevens in je Windows-gebruikersprofiel. Daar blijven ze, en wij kunnen ze niet zien.</p>
+        <ul>
+          <li data-i18n="local.a">Je instellingen, zoals thema, taal en hoe sessies zich gedragen.</li>
+          <li data-i18n="local.b">Je opgeslagen verbindingen: servernamen en adressen, mappen en de gebruikersnaam waarmee je inlogt. Nooit wachtwoorden.</li>
+          <li data-i18n="local.c">Je licentiesleutel, als je die hebt ingevoerd. Daarin staan de naam van je organisatie, het aantal gebruikers en de einddatum.</li>
+          <li data-i18n="local.d">De SSH-hostsleutels van servers die je vertrouwt, zodat Bridgeview je waarschuwt als er een verandert.</li>
+        </ul>
+        <p data-i18n="local.pw">Laat je een wachtwoord onthouden, dan bewaart Windows het in Windows Referentiebeheer, beschermd door je Windows-account. Gebruik je 1Password, dan vraagt Bridgeview het wachtwoord aan 1Password op het moment dat je verbindt en bewaart het niet. Bridgeview heeft geen eigen kluis.</p>
+        <p data-i18n="local.del">Je kunt deze gegevens altijd verwijderen: verwijder Bridgeview en de Bridgeview-mappen in je AppData-map.</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="shared.h">Een gedeelde database voor je team</h2>
+        <p data-i18n="shared.p">Je organisatie kan een team één lijst met verbindingen laten delen, in een database op een netwerkshare, SQL Server of PostgreSQL. Je organisatie kiest en beheert die database. BedrockDock kan er niet bij. Naast de verbindingen staat erin:</p>
+        <ul>
+          <li data-i18n="shared.a">Wie welke verbinding op dit moment open heeft: Windows-gebruikersnaam, computernaam en het account op de server. Daarmee zien collega’s het blauwe bolletje. Het verdwijnt als je Bridgeview sluit, of na 45 seconden zonder teken van leven.</li>
+          <li data-i18n="shared.b">Wie een licentieplaats gebruikt: Windows-gebruikersnaam, computernaam en wanneer Bridgeview de database voor het laatst opende. Een plaats die 30 dagen niet gebruikt wordt, komt weer vrij.</li>
+          <li data-i18n="shared.c">De licentiesleutel, zodat één beheerder hem voor het hele team invoert.</li>
+        </ul>
+        <p data-i18n="shared.ctl">Voor deze gegevens is je organisatie verantwoordelijk, niet BedrockDock. Vragen erover stel je aan je eigen IT-afdeling.</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="net.h">Waar Bridgeview verbinding mee maakt</h2>
+        <ul>
+          <li data-i18n="net.a">Je eigen servers, via RDP en SSH. Bridgeview verbindt daar rechtstreeks mee, niet via ons.</li>
+          <li data-i18n="net.b">De versie uit onze installer kijkt elke zes uur of er een update is, door een lijst met versies te downloaden van onze releasepagina op GitHub. GitHub ziet daarbij je IP-adres, zoals bij elke download. Je kunt dit uitzetten in de instellingen, of je organisatie zet het uit met een beleid.</li>
+          <li data-i18n="net.c">De versie uit de Microsoft Store zoekt zelf niet naar updates: dat doet de Microsoft Store, onder de privacyverklaring van Microsoft.</li>
+          <li data-i18n="net.d">Links in de app, zoals die om een licentie aan te vragen, openen in je eigen browser.</li>
+        </ul>
+        <p data-i18n="net.e">Dat is alles. De licentiesleutel wordt op je computer gecontroleerd, zonder contact met ons.</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="contact.h">Als je contact met ons opneemt</h2>
+        <ul>
+          <li data-i18n="contact.a">Probleem melden, in de instellingen van de app, opent je eigen e-mailprogramma met een bericht aan ons. Daarin staan je beschrijving, het e-mailadres dat je invulde, de versie van Bridgeview en de versie van Windows. Er gaat niets weg tot je zelf op Verzenden drukt.</li>
+          <li data-i18n="contact.b">De licentieaanvraag op onze website opent ook je eigen e-mailprogramma, met je naam, zakelijk e-mailadres, organisatie en aantal beheerders.</li>
+        </ul>
+        <p data-i18n="contact.use">We gebruiken deze gegevens alleen om je te antwoorden, en om je licentie uit te geven en te beheren. We delen ze met niemand en gebruiken ze niet voor marketing. E-mails bewaren we zolang we ze nodig hebben voor je vraag of licentie, facturen en licentiegegevens zo lang als de wet voorschrijft voor onze administratie.</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="site.h">Deze website</h2>
+        <p data-i18n="site.p">Onze website gebruikt Cloudflare Web Analytics om bezoeken te tellen. Dat gebruikt geen cookies en maakt geen profiel van je. De website zet zelf geen cookies; hij onthoudt alleen je taalkeuze in je browser.</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="rights.h">Je rechten</h2>
+        <p data-i18n="rights.p">Je mag ons vragen welke gegevens we van je hebben, en vragen om ze te verbeteren of te verwijderen. Mail ons en we antwoorden binnen een maand. Gegevens op je computer of in de database van je organisatie liggen niet bij ons: die beheer je zelf of beheert je organisatie. Vind je dat we verkeerd met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="change.h">Wijzigingen</h2>
+        <p data-i18n="change.p">Gaat Bridgeview anders met gegevens om, dan passen we eerst deze pagina aan. De datum bovenaan laat zien wanneer hij voor het laatst veranderde.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, naar de homepage">
+      <svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="0" y="80" width="120" height="36" rx="6" fill="#8896A0"/>
+        <rect x="12" y="42" width="96" height="34" rx="6" fill="#C2CCD2"/>
+        <rect x="28" y="4" width="64" height="34" rx="6" fill="#FF8A4D"/>
+      </svg>
+      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
+    </a>
+    <p>Built on solid ground. © 2026 BedrockDock</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Engels staat in de HTML zelf; hier alleen de Nederlandse vertaling.
+  var NL = {
+    'title': 'Privacyverklaring Bridgeview | BedrockDock',
+    'desc': 'Wat Bridgeview bewaart, waar het blijft en wat het verstuurt. Kort gezegd: er gaat niets naar BedrockDock. Geen account, geen telemetrie, geen tracking.',
+    'aria.home': 'BedrockDock, naar de homepage',
+    'crumb': '← Bridgeview',
+    'eyebrow': 'Privacy',
+    'h1': 'Privacyverklaring Bridgeview',
+    'updated': 'Laatst bijgewerkt: 1 december 2026',
+
+    'sum.p': 'Bridgeview stuurt niets naar BedrockDock. Je verbindingen blijven op je computer, of in de database die je organisatie kiest.',
+    'sum.a': 'Geen account bij ons, geen telemetrie, geen statistieken, geen crashrapporten.',
+    'sum.b': 'Geen wachtwoorden in de lijst met verbindingen.',
+    'sum.c': 'We zien alleen wat je ons zelf stuurt, zoals een e-mail of een licentieaanvraag.',
+
+    'who.h': 'Wie we zijn',
+    'who.p': 'Bridgeview is gemaakt door BedrockDock. Deze verklaring geldt voor de Bridgeview-app voor Windows, zowel de versie uit onze installer als die uit de Microsoft Store, en voor de licentieaanvraag op onze website.',
+    'who.kvk': 'BedrockDock staat ingeschreven bij de Kamer van Koophandel onder nummer 42216279.',
+    'who.q': 'Vragen over privacy:',
+
+    'local.h': 'Wat Bridgeview op je computer bewaart',
+    'local.p': 'Bridgeview bewaart zijn gegevens in je Windows-gebruikersprofiel. Daar blijven ze, en wij kunnen ze niet zien.',
+    'local.a': 'Je instellingen, zoals thema, taal en hoe sessies zich gedragen.',
+    'local.b': 'Je opgeslagen verbindingen: servernamen en adressen, mappen en de gebruikersnaam waarmee je inlogt. Nooit wachtwoorden.',
+    'local.c': 'Je licentiesleutel, als je die hebt ingevoerd. Daarin staan de naam van je organisatie, het aantal gebruikers en de einddatum.',
+    'local.d': 'De SSH-hostsleutels van servers die je vertrouwt, zodat Bridgeview je waarschuwt als er een verandert.',
+    'local.pw': 'Laat je een wachtwoord onthouden, dan bewaart Windows het in Windows Referentiebeheer, beschermd door je Windows-account. Gebruik je 1Password, dan vraagt Bridgeview het wachtwoord aan 1Password op het moment dat je verbindt en bewaart het niet. Bridgeview heeft geen eigen kluis.',
+    'local.del': 'Je kunt deze gegevens altijd verwijderen: verwijder Bridgeview en de Bridgeview-mappen in je AppData-map.',
+
+    'shared.h': 'Een gedeelde database voor je team',
+    'shared.p': 'Je organisatie kan een team één lijst met verbindingen laten delen, in een database op een netwerkshare, SQL Server of PostgreSQL. Je organisatie kiest en beheert die database. BedrockDock kan er niet bij. Naast de verbindingen staat erin:',
+    'shared.a': 'Wie welke verbinding op dit moment open heeft: Windows-gebruikersnaam, computernaam en het account op de server. Daarmee zien collega’s het blauwe bolletje. Het verdwijnt als je Bridgeview sluit, of na 45 seconden zonder teken van leven.',
+    'shared.b': 'Wie een licentieplaats gebruikt: Windows-gebruikersnaam, computernaam en wanneer Bridgeview de database voor het laatst opende. Een plaats die 30 dagen niet gebruikt wordt, komt weer vrij.',
+    'shared.c': 'De licentiesleutel, zodat één beheerder hem voor het hele team invoert.',
+    'shared.ctl': 'Voor deze gegevens is je organisatie verantwoordelijk, niet BedrockDock. Vragen erover stel je aan je eigen IT-afdeling.',
+
+    'net.h': 'Waar Bridgeview verbinding mee maakt',
+    'net.a': 'Je eigen servers, via RDP en SSH. Bridgeview verbindt daar rechtstreeks mee, niet via ons.',
+    'net.b': 'De versie uit onze installer kijkt elke zes uur of er een update is, door een lijst met versies te downloaden van onze releasepagina op GitHub. GitHub ziet daarbij je IP-adres, zoals bij elke download. Je kunt dit uitzetten in de instellingen, of je organisatie zet het uit met een beleid.',
+    'net.c': 'De versie uit de Microsoft Store zoekt zelf niet naar updates: dat doet de Microsoft Store, onder de privacyverklaring van Microsoft.',
+    'net.d': 'Links in de app, zoals die om een licentie aan te vragen, openen in je eigen browser.',
+    'net.e': 'Dat is alles. De licentiesleutel wordt op je computer gecontroleerd, zonder contact met ons.',
+
+    'contact.h': 'Als je contact met ons opneemt',
+    'contact.a': 'Probleem melden, in de instellingen van de app, opent je eigen e-mailprogramma met een bericht aan ons. Daarin staan je beschrijving, het e-mailadres dat je invulde, de versie van Bridgeview en de versie van Windows. Er gaat niets weg tot je zelf op Verzenden drukt.',
+    'contact.b': 'De licentieaanvraag op onze website opent ook je eigen e-mailprogramma, met je naam, zakelijk e-mailadres, organisatie en aantal beheerders.',
+    'contact.use': 'We gebruiken deze gegevens alleen om je te antwoorden, en om je licentie uit te geven en te beheren. We delen ze met niemand en gebruiken ze niet voor marketing. E-mails bewaren we zolang we ze nodig hebben voor je vraag of licentie, facturen en licentiegegevens zo lang als de wet voorschrijft voor onze administratie.',
+
+    'site.h': 'Deze website',
+    'site.p': 'Onze website gebruikt Cloudflare Web Analytics om bezoeken te tellen. Dat gebruikt geen cookies en maakt geen profiel van je. De website zet zelf geen cookies; hij onthoudt alleen je taalkeuze in je browser.',
+
+    'rights.h': 'Je rechten',
+    'rights.p': 'Je mag ons vragen welke gegevens we van je hebben, en vragen om ze te verbeteren of te verwijderen. Mail ons en we antwoorden binnen een maand. Gegevens op je computer of in de database van je organisatie liggen niet bij ons: die beheer je zelf of beheert je organisatie. Vind je dat we verkeerd met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.',
+
+    'change.h': 'Wijzigingen',
+    'change.p': 'Gaat Bridgeview anders met gegevens om, dan passen we eerst deze pagina aan. De datum bovenaan laat zien wanneer hij voor het laatst veranderde.'
+  };
+
+  // Engelse teksten één keer uit de HTML bewaren, zodat terugschakelen werkt.
+  var EN = { 'title': document.title, 'desc': document.querySelector('meta[name="description"]').getAttribute('content') };
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { EN[el.getAttribute('data-i18n')] = el.textContent; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { EN[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
+
+  // Elke taal heeft een eigen URL. De knop gaat naar de andere versie.
+  var lang = document.documentElement.lang === 'nl' ? 'nl' : 'en';
+  var alt = document.querySelector('.lang').getAttribute('data-alt');
+  try { var saved = localStorage.getItem('bd-lang'); if ((saved === 'nl' || saved === 'en') && saved !== lang) { location.replace(alt + location.hash); return; } } catch (e) {}
+
+  function t(k) { return (lang === 'nl' && NL[k]) || EN[k]; }
+
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = t(el.getAttribute('data-i18n')); if (v) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-aria')); if (v) el.setAttribute('aria-label', v); });
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var to = b.getAttribute('data-lang');
+      try { localStorage.setItem('bd-lang', to); } catch (e) {}
+      if (to !== lang) location.href = alt + location.hash;
+    });
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6e8fa0dc9674dd8b993070d1430c759"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

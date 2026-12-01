@@ -12,6 +12,7 @@ const PAGES = [
   { file: 'index.html', url: '/', nlUrl: '/nl/', alt: '../', dict: (src) => evalDict(src, /var T = (\{[\s\S]*?\n  \});/).nl },
   { file: 'harborlight.html', url: '/harborlight.html', nlUrl: '/nl/harborlight.html', alt: '../harborlight.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
   { file: 'bridgeview.html', url: '/bridgeview.html', nlUrl: '/nl/bridgeview.html', alt: '../bridgeview.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
+  { file: 'bridgeview-privacy.html', url: '/bridgeview-privacy.html', nlUrl: '/nl/bridgeview-privacy.html', alt: '../bridgeview-privacy.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
 ];
 
 function evalDict(src, re) {
