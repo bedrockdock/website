@@ -1,0 +1,809 @@
+<!doctype html>
+<!-- Gemaakt door tools/build-nl.js uit ../bridgeview.html. Niet hier aanpassen. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161D23">
+<title>Bridgeview – verbindingsmanager voor Windows | BedrockDock</title>
+<meta name="description" content="Bridgeview brengt al je servers samen in één venster: RDP- en SSH-sessies als tabbladen, één gedeelde lijst voor je team en aanmelden met je eigen beheeraccount, via 1Password of helemaal zonder wachtwoord.">
+<link rel="canonical" href="https://bedrockdock.com/nl/bridgeview.html">
+<link rel="alternate" hreflang="en" href="https://bedrockdock.com/bridgeview.html">
+<link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/bridgeview.html">
+<link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/bridgeview.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3.26 -3.26 46.52 46.52'%3E%3Crect x='-3.26' y='-3.26' width='46.52' height='46.52' rx='10.2' fill='%230B3C49'/%3E%3Cpath d='M3,5 L37,5 L35.31,14 L4.69,14 Z' fill='%232FA4B5'/%3E%3Cpath d='M4.69,14 L35.31,14 L34,21 L6,21 Z' fill='%2313808E'/%3E%3Ccircle cx='31.2' cy='10.2' r='2.2' fill='%23F2A31B'/%3E%3Cpath d='M3,5 L37,5 L34,21 L6,21 Z M14.33,5 L15.33,21 M25.67,5 L24.67,21' fill='none' stroke='%23C9E0E4' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M20,21.5 V39.5 M11,30.5 H29 M13.64,24.14 L26.36,36.86 M26.36,24.14 L13.64,36.86' fill='none' stroke='%23F2A31B' stroke-width='1.7' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='30.5' r='6.5' fill='none' stroke='%23F2A31B' stroke-width='2.2'/%3E%3Ccircle cx='20' cy='30.5' r='2' fill='%23F2A31B'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BedrockDock">
+<meta property="og:url" content="https://bedrockdock.com/nl/bridgeview.html">
+<meta property="og:title" content="Bridgeview – verbindingsmanager voor Windows | BedrockDock">
+<meta property="og:description" content="Bridgeview brengt al je servers samen in één venster: RDP- en SSH-sessies als tabbladen, één gedeelde lijst voor je team en aanmelden met je eigen beheeraccount, via 1Password of helemaal zonder wachtwoord.">
+<meta property="og:image" content="https://bedrockdock.com/img/og-home-nl.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BedrockDock: tools voor IT-beheerders en apps voor thuis.">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Bridgeview",
+      "url": "https://bedrockdock.com/bridgeview.html",
+      "description": "A connection manager for Windows that brings all your servers together in one window, with RDP and SSH sessions as tabs, a shared list of connections for your team and sign-in through 1Password, a passkey or a smartcard.",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Remote desktop and SSH connection manager",
+      "operatingSystem": "Windows",
+      "inLanguage": ["en", "nl", "de", "fr"],
+      "publisher": { "@type": "Organization", "@id": "https://bedrockdock.com/#org", "name": "BedrockDock", "url": "https://bedrockdock.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "BedrockDock", "item": "https://bedrockdock.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Bridgeview", "item": "https://bedrockdock.com/bridgeview.html" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --l0: #161D23;
+  --l1: #1B242B;
+  --l2: #212C34;
+  --l3: #28353E;
+  --l4: #2F3E48;
+  --line: #3A4A55;
+  --text: #E8ECEE;
+  --muted: #9FACB4;
+  --stone: #6B7983;
+  --stone-dark: #4A5760;
+  --accent: #E8590C;
+  --accent-text: #FF7A33;
+  --blue: #4C8DF6;
+  --ok: #3F7F6A;
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --wrap: 1180px;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px); color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--l0);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.1875rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.025em; line-height: 1.08; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 700; max-width: 18ch; }
+p { margin: 0; }
+.lead { color: var(--muted); max-width: 46ch; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: rgba(22, 29, 35, .86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(58, 74, 85, .55);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.03em; }
+.brand b { font-weight: 700; }
+.brand span { font-weight: 500; color: var(--accent-text); }
+.nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: .95rem; font-weight: 500; }
+.nav ul a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav ul a:hover { color: var(--text); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--display); font-weight: 700; font-size: 1rem;
+  padding: 15px 26px; border-radius: 10px; text-decoration: none; cursor: pointer; border: 0;
+  background: var(--accent); color: #161D23;
+  transition: background .2s, transform .2s;
+}
+.btn:hover { background: #FF6B1F; transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--text); border: 1.5px solid var(--line); }
+.btn.ghost:hover { border-color: var(--stone); background: rgba(255,255,255,.04); transform: none; }
+.nav .btn { padding: 10px 18px; font-size: .92rem; }
+
+.lang { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang button {
+  font-family: var(--display); font-weight: 700; font-size: .82rem; letter-spacing: .02em;
+  color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: #161D23; }
+
+/* ---------- Hero ---------- */
+.hero { padding: clamp(40px, 7vw, 88px) 0 clamp(72px, 10vw, 120px); background: var(--l0); overflow: hidden; }
+.crumb { font-family: var(--display); font-size: .95rem; font-weight: 500; color: var(--muted); text-decoration: none; display: inline-flex; gap: 8px; margin-bottom: 28px; }
+.crumb:hover { color: var(--text); }
+.hero-top { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+.prod-head { display: flex; align-items: center; gap: 20px; }
+.app-icon { width: 72px; height: 72px; flex: none; }
+.hero h1 { font-size: clamp(2.7rem, 6.4vw, 5.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.sub { font-family: var(--display); font-weight: 500; font-size: 1.1rem; color: var(--accent-text); }
+.hero .claim { font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem, 2.8vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.2; margin-top: 32px; max-width: 26ch; }
+.hero .lead { margin-top: 20px; font-size: 1.25rem; max-width: 54ch; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.status { align-self: flex-start; justify-self: start; font-family: var(--display); font-size: .85rem; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent-text); white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 36px 0 0; padding: 0; }
+.chips li { font-family: var(--display); font-size: .88rem; font-weight: 500; padding: 7px 14px; border-radius: 999px; background: var(--l2); border: 1px solid var(--line); color: var(--text); }
+
+/* Schets van het Bridgeview-venster (geen screenshot) */
+.stage { margin-top: clamp(48px, 7vw, 80px); }
+.panel { background: var(--l1); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); width: min(100%, 980px); }
+.panel .bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--l0); }
+.panel .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--stone-dark); display: block; }
+.panel .bar span { margin-left: 10px; font-family: var(--display); font-size: .85rem; font-weight: 500; color: var(--muted); }
+.bv-split { display: grid; grid-template-columns: 32% 1fr; min-height: clamp(260px, 38vw, 420px); }
+.bv-tree { display: grid; gap: 6px; align-content: start; padding: 14px; border-right: 1px solid var(--line); background: var(--l0); font-family: var(--display); font-size: .88rem; }
+.bv-tree .filter { border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; color: var(--stone); margin-bottom: 6px; }
+.bv-tree .dir { color: var(--muted); font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; padding: 8px 4px 2px; }
+.bv-tree .srv { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; color: var(--text); white-space: nowrap; overflow: hidden; }
+.bv-tree .srv.on { background: var(--l2); }
+.bv-tree .srv b { width: 9px; height: 9px; border-radius: 50%; background: var(--stone); display: block; }
+.bv-tree .srv.on b { background: var(--accent); box-shadow: 0 0 0 4px rgba(232, 89, 12, .22); }
+.bv-tree u { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(76, 141, 246, .22); display: block; }
+.bv-sess { display: flex; flex-direction: column; min-width: 0; }
+.bv-sess .tabs { display: flex; gap: 4px; padding: 10px 12px 0; border-bottom: 1px solid var(--line); font-family: var(--display); font-size: .88rem; font-weight: 500; overflow: hidden; white-space: nowrap; }
+.bv-sess .tabs span { padding: 8px 14px; color: var(--muted); border-bottom: 2px solid transparent; }
+.bv-sess .tabs span.on { color: var(--text); border-bottom-color: var(--accent); }
+.bv-sess .tabs em { font-style: normal; font-size: .72rem; font-weight: 700; color: var(--stone); margin-left: 6px; }
+.bv-term { display: grid; gap: 10px; align-content: start; padding: 18px; flex: 1; background: #12181D; }
+.bv-term i { height: 8px; border-radius: 4px; background: var(--stone-dark); display: block; width: var(--w); }
+.bv-term i.ok { background: var(--ok); }
+.bv-foot { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); font-family: var(--display); font-size: .8rem; color: var(--stone); }
+.stage figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; color: var(--stone); }
+
+/* ---------- Sections ---------- */
+section { position: relative; }
+.layer { padding: clamp(72px, 10vw, 128px) 0; }
+.s1 { background: var(--l1); }
+.s2 { background: var(--l2); }
+.s3 { background: var(--l3); }
+.s4 { background: var(--l4); }
+.head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: clamp(40px, 6vw, 72px); }
+.head .lead { justify-self: end; }
+.eyebrow { font-family: var(--display); font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 16px; }
+
+/* Waarom: verhaal */
+.story { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.story .body { display: grid; gap: 20px; }
+.story .body p { color: var(--muted); max-width: 58ch; }
+.story .body p strong { color: var(--text); font-weight: 500; }
+.before-after { display: grid; gap: 12px; list-style: none; margin: 12px 0 0; padding: 0; }
+.before-after li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: baseline; color: var(--muted); font-size: 1.06rem; }
+.before-after li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(232, 89, 12, .2); transform: translateY(-2px); justify-self: center; }
+
+/* Zo werkt het: kaarten */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; margin: 0; padding: 0; }
+.features li { background: var(--l3); border: 1px solid var(--line); border-radius: 18px; padding: clamp(24px, 3vw, 32px); display: flex; flex-direction: column; gap: 12px; }
+.features .num { font-family: var(--display); font-weight: 700; font-size: .95rem; color: var(--accent-text); letter-spacing: .04em; }
+.features h3 { font-size: clamp(1.3rem, 2vw, 1.55rem); font-weight: 700; }
+.features p { color: var(--muted); font-size: 1.06rem; }
+
+/* Principes */
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; margin: 0; padding: 0; }
+.principles li { border-top: 3px solid var(--stone-dark); padding-top: 22px; }
+.principles li:first-child { border-top-color: var(--accent); }
+.principles h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 10px; }
+.principles p { color: var(--muted); font-size: 1.06rem; }
+
+/* Nu en straks */
+.card {
+  position: relative; overflow: hidden;
+  background: var(--l3); border: 1px solid var(--line); border-radius: 18px;
+  padding: clamp(28px, 4vw, 44px);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.card h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; }
+.editions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.editions .card.pro { border-color: var(--accent); }
+.editions ul { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 8px; }
+.editions li::marker { color: var(--accent-text); }
+
+/* Waar we staan */
+.now-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+.now-grid > div > p { color: var(--muted); max-width: 46ch; }
+.track { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.track li { display: grid; grid-template-columns: 76px 1fr; gap: 4px 18px; align-items: baseline; background: var(--l2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+.track li.now { border-color: var(--accent); }
+.track .tag { grid-row: span 2; font-family: var(--display); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--stone); }
+.track li.done .tag { color: var(--muted); }
+.track li.now .tag { color: var(--accent-text); }
+.track strong { font-family: var(--display); font-size: 1.15rem; }
+.track span:last-child { color: var(--muted); font-size: 1rem; }
+
+/* Licentie aanvragen */
+.license { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.license h2 { max-width: 14ch; }
+.license .lead { margin-top: 24px; }
+.steps { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: baseline; color: var(--muted); font-size: 1.06rem; counter-increment: step; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; font-family: var(--display); font-weight: 700; font-size: .95rem; background: var(--l2); border: 1.5px solid var(--line); color: var(--text); transform: translateY(6px); }
+form { display: grid; gap: 18px; background: var(--l3); border: 1px solid var(--line); border-radius: 18px; padding: clamp(24px, 4vw, 40px); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+label { display: grid; gap: 8px; font-family: var(--display); font-weight: 500; font-size: .95rem; align-content: start; }
+label .opt { color: var(--stone); font-weight: 400; }
+input, textarea, select {
+  font: inherit; font-family: var(--body); font-size: 1.1rem; color: var(--text);
+  background: var(--l1); border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 16px; width: 100%;
+  transition: border-color .2s;
+}
+input:hover, textarea:hover, select:hover { border-color: var(--stone); }
+input:focus, textarea:focus, select:focus { border-color: var(--accent); outline: none; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #FF8A4D; }
+textarea { min-height: 130px; resize: vertical; }
+form .btn { justify-self: start; }
+.hint { font-size: .95rem; color: var(--muted); }
+.hint.err { color: #FF8A4D; }
+.disclaimer { margin-top: clamp(40px, 6vw, 64px); color: var(--muted); font-size: .95rem; }
+
+/* Footer = bedrock */
+footer { background: #34444F; padding: 44px 0 48px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+footer p { color: #C2CCD2; font-size: 1rem; }
+footer .brand { font-size: 1.25rem; }
+footer .brand span { color: #FF8A4D; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .head, .story, .editions, .now-grid, .hero-top, .license, .principles { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr 1fr; }
+  .head .lead { justify-self: start; }
+  .nav ul { display: none; }
+}
+@media (max-width: 560px) { .nav .btn { display: none; } }
+@media (max-width: 620px) {
+  .features, .row { grid-template-columns: 1fr; }
+  .bv-split { grid-template-columns: 1fr; }
+  .bv-tree { border-right: 0; border-bottom: 1px solid var(--line); }
+  .bv-tree .xs-hide { display: none; }
+  .bv-term { min-height: 160px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 1.125rem; }
+  .app-icon { width: 56px; height: 56px; }
+  .track li { grid-template-columns: 1fr; }
+  .track .tag { grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, naar de homepage">
+      <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="0" y="80" width="120" height="36" rx="6" fill="#6B7983"/>
+        <rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/>
+        <rect x="28" y="4" width="64" height="34" rx="6" fill="#E8590C"/>
+      </svg>
+      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
+    </a>
+    <nav aria-label="Bridgeview">
+      <ul>
+        <li><a href="#why" data-i18n="nav.why">Waarom</a></li>
+        <li><a href="#how" data-i18n="nav.how">Zo werkt het</a></li>
+        <li><a href="#care" data-i18n="nav.care">Veiligheid</a></li>
+        <li><a href="#status" data-i18n="nav.status">Waar we staan</a></li>
+        <li><a href="#license" data-i18n="nav.license">Licentie</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="btn" href="#license" data-i18n="cta">Licentie aanvragen</a>
+      <div class="lang" role="group" aria-label="Taal / Language" data-alt="../bridgeview.html">
+        <button type="button" data-lang="nl" aria-pressed="true">NL</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <a class="crumb" href="index.html#it" data-i18n="crumb">← Alle apps en tools</a>
+      <div class="hero-top">
+        <div>
+          <div class="prod-head">
+            <svg class="app-icon" viewBox="-3.26 -3.26 46.52 46.52" aria-hidden="true">
+              <rect x="-3.26" y="-3.26" width="46.52" height="46.52" rx="10.2" fill="#0B3C49"/>
+              <path d="M3,5 L37,5 L35.31,14 L4.69,14 Z" fill="#2FA4B5"/>
+              <path d="M4.69,14 L35.31,14 L34,21 L6,21 Z" fill="#13808E"/>
+              <circle cx="31.2" cy="10.2" r="2.2" fill="#F2A31B"/>
+              <path d="M9,17.6 q2,-1.4 4,0 t4,0 t4,0 t4,0 t4,0" fill="none" stroke="#8FDCE5" stroke-width="1" stroke-linecap="round"/>
+              <path d="M3,5 L37,5 L34,21 L6,21 Z M14.33,5 L15.33,21 M25.67,5 L24.67,21" fill="none" stroke="#C9E0E4" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M20,21.5 V39.5 M11,30.5 H29 M13.64,24.14 L26.36,36.86 M26.36,24.14 L13.64,36.86" fill="none" stroke="#F2A31B" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="20" cy="30.5" r="6.5" fill="none" stroke="#F2A31B" stroke-width="2.2"/>
+              <circle cx="20" cy="30.5" r="2" fill="#F2A31B"/>
+            </svg>
+            <div>
+              <h1>Bridgeview</h1>
+              <p class="sub" data-i18n="sub">Verbindingsmanager voor Windows</p>
+            </div>
+          </div>
+        </div>
+        <span class="status" data-i18n="status">Werkend prototype</span>
+      </div>
+
+      <p class="claim" data-i18n="claim">Al je servers in één venster, en je hele team op dezelfde lijst.</p>
+      <p class="lead" data-i18n="lead">Bridgeview opent RDP- en SSH-sessies als tabbladen, haalt een verbroken sessie met één klik terug en zet je verbindingen in mappen met een filter. Je team deelt één lijst, en iedereen logt in met zijn eigen beheeraccount: met een wachtwoord uit 1Password, of helemaal zonder wachtwoord.</p>
+      <div class="actions">
+        <a class="btn" href="#license" data-i18n="hero.cta1">Licentie aanvragen</a>
+        <a class="btn ghost" href="#how" data-i18n="hero.cta2">Bekijk hoe het werkt</a>
+      </div>
+
+      <figure class="stage">
+        <div class="panel" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><span>Bridgeview</span></div>
+          <div class="bv-split">
+            <div class="bv-tree">
+              <div class="filter" data-i18n="mock.filter">Filter…</div>
+              <div class="dir" data-i18n="mock.dir1">Productie</div>
+              <div class="srv on"><b></b><span>web-01</span></div>
+              <div class="srv"><b></b><span>db-02</span><u></u></div>
+              <div class="srv"><b></b><span>app-03</span></div>
+              <div class="dir xs-hide" data-i18n="mock.dir2">Netwerk</div>
+              <div class="srv xs-hide"><b></b><span>fw-core</span></div>
+              <div class="srv xs-hide"><b></b><span>sw-floor2</span><u></u></div>
+            </div>
+            <div class="bv-sess">
+              <div class="tabs">
+                <span class="on">web-01<em>RDP</em></span>
+                <span>db-02<em>RDP</em></span>
+                <span>fw-core<em>SSH</em></span>
+              </div>
+              <div class="bv-term">
+                <i class="ok" style="--w:44%"></i>
+                <i style="--w:78%"></i>
+                <i style="--w:64%"></i>
+                <i style="--w:86%"></i>
+                <i style="--w:52%"></i>
+                <i style="--w:70%"></i>
+                <i class="ok" style="--w:38%"></i>
+              </div>
+              <div class="bv-foot"><span data-i18n="mock.acct">Aangemeld via 1Password</span><span>Ctrl+Shift+R</span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption data-i18n="mock.cap">Een schets van het hoofdvenster. Het blauwe bolletje laat zien dat een collega al met die server verbonden is.</figcaption>
+      </figure>
+
+      <ul class="chips">
+        <li data-i18n="chip1">RDP en SSH in tabbladen</li>
+        <li data-i18n="chip2">Eén lijst voor je team</li>
+        <li data-i18n="chip3">1Password, passkey of smartcard</li>
+        <li data-i18n="chip4">Nederlands, Engels, Duits en Frans</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WAAROM -->
+  <section class="layer s1" id="why">
+    <div class="wrap story">
+      <div>
+        <p class="eyebrow" data-i18n="why.eyebrow">Waarom we hem bouwen</p>
+        <h2 data-i18n="why.h2">Tien vensters, drie tools en een lijst die niemand bijhoudt.</h2>
+      </div>
+      <div class="body">
+        <p data-i18n="why.p1">Een gewone dag serverbeheer betekent een extern-bureaubladvenster per server, een losse SSH-client en een spreadsheet of tekstbestand met namen en adressen. Valt een sessie weg, dan begin je opnieuw. Werkt een collega al op dezelfde server, dan merk je dat pas als jullie er allebei in zitten.</p>
+        <p data-i18n="why.p2">En dan zijn er de wachtwoorden. Gedeelde beheeraccounts belanden in de verbindingslijst, of iedereen typt ze steeds opnieuw in. Dat is traag, en het is niet veilig.</p>
+        <p><strong data-i18n="why.p3">Bridgeview zet elke server in één venster, geeft het team één lijst en laat iedereen inloggen met zijn eigen account.</strong></p>
+        <ul class="before-after">
+          <li data-i18n="why.l1">Wissel tussen sessies zonder dat de verbinding wegvalt.</li>
+          <li data-i18n="why.l2">Zie in één oogopslag of een collega al op een server zit.</li>
+          <li data-i18n="why.l3">Meld je aan zonder een wachtwoord te typen of te delen.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOE HET WERKT -->
+  <section class="layer s2" id="how">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow" data-i18n="how.eyebrow">Zo werkt het</p>
+          <h2 data-i18n="how.h2">Wat Bridgeview voor je doet</h2>
+        </div>
+        <p class="lead" data-i18n="how.lead">Alles hieronder werkt in het huidige prototype. Bridgeview heeft dezelfde rustige stijl als Harborlight en woont in het systeemvak. De app zelf is er ook in het Nederlands.</p>
+      </div>
+      <ul class="features">
+        <li>
+          <span class="num">01</span>
+          <h3 data-i18n="f1.h">Elke server in één venster</h3>
+          <p data-i18n="f1.p">RDP- en SSH-sessies openen als tabbladen. Wissel ertussen zonder dat de verbinding wegvalt.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <h3 data-i18n="f2.h">Een tab in een eigen venster</h3>
+          <p data-i18n="f2.p">Sleep een tab los, bijvoorbeeld naar een tweede scherm, en zet hem later weer terug. De verbinding blijft open.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <h3 data-i18n="f3.h">Terug met één klik</h3>
+          <p data-i18n="f3.p">Een verbroken of vergrendelde sessie komt terug met één klik of Ctrl+Shift+R, ook vanuit de sessie zelf.</p>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <h3 data-i18n="f4.h">De juiste server in een paar toetsaanslagen</h3>
+          <p data-i18n="f4.p">Opgeslagen verbindingen in mappen met een filter, een wizard voor nieuwe servers en een standaardaccount per map.</p>
+        </li>
+        <li>
+          <span class="num">05</span>
+          <h3 data-i18n="f5.h">Eén lijst voor je team</h3>
+          <p data-i18n="f5.p">Het hele team werkt vanuit dezelfde verbindingen, en een blauw bolletje laat zien wanneer een collega al in een sessie zit.</p>
+        </li>
+        <li>
+          <span class="num">06</span>
+          <h3 data-i18n="f6.h">Aanmelden zoals jij wilt</h3>
+          <p data-i18n="f6.p">Met een wachtwoord uit 1Password, ontgrendeld met Windows Hello, of bij RDP zonder wachtwoord: met een passkey, een smartcard of Windows Hello for Business.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PRINCIPES -->
+  <section class="layer s1" id="care">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow" data-i18n="care.eyebrow">Waar we op letten</p>
+          <h2 data-i18n="care.h2">Beheeraccounts verdienen extra zorg</h2>
+        </div>
+        <p class="lead" data-i18n="care.lead">Een verbindingsmanager heeft de sleutels van je netwerk in handen. Daarom bewaart Bridgeview er zo weinig mogelijk.</p>
+      </div>
+      <ul class="principles">
+        <li>
+          <h3 data-i18n="c1.h">Geen wachtwoorden in de lijst</h3>
+          <p data-i18n="c1.p">De gedeelde lijst bevat servers, mappen en welk account je gebruikt, nooit wachtwoorden. Iedereen logt in met zijn eigen beheeraccount. Bridgeview houdt geen eigen kluis bij.</p>
+        </li>
+        <li>
+          <h3 data-i18n="c2.h">Aanmelden zonder wachtwoord te typen</h3>
+          <p data-i18n="c2.p">Bridgeview haalt je wachtwoord uit 1Password op het moment dat je verbindt, ontgrendeld met Windows Hello. Bij RDP kan het ook helemaal zonder wachtwoord, met een passkey via Microsoft Entra ID, een smartcard of Windows Hello for Business.</p>
+        </li>
+        <li>
+          <h3 data-i18n="c3.h">Je account blijft veilig op de server</h3>
+          <p data-i18n="c3.p">Met Remote Credential Guard of Restricted Admin mode kan je account op een gecompromitteerde server niet misbruikt worden. Is de gekozen bescherming niet beschikbaar, dan verbindt Bridgeview niet, in plaats van stilletjes zonder te verbinden.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NU EN STRAKS -->
+  <section class="layer s2" id="next">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow" data-i18n="ed.eyebrow">Nu en straks</p>
+          <h2 data-i18n="ed.h2">Wat nu al werkt, en wat eraan komt</h2>
+        </div>
+      </div>
+      <div class="editions">
+        <article class="card">
+          <h3 data-i18n="e1.h">In het prototype</h3>
+          <p class="sub" data-i18n="e1.sub">Werkt nu al</p>
+          <ul>
+            <li data-i18n="e1.a">RDP en SSH als tabbladen, of in een eigen venster</li>
+            <li data-i18n="e1.b">Een verbroken of vergrendelde sessie terug met één klik of Ctrl+Shift+R, ook vanuit de sessie zelf</li>
+            <li data-i18n="e1.c">Mappen met een filter, een wizard en een standaardaccount per map</li>
+            <li data-i18n="e1.d">Een gedeelde lijst, met een blauw bolletje als een collega verbonden is</li>
+            <li data-i18n="e1.e">Je eigen beheeraccount, via 1Password, een passkey of een smartcard</li>
+          </ul>
+        </article>
+        <article class="card pro">
+          <h3 data-i18n="e2.h">Binnenkort</h3>
+          <p class="sub" data-i18n="e2.sub">Volgende stappen</p>
+          <ul>
+            <li data-i18n="e2.a">Scherpe RDP-sessies op schermen met hoge DPI, ook als je een venster naar een ander scherm verplaatst</li>
+            <li data-i18n="e2.b">Passkeys voor SSH, met FIDO2-sleutels</li>
+            <li data-i18n="e2.c">Een duidelijke melding als de server een sessie beëindigt</li>
+            <li data-i18n="e2.d">Je tabbladen van de vorige keer terug als je Bridgeview start</li>
+            <li data-i18n="e2.e">SQL Server of PostgreSQL voor grotere teams</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAAR WE STAAN -->
+  <section class="layer s3" id="status">
+    <div class="wrap now-grid">
+      <div>
+        <p class="eyebrow" data-i18n="st.eyebrow">Waar we nu staan</p>
+        <h2 data-i18n="st.h2">Het prototype werkt, nu de echte test</h2>
+        <p style="margin-top:24px" data-i18n="st.p">RDP- en SSH-tabs, opgeslagen verbindingen, een gedeelde lijst voor je team en veilig aanmelden werken allemaal. SSH is volledig getest. Nu testen we de rest in een echte omgeving, met RDP-servers, een domein en een netwerkshare die door meerdere computers wordt gebruikt.</p>
+      </div>
+      <ol class="track">
+        <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t1.h">RDP en SSH in tabbladen</strong><span data-i18n="t1.p">Opnieuw verbinden met één klik, instellingen, systeemvak en vier talen, in de stijl van Harborlight.</span></li>
+        <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t2.h">Tabs in een eigen venster</strong><span data-i18n="t2.p">Sleep een tab los en zet hem weer terug. De verbinding blijft open.</span></li>
+        <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t3.h">Opgeslagen verbindingen</strong><span data-i18n="t3.p">Mappen, een filter, een wizard voor nieuwe servers en een standaardaccount per map.</span></li>
+        <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t4.h">Samenwerken en veilig aanmelden</strong><span data-i18n="t4.p">Een gedeelde lijst met een blauw bolletje voor collega’s, en aanmelden via 1Password, een passkey of een smartcard.</span></li>
+        <li class="now"><span class="tag" data-i18n="tag.now">Nu</span><strong data-i18n="t5.h">Testen in een echte omgeving</strong><span data-i18n="t5.p">RDP-servers, een domein en een netwerkshare met meerdere computers.</span></li>
+        <li><span class="tag" data-i18n="tag.next">Daarna</span><strong data-i18n="t6.h">Scherpe schermen en SSH-passkeys</strong><span data-i18n="t6.p">RDP dat de schaal van je scherm volgt, en FIDO2-sleutels voor SSH.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- LICENTIE AANVRAGEN -->
+  <section class="layer s4" id="license">
+    <div class="wrap">
+      <div class="license">
+        <div>
+          <p class="eyebrow" data-i18n="lic.eyebrow">Licentie</p>
+          <h2 data-i18n="lic.h2">Vraag een licentie aan voor je team</h2>
+          <p class="lead" data-i18n="lic.lead">Bridgeview staat nog niet in een webshop. Tot die tijd vraag je hier een licentie aan en regelen we het persoonlijk met je.</p>
+          <ol class="steps">
+            <li data-i18n="lic.s1">Vertel wie je bent en met hoeveel beheerders je Bridgeview gaat gebruiken.</li>
+            <li data-i18n="lic.s2">We mailen je terug met de mogelijkheden en de volgende stappen.</li>
+            <li data-i18n="lic.s3">Je krijgt je licentie en de downloadlink.</li>
+          </ol>
+        </div>
+
+        <form id="licenseForm" novalidate>
+          <div class="row">
+            <label><span data-i18n="f.name">Je naam</span>
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label><span data-i18n="f.email">Zakelijk e-mailadres</span>
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+          </div>
+          <div class="row">
+            <label><span data-i18n="f.org">Organisatie</span>
+              <input type="text" name="org" autocomplete="organization" required>
+            </label>
+            <label><span data-i18n="f.seats">Aantal beheerders</span>
+              <input type="number" name="seats" min="1" step="1" inputmode="numeric" required>
+            </label>
+          </div>
+          <label><span data-i18n="f.kind">Wat wil je?</span>
+            <select name="kind">
+              <option value="buy" data-i18n="f.k1">Een licentie voor mijn team</option>
+              <option value="try" data-i18n="f.k2">Eerst proberen met mijn team</option>
+              <option value="ask" data-i18n="f.k3">Een vraag over licenties</option>
+            </select>
+          </label>
+          <label><span><span data-i18n="f.msg">Nog iets wat we moeten weten?</span> <span class="opt" data-i18n="f.optional">(optioneel)</span></span>
+            <textarea name="message"></textarea>
+          </label>
+          <button class="btn" type="submit" data-i18n="f.send">Verstuur licentieaanvraag</button>
+          <p class="hint" id="formHint" role="status" data-i18n="f.hint">Dit opent je eigen e-mailprogramma met alles al ingevuld.</p>
+        </form>
+      </div>
+      <p class="disclaimer" data-i18n="disc">Bridgeview is een onafhankelijk product van BedrockDock en is niet verbonden aan Microsoft of 1Password.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, naar de homepage">
+      <svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="0" y="80" width="120" height="36" rx="6" fill="#8896A0"/>
+        <rect x="12" y="42" width="96" height="34" rx="6" fill="#C2CCD2"/>
+        <rect x="28" y="4" width="64" height="34" rx="6" fill="#FF8A4D"/>
+      </svg>
+      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
+    </a>
+    <p>Built on solid ground. © 2026 BedrockDock</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Engels staat in de HTML zelf; hier alleen de Nederlandse vertaling.
+  var NL = {
+    'title': 'Bridgeview – verbindingsmanager voor Windows | BedrockDock',
+    'og.alt': 'BedrockDock: tools voor IT-beheerders en apps voor thuis.',
+    'desc': 'Bridgeview brengt al je servers samen in één venster: RDP- en SSH-sessies als tabbladen, één gedeelde lijst voor je team en aanmelden met je eigen beheeraccount, via 1Password of helemaal zonder wachtwoord.',
+    'aria.home': 'BedrockDock, naar de homepage',
+    'nav.why': 'Waarom', 'nav.how': 'Zo werkt het', 'nav.care': 'Veiligheid', 'nav.status': 'Waar we staan', 'nav.license': 'Licentie',
+    'cta': 'Licentie aanvragen',
+    'crumb': '← Alle apps en tools',
+    'sub': 'Verbindingsmanager voor Windows',
+    'status': 'Werkend prototype',
+    'claim': 'Al je servers in één venster, en je hele team op dezelfde lijst.',
+    'lead': 'Bridgeview opent RDP- en SSH-sessies als tabbladen, haalt een verbroken sessie met één klik terug en zet je verbindingen in mappen met een filter. Je team deelt één lijst, en iedereen logt in met zijn eigen beheeraccount: met een wachtwoord uit 1Password, of helemaal zonder wachtwoord.',
+    'hero.cta1': 'Licentie aanvragen', 'hero.cta2': 'Bekijk hoe het werkt',
+    'mock.filter': 'Filter…', 'mock.dir1': 'Productie', 'mock.dir2': 'Netwerk', 'mock.acct': 'Aangemeld via 1Password',
+    'mock.cap': 'Een schets van het hoofdvenster. Het blauwe bolletje laat zien dat een collega al met die server verbonden is.',
+    'chip1': 'RDP en SSH in tabbladen', 'chip2': 'Eén lijst voor je team', 'chip3': '1Password, passkey of smartcard', 'chip4': 'Nederlands, Engels, Duits en Frans',
+
+    'why.eyebrow': 'Waarom we hem bouwen',
+    'why.h2': 'Tien vensters, drie tools en een lijst die niemand bijhoudt.',
+    'why.p1': 'Een gewone dag serverbeheer betekent een extern-bureaubladvenster per server, een losse SSH-client en een spreadsheet of tekstbestand met namen en adressen. Valt een sessie weg, dan begin je opnieuw. Werkt een collega al op dezelfde server, dan merk je dat pas als jullie er allebei in zitten.',
+    'why.p2': 'En dan zijn er de wachtwoorden. Gedeelde beheeraccounts belanden in de verbindingslijst, of iedereen typt ze steeds opnieuw in. Dat is traag, en het is niet veilig.',
+    'why.p3': 'Bridgeview zet elke server in één venster, geeft het team één lijst en laat iedereen inloggen met zijn eigen account.',
+    'why.l1': 'Wissel tussen sessies zonder dat de verbinding wegvalt.',
+    'why.l2': 'Zie in één oogopslag of een collega al op een server zit.',
+    'why.l3': 'Meld je aan zonder een wachtwoord te typen of te delen.',
+
+    'how.eyebrow': 'Zo werkt het',
+    'how.h2': 'Wat Bridgeview voor je doet',
+    'how.lead': 'Alles hieronder werkt in het huidige prototype. Bridgeview heeft dezelfde rustige stijl als Harborlight en woont in het systeemvak. De app zelf is er ook in het Nederlands.',
+    'f1.h': 'Elke server in één venster', 'f1.p': 'RDP- en SSH-sessies openen als tabbladen. Wissel ertussen zonder dat de verbinding wegvalt.',
+    'f2.h': 'Een tab in een eigen venster', 'f2.p': 'Sleep een tab los, bijvoorbeeld naar een tweede scherm, en zet hem later weer terug. De verbinding blijft open.',
+    'f3.h': 'Terug met één klik', 'f3.p': 'Een verbroken of vergrendelde sessie komt terug met één klik of Ctrl+Shift+R, ook vanuit de sessie zelf.',
+    'f4.h': 'De juiste server in een paar toetsaanslagen', 'f4.p': 'Opgeslagen verbindingen in mappen met een filter, een wizard voor nieuwe servers en een standaardaccount per map.',
+    'f5.h': 'Eén lijst voor je team', 'f5.p': 'Het hele team werkt vanuit dezelfde verbindingen, en een blauw bolletje laat zien wanneer een collega al in een sessie zit.',
+    'f6.h': 'Aanmelden zoals jij wilt', 'f6.p': 'Met een wachtwoord uit 1Password, ontgrendeld met Windows Hello, of bij RDP zonder wachtwoord: met een passkey, een smartcard of Windows Hello for Business.',
+
+    'care.eyebrow': 'Waar we op letten',
+    'care.h2': 'Beheeraccounts verdienen extra zorg',
+    'care.lead': 'Een verbindingsmanager heeft de sleutels van je netwerk in handen. Daarom bewaart Bridgeview er zo weinig mogelijk.',
+    'c1.h': 'Geen wachtwoorden in de lijst', 'c1.p': 'De gedeelde lijst bevat servers, mappen en welk account je gebruikt, nooit wachtwoorden. Iedereen logt in met zijn eigen beheeraccount. Bridgeview houdt geen eigen kluis bij.',
+    'c2.h': 'Aanmelden zonder wachtwoord te typen', 'c2.p': 'Bridgeview haalt je wachtwoord uit 1Password op het moment dat je verbindt, ontgrendeld met Windows Hello. Bij RDP kan het ook helemaal zonder wachtwoord, met een passkey via Microsoft Entra ID, een smartcard of Windows Hello for Business.',
+    'c3.h': 'Je account blijft veilig op de server', 'c3.p': 'Met Remote Credential Guard of Restricted Admin mode kan je account op een gecompromitteerde server niet misbruikt worden. Is de gekozen bescherming niet beschikbaar, dan verbindt Bridgeview niet, in plaats van stilletjes zonder te verbinden.',
+
+    'ed.eyebrow': 'Nu en straks',
+    'ed.h2': 'Wat nu al werkt, en wat eraan komt',
+    'e1.h': 'In het prototype', 'e1.sub': 'Werkt nu al',
+    'e1.a': 'RDP en SSH als tabbladen, of in een eigen venster', 'e1.b': 'Een verbroken of vergrendelde sessie terug met één klik of Ctrl+Shift+R, ook vanuit de sessie zelf', 'e1.c': 'Mappen met een filter, een wizard en een standaardaccount per map', 'e1.d': 'Een gedeelde lijst, met een blauw bolletje als een collega verbonden is', 'e1.e': 'Je eigen beheeraccount, via 1Password, een passkey of een smartcard',
+    'e2.h': 'Binnenkort', 'e2.sub': 'Volgende stappen',
+    'e2.a': 'Scherpe RDP-sessies op schermen met hoge DPI, ook als je een venster naar een ander scherm verplaatst', 'e2.b': 'Passkeys voor SSH, met FIDO2-sleutels', 'e2.c': 'Een duidelijke melding als de server een sessie beëindigt', 'e2.d': 'Je tabbladen van de vorige keer terug als je Bridgeview start', 'e2.e': 'SQL Server of PostgreSQL voor grotere teams',
+
+    'st.eyebrow': 'Waar we nu staan',
+    'st.h2': 'Het prototype werkt, nu de echte test',
+    'st.p': 'RDP- en SSH-tabs, opgeslagen verbindingen, een gedeelde lijst voor je team en veilig aanmelden werken allemaal. SSH is volledig getest. Nu testen we de rest in een echte omgeving, met RDP-servers, een domein en een netwerkshare die door meerdere computers wordt gebruikt.',
+    'tag.done': 'Klaar', 'tag.now': 'Nu', 'tag.next': 'Daarna',
+    't1.h': 'RDP en SSH in tabbladen', 't1.p': 'Opnieuw verbinden met één klik, instellingen, systeemvak en vier talen, in de stijl van Harborlight.',
+    't2.h': 'Tabs in een eigen venster', 't2.p': 'Sleep een tab los en zet hem weer terug. De verbinding blijft open.',
+    't3.h': 'Opgeslagen verbindingen', 't3.p': 'Mappen, een filter, een wizard voor nieuwe servers en een standaardaccount per map.',
+    't4.h': 'Samenwerken en veilig aanmelden', 't4.p': 'Een gedeelde lijst met een blauw bolletje voor collega’s, en aanmelden via 1Password, een passkey of een smartcard.',
+    't5.h': 'Testen in een echte omgeving', 't5.p': 'RDP-servers, een domein en een netwerkshare met meerdere computers.',
+    't6.h': 'Scherpe schermen en SSH-passkeys', 't6.p': 'RDP dat de schaal van je scherm volgt, en FIDO2-sleutels voor SSH.',
+
+    'lic.eyebrow': 'Licentie',
+    'lic.h2': 'Vraag een licentie aan voor je team',
+    'lic.lead': 'Bridgeview staat nog niet in een webshop. Tot die tijd vraag je hier een licentie aan en regelen we het persoonlijk met je.',
+    'lic.s1': 'Vertel wie je bent en met hoeveel beheerders je Bridgeview gaat gebruiken.',
+    'lic.s2': 'We mailen je terug met de mogelijkheden en de volgende stappen.',
+    'lic.s3': 'Je krijgt je licentie en de downloadlink.',
+    'f.name': 'Je naam', 'f.email': 'Zakelijk e-mailadres', 'f.org': 'Organisatie', 'f.seats': 'Aantal beheerders',
+    'f.kind': 'Wat wil je?', 'f.k1': 'Een licentie voor mijn team', 'f.k2': 'Eerst proberen met mijn team', 'f.k3': 'Een vraag over licenties',
+    'f.msg': 'Nog iets wat we moeten weten?', 'f.optional': '(optioneel)',
+    'f.send': 'Verstuur licentieaanvraag',
+    'f.hint': 'Dit opent je eigen e-mailprogramma met alles al ingevuld.',
+    'disc': 'Bridgeview is een onafhankelijk product van BedrockDock en is niet verbonden aan Microsoft of 1Password.'
+  };
+
+  // Teksten die alleen in het script voorkomen (meldingen en de e-mail zelf).
+  var MSG = {
+    en: {
+      err: 'Fill in your name, email, organisation and the number of admins.',
+      ok: 'Your email app is opening. Nothing happened? Email us at ',
+      sent: 'Thank you. We received your request and will reply by email.',
+      fail: 'Sending did not work. Please email us at ',
+      subj: 'Bridgeview license request: ',
+      hi: 'Hello,', bye: 'Regards,',
+      name: 'Name', email: 'Email', org: 'Organisation', seats: 'Number of admins', kind: 'Request', msg: 'Message'
+    },
+    nl: {
+      err: 'Vul je naam, e-mailadres, organisatie en het aantal beheerders in.',
+      ok: 'Je e-mailprogramma wordt geopend. Gebeurt er niets? Mail dan naar ',
+      sent: 'Dank je. We hebben je aanvraag ontvangen en mailen je terug.',
+      fail: 'Versturen lukte niet. Mail ons dan op ',
+      subj: 'Licentieaanvraag Bridgeview: ',
+      hi: 'Hallo,', bye: 'Groet,',
+      name: 'Naam', email: 'E-mail', org: 'Organisatie', seats: 'Aantal beheerders', kind: 'Aanvraag', msg: 'Bericht'
+    }
+  };
+
+  // Hier komen de licentieaanvragen binnen.
+  var TO = 'info@bedrockdock.com';
+  // Optioneel: een formulierdienst (bijvoorbeeld Formspree) die de aanvraag echt verstuurt.
+  // Leeg = het formulier opent de mailapp van de bezoeker.
+  var ENDPOINT = '';
+
+  // Engelse teksten één keer uit de HTML bewaren, zodat terugschakelen werkt.
+  var EN = { 'title': document.title, 'desc': document.querySelector('meta[name="description"]').getAttribute('content') };
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { EN[el.getAttribute('data-i18n')] = el.textContent; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { EN[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
+
+  // Elke taal heeft een eigen URL (/bridgeview.html en /nl/bridgeview.html). De knop gaat naar de andere versie.
+  var lang = document.documentElement.lang === 'nl' ? 'nl' : 'en';
+  var alt = document.querySelector('.lang').getAttribute('data-alt');
+  try { var saved = localStorage.getItem('bd-lang'); if ((saved === 'nl' || saved === 'en') && saved !== lang) { location.replace(alt + location.hash); return; } } catch (e) {}
+
+  function t(k) { return (lang === 'nl' && NL[k]) || EN[k]; }
+  function m(k) { return MSG[lang][k]; }
+
+  function apply() {
+    document.documentElement.lang = lang;
+    document.title = t('title');
+    document.querySelector('meta[name="description"]').setAttribute('content', t('desc'));
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = t(el.getAttribute('data-i18n')); if (v) el.textContent = v; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-aria')); if (v) el.setAttribute('aria-label', v); });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var to = b.getAttribute('data-lang');
+      try { localStorage.setItem('bd-lang', to); } catch (e) {}
+      if (to !== lang) location.href = alt + location.hash;
+    });
+  });
+
+  // Licentieformulier
+  var form = document.getElementById('licenseForm');
+  var hint = document.getElementById('formHint');
+  function say(text, isErr) { hint.textContent = text; hint.classList.toggle('err', !!isErr); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var val = function (n) { return (f[n].value || '').trim(); };
+    var bad = [];
+    ['name', 'email', 'org', 'seats'].forEach(function (n) {
+      var ok = val(n) !== '' && f[n].checkValidity();
+      f[n].setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok) bad.push(f[n]);
+    });
+    if (bad.length) { say(m('err'), true); bad[0].focus(); return; }
+
+    var kind = f['kind'].options[f['kind'].selectedIndex].text;
+    var lines = [
+      m('kind') + ': ' + kind,
+      m('name') + ': ' + val('name'),
+      m('email') + ': ' + val('email'),
+      m('org') + ': ' + val('org'),
+      m('seats') + ': ' + val('seats')
+    ];
+    var subject = m('subj') + val('org');
+
+    if (ENDPOINT) {
+      var data = new FormData(form);
+      data.set('kind', kind);
+      data.append('_subject', subject);
+      data.append('lang', lang);
+      fetch(ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say(m('sent')); })
+        .catch(function () { say(m('fail') + TO + '.', true); });
+      return;
+    }
+
+    var body = m('hi') + '\n\n' + lines.join('\n') + (val('message') ? '\n\n' + val('message') : '') + '\n\n' + m('bye') + '\n' + val('name');
+    window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    say(m('ok') + TO + '.');
+  });
+
+  apply();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6e8fa0dc9674dd8b993070d1430c759"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

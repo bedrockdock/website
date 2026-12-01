@@ -28,4 +28,18 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/harborlight.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/harborlight.html"/>
   </url>
+  <url>
+    <loc>https://bedrockdock.com/bridgeview.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bedrockdock.com/bridgeview.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/bridgeview.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/bridgeview.html"/>
+  </url>
+  <url>
+    <loc>https://bedrockdock.com/nl/bridgeview.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bedrockdock.com/bridgeview.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/bridgeview.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/bridgeview.html"/>
+  </url>
 </urlset>
