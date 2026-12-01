@@ -21,7 +21,7 @@ Gebruik de Live Server-extensie in VS Code. Een los geopend bestand werkt ook, m
 - Het mailadres van het contactformulier staat in dezelfde script-sectie (`TO`).
 - Kleuren staan bovenaan in `:root`.
 - `harborlight.html` is de productpagina van Harborlight. Screenshots staan in `img/harborlight/`.
-- `bridgeview.html` is de productpagina van Bridgeview, met onderaan het licentieformulier. Het mailadres staat in het script als `TO`. Vul je `ENDPOINT` in (bijvoorbeeld een Formspree-adres), dan verstuurt het formulier de aanvraag echt in plaats van de mailapp te openen.
+- `bridgeview.html` is de productpagina van Bridgeview, met onderaan het licentieformulier. Screenshots staan in `img/bridgeview/`. Het mailadres staat in het script als `TO`. Vul je `ENDPOINT` in (bijvoorbeeld een Formspree-adres), dan verstuurt het formulier de aanvraag echt in plaats van de mailapp te openen.
 - `img/og-home.png` en `img/og-home-nl.png` zijn de afbeeldingen die je ziet als iemand de homepage deelt.
 - Nieuwe pagina? Voeg hem toe aan `sitemap.xml` (met beide talen) en aan `PAGES` in `tools/build-nl.js`.
 - Openstaande taken staan in `TODO.md`.

@@ -18,10 +18,10 @@
 <meta property="og:url" content="https://bedrockdock.com/nl/bridgeview.html">
 <meta property="og:title" content="Bridgeview – verbindingsmanager voor Windows | BedrockDock">
 <meta property="og:description" content="Bridgeview brengt al je servers samen in één venster: RDP- en SSH-sessies als tabbladen, één gedeelde lijst voor je team en aanmelden met je eigen beheeraccount, via 1Password of helemaal zonder wachtwoord.">
-<meta property="og:image" content="https://bedrockdock.com/img/og-home-nl.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BedrockDock: tools voor IT-beheerders en apps voor thuis.">
+<meta property="og:image" content="https://bedrockdock.com/img/bridgeview/session.png">
+<meta property="og:image:width" content="1584">
+<meta property="og:image:height" content="992">
+<meta property="og:image:alt" content="Bridgeview met de opgeslagen verbindingen in mappen en een SSH-sessie naar monitor-01.">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,6 +38,13 @@
       "applicationSubCategory": "Remote desktop and SSH connection manager",
       "operatingSystem": "Windows",
       "inLanguage": ["en", "nl", "de", "fr"],
+      "image": "https://bedrockdock.com/img/bridgeview/session.png",
+      "screenshot": [
+        "https://bedrockdock.com/img/bridgeview/session.png",
+        "https://bedrockdock.com/img/bridgeview/detached.png",
+        "https://bedrockdock.com/img/bridgeview/add-server.png",
+        "https://bedrockdock.com/img/bridgeview/settings-account.png"
+      ],
       "publisher": { "@type": "Organization", "@id": "https://bedrockdock.com/#org", "name": "BedrockDock", "url": "https://bedrockdock.com/" }
     },
     {
@@ -152,31 +159,17 @@ p { margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 36px 0 0; padding: 0; }
 .chips li { font-family: var(--display); font-size: .88rem; font-weight: 500; padding: 7px 14px; border-radius: 999px; background: var(--l2); border: 1px solid var(--line); color: var(--text); }
 
-/* Schets van het Bridgeview-venster (geen screenshot) */
+/* Screenshots */
 .stage { margin-top: clamp(48px, 7vw, 80px); }
-.panel { background: var(--l1); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); width: min(100%, 980px); }
-.panel .bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--l0); }
-.panel .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--stone-dark); display: block; }
-.panel .bar span { margin-left: 10px; font-family: var(--display); font-size: .85rem; font-weight: 500; color: var(--muted); }
-.bv-split { display: grid; grid-template-columns: 32% 1fr; min-height: clamp(260px, 38vw, 420px); }
-.bv-tree { display: grid; gap: 6px; align-content: start; padding: 14px; border-right: 1px solid var(--line); background: var(--l0); font-family: var(--display); font-size: .88rem; }
-.bv-tree .filter { border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; color: var(--stone); margin-bottom: 6px; }
-.bv-tree .dir { color: var(--muted); font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; padding: 8px 4px 2px; }
-.bv-tree .srv { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; color: var(--text); white-space: nowrap; overflow: hidden; }
-.bv-tree .srv.on { background: var(--l2); }
-.bv-tree .srv b { width: 9px; height: 9px; border-radius: 50%; background: var(--stone); display: block; }
-.bv-tree .srv.on b { background: var(--accent); box-shadow: 0 0 0 4px rgba(232, 89, 12, .22); }
-.bv-tree u { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(76, 141, 246, .22); display: block; }
-.bv-sess { display: flex; flex-direction: column; min-width: 0; }
-.bv-sess .tabs { display: flex; gap: 4px; padding: 10px 12px 0; border-bottom: 1px solid var(--line); font-family: var(--display); font-size: .88rem; font-weight: 500; overflow: hidden; white-space: nowrap; }
-.bv-sess .tabs span { padding: 8px 14px; color: var(--muted); border-bottom: 2px solid transparent; }
-.bv-sess .tabs span.on { color: var(--text); border-bottom-color: var(--accent); }
-.bv-sess .tabs em { font-style: normal; font-size: .72rem; font-weight: 700; color: var(--stone); margin-left: 6px; }
-.bv-term { display: grid; gap: 10px; align-content: start; padding: 18px; flex: 1; background: #12181D; }
-.bv-term i { height: 8px; border-radius: 4px; background: var(--stone-dark); display: block; width: var(--w); }
-.bv-term i.ok { background: var(--ok); }
-.bv-foot { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); font-family: var(--display); font-size: .8rem; color: var(--stone); }
-.stage figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; color: var(--stone); }
+.shot { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.45); background: var(--l1); }
+.shot img { width: 100%; height: auto; }
+.stage .shot { width: min(100%, 1060px); }
+.zoom { text-decoration: none; cursor: zoom-in; }
+figure { margin: 0; }
+figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; color: var(--stone); max-width: 70ch; }
+.gallery { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 40px); align-items: start; margin-top: clamp(56px, 8vw, 96px); }
+.gallery .full { grid-column: 1 / -1; }
+.gallery .shot { box-shadow: 0 24px 60px rgba(0,0,0,.35); }
 
 /* ---------- Sections ---------- */
 section { position: relative; }
@@ -271,7 +264,7 @@ footer .brand span { color: #FF8A4D; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .head, .story, .editions, .now-grid, .hero-top, .license, .principles { grid-template-columns: 1fr; }
+  .head, .story, .editions, .now-grid, .hero-top, .license, .principles, .gallery { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr 1fr; }
   .head .lead { justify-self: start; }
   .nav ul { display: none; }
@@ -279,10 +272,6 @@ footer .brand span { color: #FF8A4D; }
 @media (max-width: 560px) { .nav .btn { display: none; } }
 @media (max-width: 620px) {
   .features, .row { grid-template-columns: 1fr; }
-  .bv-split { grid-template-columns: 1fr; }
-  .bv-tree { border-right: 0; border-bottom: 1px solid var(--line); }
-  .bv-tree .xs-hide { display: none; }
-  .bv-term { min-height: 160px; }
 }
 @media (max-width: 520px) {
   body { font-size: 1.125rem; }
@@ -353,7 +342,7 @@ footer .brand span { color: #FF8A4D; }
             </div>
           </div>
         </div>
-        <span class="status" data-i18n="status">Werkend prototype</span>
+        <span class="status" data-i18n="status">Versie 0.3.1</span>
       </div>
 
       <p class="claim" data-i18n="claim">Al je servers in één venster, en je hele team op dezelfde lijst.</p>
@@ -364,39 +353,10 @@ footer .brand span { color: #FF8A4D; }
       </div>
 
       <figure class="stage">
-        <div class="panel" aria-hidden="true">
-          <div class="bar"><i></i><i></i><i></i><span>Bridgeview</span></div>
-          <div class="bv-split">
-            <div class="bv-tree">
-              <div class="filter" data-i18n="mock.filter">Filter…</div>
-              <div class="dir" data-i18n="mock.dir1">Productie</div>
-              <div class="srv on"><b></b><span>web-01</span></div>
-              <div class="srv"><b></b><span>db-02</span><u></u></div>
-              <div class="srv"><b></b><span>app-03</span></div>
-              <div class="dir xs-hide" data-i18n="mock.dir2">Netwerk</div>
-              <div class="srv xs-hide"><b></b><span>fw-core</span></div>
-              <div class="srv xs-hide"><b></b><span>sw-floor2</span><u></u></div>
-            </div>
-            <div class="bv-sess">
-              <div class="tabs">
-                <span class="on">web-01<em>RDP</em></span>
-                <span>db-02<em>RDP</em></span>
-                <span>fw-core<em>SSH</em></span>
-              </div>
-              <div class="bv-term">
-                <i class="ok" style="--w:44%"></i>
-                <i style="--w:78%"></i>
-                <i style="--w:64%"></i>
-                <i style="--w:86%"></i>
-                <i style="--w:52%"></i>
-                <i style="--w:70%"></i>
-                <i class="ok" style="--w:38%"></i>
-              </div>
-              <div class="bv-foot"><span data-i18n="mock.acct">Aangemeld via 1Password</span><span>Ctrl+Shift+R</span></div>
-            </div>
-          </div>
-        </div>
-        <figcaption data-i18n="mock.cap">Een schets van het hoofdvenster. Het blauwe bolletje laat zien dat een collega al met die server verbonden is.</figcaption>
+        <a class="shot zoom" href="../img/bridgeview/session.png">
+          <img src="../img/bridgeview/session.png" width="1584" height="992" alt="Bridgeview: links de opgeslagen verbindingen in de mappen Linux, Network en Office, rechts een SSH-sessie naar monitor-01 waarin htop draait. Een blauw bolletje bij sw-floor2 laat zien dat een collega daar verbonden is." data-i18n-alt="alt.hero">
+        </a>
+        <figcaption data-i18n="hero.cap">Een SSH-sessie naar monitor-01, naast de opgeslagen verbindingen. Het blauwe bolletje bij sw-floor2 betekent dat een collega daar al verbonden is.</figcaption>
       </figure>
 
       <ul class="chips">
@@ -436,7 +396,7 @@ footer .brand span { color: #FF8A4D; }
           <p class="eyebrow" data-i18n="how.eyebrow">Zo werkt het</p>
           <h2 data-i18n="how.h2">Wat Bridgeview voor je doet</h2>
         </div>
-        <p class="lead" data-i18n="how.lead">Alles hieronder werkt in het huidige prototype. Bridgeview heeft dezelfde rustige stijl als Harborlight en woont in het systeemvak. De app zelf is er ook in het Nederlands.</p>
+        <p class="lead" data-i18n="how.lead">Alle screenshots komen uit de huidige versie van Bridgeview, met demoservers. Hij heeft dezelfde rustige stijl als Harborlight en woont in het systeemvak. De app zelf is er ook in het Nederlands.</p>
       </div>
       <ul class="features">
         <li>
@@ -470,6 +430,27 @@ footer .brand span { color: #FF8A4D; }
           <p data-i18n="f6.p">Met een wachtwoord uit 1Password, ontgrendeld met Windows Hello, of bij RDP zonder wachtwoord: met een passkey, een smartcard of Windows Hello for Business.</p>
         </li>
       </ul>
+
+      <div class="gallery">
+        <figure>
+          <a class="shot zoom" href="../img/bridgeview/detached.png">
+            <img src="../img/bridgeview/detached.png" width="1006" height="912" loading="lazy" alt="De SSH-sessie naar monitor-01 in een eigen venster, met de knoppen Reconnect en Move back." data-i18n-alt="alt.g1">
+          </a>
+          <figcaption data-i18n="g1.cap">Een tab in een eigen venster, bijvoorbeeld op een tweede scherm. Met Move back staat hij weer in de tabbalk, en de verbinding blijft open.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot zoom" href="../img/bridgeview/add-server.png">
+            <img src="../img/bridgeview/add-server.png" width="734" height="892" loading="lazy" alt="Add server, stap 3 van 4: hoe meld je je aan? Een vast account dat zich aanmeldt met een passkey via Microsoft Entra ID, beschermd met Remote Credential Guard." data-i18n-alt="alt.g2">
+          </a>
+          <figcaption data-i18n="g2.cap">Een nieuwe server in vier stappen. Deze meldt zich aan met een passkey, beschermd met Remote Credential Guard.</figcaption>
+        </figure>
+        <figure class="full">
+          <a class="shot zoom" href="../img/bridgeview/settings-account.png">
+            <img src="../img/bridgeview/settings-account.png" width="1584" height="992" loading="lazy" alt="Instellingen, Saved connections: het persoonlijke beheeraccount adm-alex, dat zijn wachtwoord uit 1Password haalt, naast de andere aanmeldopties passkey, smartcard en Windows Credential Manager." data-i18n-alt="alt.g3">
+          </a>
+          <figcaption data-i18n="g3.cap">Iedereen stelt zijn eigen beheeraccount in, in zijn eigen instellingen en nooit in de gedeelde lijst. Hier komt het wachtwoord uit 1Password op het moment dat je verbindt.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -511,7 +492,7 @@ footer .brand span { color: #FF8A4D; }
       </div>
       <div class="editions">
         <article class="card">
-          <h3 data-i18n="e1.h">In het prototype</h3>
+          <h3 data-i18n="e1.h">In versie 0.3.1</h3>
           <p class="sub" data-i18n="e1.sub">Werkt nu al</p>
           <ul>
             <li data-i18n="e1.a">RDP en SSH als tabbladen, of in een eigen venster</li>
@@ -519,17 +500,17 @@ footer .brand span { color: #FF8A4D; }
             <li data-i18n="e1.c">Mappen met een filter, een wizard en een standaardaccount per map</li>
             <li data-i18n="e1.d">Een gedeelde lijst, met een blauw bolletje als een collega verbonden is</li>
             <li data-i18n="e1.e">Je eigen beheeraccount, via 1Password, een passkey of een smartcard</li>
+            <li data-i18n="e1.f">Scherpe RDP-sessies op schermen met hoge DPI, die de schaal van je scherm volgen</li>
+            <li data-i18n="e1.g">Passkeys voor SSH, met een security key, pincode of Windows Hello</li>
+            <li data-i18n="e1.h2">Je tabbladen van de vorige keer terug, en SQL Server of PostgreSQL voor grotere teams</li>
           </ul>
         </article>
         <article class="card pro">
           <h3 data-i18n="e2.h">Binnenkort</h3>
           <p class="sub" data-i18n="e2.sub">Volgende stappen</p>
           <ul>
-            <li data-i18n="e2.a">Scherpe RDP-sessies op schermen met hoge DPI, ook als je een venster naar een ander scherm verplaatst</li>
-            <li data-i18n="e2.b">Passkeys voor SSH, met FIDO2-sleutels</li>
             <li data-i18n="e2.c">Een duidelijke melding als de server een sessie beëindigt</li>
-            <li data-i18n="e2.d">Je tabbladen van de vorige keer terug als je Bridgeview start</li>
-            <li data-i18n="e2.e">SQL Server of PostgreSQL voor grotere teams</li>
+            <li data-i18n="e2.f">Een licentie direct kopen in onze webshop</li>
           </ul>
         </article>
       </div>
@@ -541,16 +522,17 @@ footer .brand span { color: #FF8A4D; }
     <div class="wrap now-grid">
       <div>
         <p class="eyebrow" data-i18n="st.eyebrow">Waar we nu staan</p>
-        <h2 data-i18n="st.h2">Het prototype werkt, nu de echte test</h2>
-        <p style="margin-top:24px" data-i18n="st.p">RDP- en SSH-tabs, opgeslagen verbindingen, een gedeelde lijst voor je team en veilig aanmelden werken allemaal. SSH is volledig getest. Nu testen we de rest in een echte omgeving, met RDP-servers, een domein en een netwerkshare die door meerdere computers wordt gebruikt.</p>
+        <h2 data-i18n="st.h2">De eerste release is uit</h2>
+        <p style="margin-top:24px" data-i18n="st.p">Versie 0.3.1 is uit, met een Windows-installer en automatische updates. Naast alles uit het prototype heeft hij scherpe RDP-sessies op schermen met hoge DPI, passkeys voor SSH, je tabbladen van de vorige keer en ondersteuning voor SQL Server of PostgreSQL. Een licentie vraag je voorlopig op deze pagina aan.</p>
       </div>
       <ol class="track">
         <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t1.h">RDP en SSH in tabbladen</strong><span data-i18n="t1.p">Opnieuw verbinden met één klik, instellingen, systeemvak en vier talen, in de stijl van Harborlight.</span></li>
         <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t2.h">Tabs in een eigen venster</strong><span data-i18n="t2.p">Sleep een tab los en zet hem weer terug. De verbinding blijft open.</span></li>
         <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t3.h">Opgeslagen verbindingen</strong><span data-i18n="t3.p">Mappen, een filter, een wizard voor nieuwe servers en een standaardaccount per map.</span></li>
         <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t4.h">Samenwerken en veilig aanmelden</strong><span data-i18n="t4.p">Een gedeelde lijst met een blauw bolletje voor collega’s, en aanmelden via 1Password, een passkey of een smartcard.</span></li>
-        <li class="now"><span class="tag" data-i18n="tag.now">Nu</span><strong data-i18n="t5.h">Testen in een echte omgeving</strong><span data-i18n="t5.p">RDP-servers, een domein en een netwerkshare met meerdere computers.</span></li>
-        <li><span class="tag" data-i18n="tag.next">Daarna</span><strong data-i18n="t6.h">Scherpe schermen en SSH-passkeys</strong><span data-i18n="t6.p">RDP dat de schaal van je scherm volgt, en FIDO2-sleutels voor SSH.</span></li>
+        <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t5.h">Scherpe schermen en SSH-passkeys</strong><span data-i18n="t5.p">RDP dat de schaal van je scherm volgt, en security keys voor SSH.</span></li>
+        <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t6.h">Eerste release: versie 0.3.1</strong><span data-i18n="t6.p">Een Windows-installer met automatische updates.</span></li>
+        <li class="now"><span class="tag" data-i18n="tag.now">Nu</span><strong data-i18n="t7.h">Licenties voor teams</strong><span data-i18n="t7.p">Vraag er nu hieronder een aan; later via een webshop.</span></li>
       </ol>
     </div>
   </section>
@@ -625,19 +607,19 @@ footer .brand span { color: #FF8A4D; }
   // Engels staat in de HTML zelf; hier alleen de Nederlandse vertaling.
   var NL = {
     'title': 'Bridgeview – verbindingsmanager voor Windows | BedrockDock',
-    'og.alt': 'BedrockDock: tools voor IT-beheerders en apps voor thuis.',
+    'og.alt': 'Bridgeview met de opgeslagen verbindingen in mappen en een SSH-sessie naar monitor-01.',
     'desc': 'Bridgeview brengt al je servers samen in één venster: RDP- en SSH-sessies als tabbladen, één gedeelde lijst voor je team en aanmelden met je eigen beheeraccount, via 1Password of helemaal zonder wachtwoord.',
     'aria.home': 'BedrockDock, naar de homepage',
     'nav.why': 'Waarom', 'nav.how': 'Zo werkt het', 'nav.care': 'Veiligheid', 'nav.status': 'Waar we staan', 'nav.license': 'Licentie',
     'cta': 'Licentie aanvragen',
     'crumb': '← Alle apps en tools',
     'sub': 'Verbindingsmanager voor Windows',
-    'status': 'Werkend prototype',
+    'status': 'Versie 0.3.1',
     'claim': 'Al je servers in één venster, en je hele team op dezelfde lijst.',
     'lead': 'Bridgeview opent RDP- en SSH-sessies als tabbladen, haalt een verbroken sessie met één klik terug en zet je verbindingen in mappen met een filter. Je team deelt één lijst, en iedereen logt in met zijn eigen beheeraccount: met een wachtwoord uit 1Password, of helemaal zonder wachtwoord.',
     'hero.cta1': 'Licentie aanvragen', 'hero.cta2': 'Bekijk hoe het werkt',
-    'mock.filter': 'Filter…', 'mock.dir1': 'Productie', 'mock.dir2': 'Netwerk', 'mock.acct': 'Aangemeld via 1Password',
-    'mock.cap': 'Een schets van het hoofdvenster. Het blauwe bolletje laat zien dat een collega al met die server verbonden is.',
+    'alt.hero': 'Bridgeview: links de opgeslagen verbindingen in de mappen Linux, Network en Office, rechts een SSH-sessie naar monitor-01 waarin htop draait. Een blauw bolletje bij sw-floor2 laat zien dat een collega daar verbonden is.',
+    'hero.cap': 'Een SSH-sessie naar monitor-01, naast de opgeslagen verbindingen. Het blauwe bolletje bij sw-floor2 betekent dat een collega daar al verbonden is.',
     'chip1': 'RDP en SSH in tabbladen', 'chip2': 'Eén lijst voor je team', 'chip3': '1Password, passkey of smartcard', 'chip4': 'Nederlands, Engels, Duits en Frans',
 
     'why.eyebrow': 'Waarom we hem bouwen',
@@ -651,7 +633,13 @@ footer .brand span { color: #FF8A4D; }
 
     'how.eyebrow': 'Zo werkt het',
     'how.h2': 'Wat Bridgeview voor je doet',
-    'how.lead': 'Alles hieronder werkt in het huidige prototype. Bridgeview heeft dezelfde rustige stijl als Harborlight en woont in het systeemvak. De app zelf is er ook in het Nederlands.',
+    'how.lead': 'Alle screenshots komen uit de huidige versie van Bridgeview, met demoservers. Hij heeft dezelfde rustige stijl als Harborlight en woont in het systeemvak. De app zelf is er ook in het Nederlands.',
+    'alt.g1': 'De SSH-sessie naar monitor-01 in een eigen venster, met de knoppen Reconnect en Move back.',
+    'g1.cap': 'Een tab in een eigen venster, bijvoorbeeld op een tweede scherm. Met Move back staat hij weer in de tabbalk, en de verbinding blijft open.',
+    'alt.g2': 'Add server, stap 3 van 4: hoe meld je je aan? Een vast account dat zich aanmeldt met een passkey via Microsoft Entra ID, beschermd met Remote Credential Guard.',
+    'g2.cap': 'Een nieuwe server in vier stappen. Deze meldt zich aan met een passkey, beschermd met Remote Credential Guard.',
+    'alt.g3': 'Instellingen, Saved connections: het persoonlijke beheeraccount adm-alex, dat zijn wachtwoord uit 1Password haalt, naast de andere aanmeldopties passkey, smartcard en Windows Credential Manager.',
+    'g3.cap': 'Iedereen stelt zijn eigen beheeraccount in, in zijn eigen instellingen en nooit in de gedeelde lijst. Hier komt het wachtwoord uit 1Password op het moment dat je verbindt.',
     'f1.h': 'Elke server in één venster', 'f1.p': 'RDP- en SSH-sessies openen als tabbladen. Wissel ertussen zonder dat de verbinding wegvalt.',
     'f2.h': 'Een tab in een eigen venster', 'f2.p': 'Sleep een tab los, bijvoorbeeld naar een tweede scherm, en zet hem later weer terug. De verbinding blijft open.',
     'f3.h': 'Terug met één klik', 'f3.p': 'Een verbroken of vergrendelde sessie komt terug met één klik of Ctrl+Shift+R, ook vanuit de sessie zelf.',
@@ -668,21 +656,26 @@ footer .brand span { color: #FF8A4D; }
 
     'ed.eyebrow': 'Nu en straks',
     'ed.h2': 'Wat nu al werkt, en wat eraan komt',
-    'e1.h': 'In het prototype', 'e1.sub': 'Werkt nu al',
+    'e1.h': 'In versie 0.3.1', 'e1.sub': 'Werkt nu al',
     'e1.a': 'RDP en SSH als tabbladen, of in een eigen venster', 'e1.b': 'Een verbroken of vergrendelde sessie terug met één klik of Ctrl+Shift+R, ook vanuit de sessie zelf', 'e1.c': 'Mappen met een filter, een wizard en een standaardaccount per map', 'e1.d': 'Een gedeelde lijst, met een blauw bolletje als een collega verbonden is', 'e1.e': 'Je eigen beheeraccount, via 1Password, een passkey of een smartcard',
-    'e2.h': 'Binnenkort', 'e2.sub': 'Volgende stappen',
-    'e2.a': 'Scherpe RDP-sessies op schermen met hoge DPI, ook als je een venster naar een ander scherm verplaatst', 'e2.b': 'Passkeys voor SSH, met FIDO2-sleutels', 'e2.c': 'Een duidelijke melding als de server een sessie beëindigt', 'e2.d': 'Je tabbladen van de vorige keer terug als je Bridgeview start', 'e2.e': 'SQL Server of PostgreSQL voor grotere teams',
+    'e2.h': 'Binnenkort', 'e2.sub': 'Volgende stappen', 'e2.c': 'Een duidelijke melding als de server een sessie beëindigt',
 
     'st.eyebrow': 'Waar we nu staan',
-    'st.h2': 'Het prototype werkt, nu de echte test',
-    'st.p': 'RDP- en SSH-tabs, opgeslagen verbindingen, een gedeelde lijst voor je team en veilig aanmelden werken allemaal. SSH is volledig getest. Nu testen we de rest in een echte omgeving, met RDP-servers, een domein en een netwerkshare die door meerdere computers wordt gebruikt.',
+    'st.h2': 'De eerste release is uit',
+    'st.p': 'Versie 0.3.1 is uit, met een Windows-installer en automatische updates. Naast alles uit het prototype heeft hij scherpe RDP-sessies op schermen met hoge DPI, passkeys voor SSH, je tabbladen van de vorige keer en ondersteuning voor SQL Server of PostgreSQL. Een licentie vraag je voorlopig op deze pagina aan.',
+    'e1.f': 'Scherpe RDP-sessies op schermen met hoge DPI, die de schaal van je scherm volgen',
+    'e1.g': 'Passkeys voor SSH, met een security key, pincode of Windows Hello',
+    'e1.h2': 'Je tabbladen van de vorige keer terug, en SQL Server of PostgreSQL voor grotere teams',
+    'e2.f': 'Een licentie direct kopen in onze webshop',
+    't7.h': 'Licenties voor teams',
+    't7.p': 'Vraag er nu hieronder een aan; later via een webshop.',
     'tag.done': 'Klaar', 'tag.now': 'Nu', 'tag.next': 'Daarna',
     't1.h': 'RDP en SSH in tabbladen', 't1.p': 'Opnieuw verbinden met één klik, instellingen, systeemvak en vier talen, in de stijl van Harborlight.',
     't2.h': 'Tabs in een eigen venster', 't2.p': 'Sleep een tab los en zet hem weer terug. De verbinding blijft open.',
     't3.h': 'Opgeslagen verbindingen', 't3.p': 'Mappen, een filter, een wizard voor nieuwe servers en een standaardaccount per map.',
     't4.h': 'Samenwerken en veilig aanmelden', 't4.p': 'Een gedeelde lijst met een blauw bolletje voor collega’s, en aanmelden via 1Password, een passkey of een smartcard.',
-    't5.h': 'Testen in een echte omgeving', 't5.p': 'RDP-servers, een domein en een netwerkshare met meerdere computers.',
-    't6.h': 'Scherpe schermen en SSH-passkeys', 't6.p': 'RDP dat de schaal van je scherm volgt, en FIDO2-sleutels voor SSH.',
+    't5.h': 'Scherpe schermen en SSH-passkeys', 't5.p': 'RDP dat de schaal van je scherm volgt, en security keys voor SSH.',
+    't6.h': 'Eerste release: versie 0.3.1', 't6.p': 'Een Windows-installer met automatische updates.',
 
     'lic.eyebrow': 'Licentie',
     'lic.h2': 'Vraag een licentie aan voor je team',
@@ -729,6 +722,7 @@ footer .brand span { color: #FF8A4D; }
   // Engelse teksten één keer uit de HTML bewaren, zodat terugschakelen werkt.
   var EN = { 'title': document.title, 'desc': document.querySelector('meta[name="description"]').getAttribute('content') };
   document.querySelectorAll('[data-i18n]').forEach(function (el) { EN[el.getAttribute('data-i18n')] = el.textContent; });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { EN[el.getAttribute('data-i18n-alt')] = el.getAttribute('alt'); });
   document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { EN[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
 
   // Elke taal heeft een eigen URL (/bridgeview.html en /nl/bridgeview.html). De knop gaat naar de andere versie.
@@ -744,6 +738,7 @@ footer .brand span { color: #FF8A4D; }
     document.title = t('title');
     document.querySelector('meta[name="description"]').setAttribute('content', t('desc'));
     document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = t(el.getAttribute('data-i18n')); if (v) el.textContent = v; });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-alt')); if (v) el.setAttribute('alt', v); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-aria')); if (v) el.setAttribute('aria-label', v); });
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
