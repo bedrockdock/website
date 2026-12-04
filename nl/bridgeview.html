@@ -37,6 +37,8 @@
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "Remote desktop and SSH connection manager",
       "operatingSystem": "Windows",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Free for personal use. A paid license is needed for a shared database." },
+      "downloadUrl": "https://apps.microsoft.com/detail/9MTFKFBT6FST?hl=nl-NL&gl=NL",
       "inLanguage": ["en", "nl", "de", "fr"],
       "image": "https://bedrockdock.com/img/bridgeview/session.png",
       "screenshot": [
@@ -307,7 +309,7 @@ footer .brand span { color: #FF8A4D; }
       </ul>
     </nav>
     <div class="nav-right">
-      <a class="btn" href="#license" data-i18n="cta">Licentie aanvragen</a>
+      <a class="btn" href="https://apps.microsoft.com/detail/9MTFKFBT6FST?hl=nl-NL&amp;gl=NL" data-i18n="cta">Downloaden</a>
       <div class="lang" role="group" aria-label="Taal / Language" data-alt="../bridgeview.html">
         <button type="button" data-lang="nl" aria-pressed="true">NL</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -348,8 +350,8 @@ footer .brand span { color: #FF8A4D; }
       <p class="claim" data-i18n="claim">Al je servers in één venster, en je hele team op dezelfde lijst.</p>
       <p class="lead" data-i18n="lead">Bridgeview opent RDP- en SSH-sessies als tabbladen, haalt een verbroken sessie met één klik terug en zet je verbindingen in mappen met een filter. Je team deelt één lijst, en iedereen logt in met zijn eigen beheeraccount: met een wachtwoord uit 1Password, of helemaal zonder wachtwoord.</p>
       <div class="actions">
-        <a class="btn" href="#license" data-i18n="hero.cta1">Licentie aanvragen</a>
-        <a class="btn ghost" href="#how" data-i18n="hero.cta2">Bekijk hoe het werkt</a>
+        <a class="btn" href="https://apps.microsoft.com/detail/9MTFKFBT6FST?hl=nl-NL&amp;gl=NL" data-i18n="hero.dl">Download in de Microsoft Store</a>
+        <a class="btn ghost" href="#license" data-i18n="hero.cta1">Licentie aanvragen</a>
       </div>
 
       <figure class="stage">
@@ -363,6 +365,7 @@ footer .brand span { color: #FF8A4D; }
         <li data-i18n="chip1">RDP en SSH in tabbladen</li>
         <li data-i18n="chip2">Eén lijst voor je team</li>
         <li data-i18n="chip3">1Password, passkey of smartcard</li>
+        <li data-i18n="chip5">Gratis voor eigen gebruik</li>
         <li data-i18n="chip4">Nederlands, Engels, Duits en Frans</li>
       </ul>
     </div>
@@ -422,7 +425,7 @@ footer .brand span { color: #FF8A4D; }
         <li>
           <span class="num">05</span>
           <h3 data-i18n="f5.h">Eén lijst voor je team</h3>
-          <p data-i18n="f5.p">Het hele team werkt vanuit dezelfde verbindingen, en een blauw bolletje laat zien wanneer een collega al in een sessie zit.</p>
+          <p data-i18n="f5.p">Met een teamlicentie werkt het hele team vanuit dezelfde verbindingen in een gedeelde database, en een blauw bolletje laat zien wanneer een collega al in een sessie zit.</p>
         </li>
         <li>
           <span class="num">06</span>
@@ -523,7 +526,7 @@ footer .brand span { color: #FF8A4D; }
       <div>
         <p class="eyebrow" data-i18n="st.eyebrow">Waar we nu staan</p>
         <h2 data-i18n="st.h2">De eerste release is uit</h2>
-        <p style="margin-top:24px" data-i18n="st.p">Bridgeview is uit, met een Windows-installer en automatische updates. Naast alles uit het prototype heeft hij scherpe RDP-sessies op schermen met hoge DPI, passkeys voor SSH, je tabbladen van de vorige keer en ondersteuning voor SQL Server of PostgreSQL. Een licentie vraag je voorlopig op deze pagina aan.</p>
+        <p style="margin-top:24px" data-i18n="st.p">Bridgeview is uit en staat in de Microsoft Store, met automatische updates. Naast alles uit het prototype heeft hij scherpe RDP-sessies op schermen met hoge DPI, passkeys voor SSH, je tabbladen van de vorige keer en ondersteuning voor SQL Server of PostgreSQL. Voor eigen gebruik is hij gratis; voor een gedeelde database met je team vraag je een licentie aan op deze pagina.</p>
       </div>
       <ol class="track">
         <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t1.h">RDP en SSH in tabbladen</strong><span data-i18n="t1.p">Opnieuw verbinden met één klik, instellingen, systeemvak en vier talen, in de stijl van Harborlight.</span></li>
@@ -531,8 +534,8 @@ footer .brand span { color: #FF8A4D; }
         <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t3.h">Opgeslagen verbindingen</strong><span data-i18n="t3.p">Mappen, een filter, een wizard voor nieuwe servers en een standaardaccount per map.</span></li>
         <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t4.h">Samenwerken en veilig aanmelden</strong><span data-i18n="t4.p">Een gedeelde lijst met een blauw bolletje voor collega’s, en aanmelden via 1Password, een passkey of een smartcard.</span></li>
         <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t5.h">Scherpe schermen en SSH-passkeys</strong><span data-i18n="t5.p">RDP dat de schaal van je scherm volgt, en security keys voor SSH.</span></li>
-        <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t6.h">Eerste release</strong><span data-i18n="t6.p">Een Windows-installer met automatische updates.</span></li>
-        <li class="now"><span class="tag" data-i18n="tag.now">Nu</span><strong data-i18n="t7.h">Licenties voor teams</strong><span data-i18n="t7.p">Vraag er nu hieronder een aan; later via een webshop.</span></li>
+        <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t6.h">Eerste release</strong><span data-i18n="t6.p">In de Microsoft Store, met automatische updates.</span></li>
+        <li class="now"><span class="tag" data-i18n="tag.now">Nu</span><strong data-i18n="t7.h">Licenties voor teams</strong><span data-i18n="t7.p">Voor een gedeelde database. Vraag er nu hieronder een aan; later via een webshop.</span></li>
       </ol>
     </div>
   </section>
@@ -544,11 +547,11 @@ footer .brand span { color: #FF8A4D; }
         <div>
           <p class="eyebrow" data-i18n="lic.eyebrow">Licentie</p>
           <h2 data-i18n="lic.h2">Vraag een licentie aan voor je team</h2>
-          <p class="lead" data-i18n="lic.lead">Bridgeview staat nog niet in een webshop. Tot die tijd vraag je hier een licentie aan en regelen we het persoonlijk met je.</p>
+          <p class="lead" data-i18n="lic.lead">Bridgeview is gratis voor eigen gebruik. Voor een gedeelde database, zodat je hele team vanuit dezelfde lijst werkt, heb je een betaalde licentie nodig. Die staat nog niet in een webshop: tot die tijd vraag je hem hier aan en regelen we het persoonlijk met je.</p>
           <ol class="steps">
             <li data-i18n="lic.s1">Vertel wie je bent en met hoeveel beheerders je Bridgeview gaat gebruiken.</li>
             <li data-i18n="lic.s2">We mailen je terug met de mogelijkheden en de volgende stappen.</li>
-            <li data-i18n="lic.s3">Je krijgt je licentie en de downloadlink.</li>
+            <li data-i18n="lic.s3">Je krijgt je licentie. Bridgeview zelf download je in de Microsoft Store.</li>
           </ol>
         </div>
 
@@ -611,16 +614,16 @@ footer .brand span { color: #FF8A4D; }
     'desc': 'Bridgeview brengt al je servers samen in één venster: RDP- en SSH-sessies als tabbladen, één gedeelde lijst voor je team en aanmelden met je eigen beheeraccount, via 1Password of helemaal zonder wachtwoord.',
     'aria.home': 'BedrockDock, naar de homepage',
     'nav.why': 'Waarom', 'nav.how': 'Zo werkt het', 'nav.care': 'Veiligheid', 'nav.status': 'Waar we staan', 'nav.license': 'Licentie',
-    'cta': 'Licentie aanvragen',
+    'cta': 'Downloaden',
     'crumb': '← Alle apps en tools',
     'sub': 'Verbindingsmanager voor Windows',
     'status': 'Beschikbaar',
     'claim': 'Al je servers in één venster, en je hele team op dezelfde lijst.',
     'lead': 'Bridgeview opent RDP- en SSH-sessies als tabbladen, haalt een verbroken sessie met één klik terug en zet je verbindingen in mappen met een filter. Je team deelt één lijst, en iedereen logt in met zijn eigen beheeraccount: met een wachtwoord uit 1Password, of helemaal zonder wachtwoord.',
-    'hero.cta1': 'Licentie aanvragen', 'hero.cta2': 'Bekijk hoe het werkt',
+    'hero.dl': 'Download in de Microsoft Store', 'hero.cta1': 'Licentie aanvragen',
     'alt.hero': 'Bridgeview: links de opgeslagen verbindingen in de mappen Linux, Network en Office, rechts een SSH-sessie naar monitor-01 waarin htop draait. Een blauw bolletje bij sw-floor2 laat zien dat een collega daar verbonden is.',
     'hero.cap': 'Een SSH-sessie naar monitor-01, naast de opgeslagen verbindingen. Het blauwe bolletje bij sw-floor2 betekent dat een collega daar al verbonden is.',
-    'chip1': 'RDP en SSH in tabbladen', 'chip2': 'Eén lijst voor je team', 'chip3': '1Password, passkey of smartcard', 'chip4': 'Nederlands, Engels, Duits en Frans',
+    'chip1': 'RDP en SSH in tabbladen', 'chip2': 'Eén lijst voor je team', 'chip3': '1Password, passkey of smartcard', 'chip5': 'Gratis voor eigen gebruik', 'chip4': 'Nederlands, Engels, Duits en Frans',
 
     'why.eyebrow': 'Waarom we hem bouwen',
     'why.h2': 'Tien vensters, drie tools en een lijst die niemand bijhoudt.',
@@ -644,7 +647,7 @@ footer .brand span { color: #FF8A4D; }
     'f2.h': 'Een tab in een eigen venster', 'f2.p': 'Sleep een tab los, bijvoorbeeld naar een tweede scherm, en zet hem later weer terug. De verbinding blijft open.',
     'f3.h': 'Terug met één klik', 'f3.p': 'Een verbroken of vergrendelde sessie komt terug met één klik of Ctrl+Shift+R, ook vanuit de sessie zelf.',
     'f4.h': 'De juiste server in een paar toetsaanslagen', 'f4.p': 'Opgeslagen verbindingen in mappen met een filter, een wizard voor nieuwe servers en een standaardaccount per map.',
-    'f5.h': 'Eén lijst voor je team', 'f5.p': 'Het hele team werkt vanuit dezelfde verbindingen, en een blauw bolletje laat zien wanneer een collega al in een sessie zit.',
+    'f5.h': 'Eén lijst voor je team', 'f5.p': 'Met een teamlicentie werkt het hele team vanuit dezelfde verbindingen in een gedeelde database, en een blauw bolletje laat zien wanneer een collega al in een sessie zit.',
     'f6.h': 'Aanmelden zoals jij wilt', 'f6.p': 'Met een wachtwoord uit 1Password, ontgrendeld met Windows Hello, of bij RDP zonder wachtwoord: met een passkey, een smartcard of Windows Hello for Business.',
 
     'care.eyebrow': 'Waar we op letten',
@@ -662,27 +665,27 @@ footer .brand span { color: #FF8A4D; }
 
     'st.eyebrow': 'Waar we nu staan',
     'st.h2': 'De eerste release is uit',
-    'st.p': 'Bridgeview is uit, met een Windows-installer en automatische updates. Naast alles uit het prototype heeft hij scherpe RDP-sessies op schermen met hoge DPI, passkeys voor SSH, je tabbladen van de vorige keer en ondersteuning voor SQL Server of PostgreSQL. Een licentie vraag je voorlopig op deze pagina aan.',
+    'st.p': 'Bridgeview is uit en staat in de Microsoft Store, met automatische updates. Naast alles uit het prototype heeft hij scherpe RDP-sessies op schermen met hoge DPI, passkeys voor SSH, je tabbladen van de vorige keer en ondersteuning voor SQL Server of PostgreSQL. Voor eigen gebruik is hij gratis; voor een gedeelde database met je team vraag je een licentie aan op deze pagina.',
     'e1.f': 'Scherpe RDP-sessies op schermen met hoge DPI, die de schaal van je scherm volgen',
     'e1.g': 'Passkeys voor SSH, met een security key, pincode of Windows Hello',
     'e1.h2': 'Je tabbladen van de vorige keer terug, en SQL Server of PostgreSQL voor grotere teams',
     'e2.f': 'Een licentie direct kopen in onze webshop',
     't7.h': 'Licenties voor teams',
-    't7.p': 'Vraag er nu hieronder een aan; later via een webshop.',
+    't7.p': 'Voor een gedeelde database. Vraag er nu hieronder een aan; later via een webshop.',
     'tag.done': 'Klaar', 'tag.now': 'Nu', 'tag.next': 'Daarna',
     't1.h': 'RDP en SSH in tabbladen', 't1.p': 'Opnieuw verbinden met één klik, instellingen, systeemvak en vier talen, in de stijl van Harborlight.',
     't2.h': 'Tabs in een eigen venster', 't2.p': 'Sleep een tab los en zet hem weer terug. De verbinding blijft open.',
     't3.h': 'Opgeslagen verbindingen', 't3.p': 'Mappen, een filter, een wizard voor nieuwe servers en een standaardaccount per map.',
     't4.h': 'Samenwerken en veilig aanmelden', 't4.p': 'Een gedeelde lijst met een blauw bolletje voor collega’s, en aanmelden via 1Password, een passkey of een smartcard.',
     't5.h': 'Scherpe schermen en SSH-passkeys', 't5.p': 'RDP dat de schaal van je scherm volgt, en security keys voor SSH.',
-    't6.h': 'Eerste release', 't6.p': 'Een Windows-installer met automatische updates.',
+    't6.h': 'Eerste release', 't6.p': 'In de Microsoft Store, met automatische updates.',
 
     'lic.eyebrow': 'Licentie',
     'lic.h2': 'Vraag een licentie aan voor je team',
-    'lic.lead': 'Bridgeview staat nog niet in een webshop. Tot die tijd vraag je hier een licentie aan en regelen we het persoonlijk met je.',
+    'lic.lead': 'Bridgeview is gratis voor eigen gebruik. Voor een gedeelde database, zodat je hele team vanuit dezelfde lijst werkt, heb je een betaalde licentie nodig. Die staat nog niet in een webshop: tot die tijd vraag je hem hier aan en regelen we het persoonlijk met je.',
     'lic.s1': 'Vertel wie je bent en met hoeveel beheerders je Bridgeview gaat gebruiken.',
     'lic.s2': 'We mailen je terug met de mogelijkheden en de volgende stappen.',
-    'lic.s3': 'Je krijgt je licentie en de downloadlink.',
+    'lic.s3': 'Je krijgt je licentie. Bridgeview zelf download je in de Microsoft Store.',
     'f.name': 'Je naam', 'f.email': 'Zakelijk e-mailadres', 'f.org': 'Organisatie', 'f.seats': 'Aantal beheerders',
     'f.kind': 'Wat wil je?', 'f.k1': 'Een licentie voor mijn team', 'f.k2': 'Eerst proberen met mijn team', 'f.k3': 'Een vraag over licenties',
     'f.msg': 'Nog iets wat we moeten weten?', 'f.optional': '(optioneel)',
