@@ -13,6 +13,7 @@ const PAGES = [
   { file: 'harborlight.html', url: '/harborlight.html', nlUrl: '/nl/harborlight.html', alt: '../harborlight.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
   { file: 'bridgeview.html', url: '/bridgeview.html', nlUrl: '/nl/bridgeview.html', alt: '../bridgeview.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
   { file: 'bridgeview-privacy.html', url: '/bridgeview-privacy.html', nlUrl: '/nl/bridgeview-privacy.html', alt: '../bridgeview-privacy.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
+  { file: 'bridgeview-1password.html', url: '/bridgeview-1password.html', nlUrl: '/nl/bridgeview-1password.html', alt: '../bridgeview-1password.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
 ];
 
 function evalDict(src, re) {
@@ -53,7 +54,10 @@ function build(page) {
     .replace('<meta property="og:locale:alternate" content="nl_NL">', '<meta property="og:locale:alternate" content="en_US">')
     .replace('<link rel="canonical" href="' + SITE + page.url + '">', '<link rel="canonical" href="' + SITE + page.nlUrl + '">')
     .replace('<meta property="og:url" content="' + SITE + page.url + '">', '<meta property="og:url" content="' + SITE + page.nlUrl + '">')
-    .replace(SITE + '/img/og-home.png', SITE + '/img/og-home-nl.png');
+    .replace(SITE + '/img/og-home.png', SITE + '/img/og-home-nl.png')
+    // Microsoft Store in het Nederlands.
+    .replace(/(href="https:\/\/apps\.microsoft\.com\/detail\/\w+)\?hl=en-US"/g, '$1?hl=nl-NL&amp;gl=NL"')
+    .replace(/("downloadUrl": "https:\/\/apps\.microsoft\.com\/detail\/\w+)"/, '$1?hl=nl-NL&gl=NL"');
 
   if (nl['og.alt']) html = html.replace(/(<meta property="og:image:alt" content=")[^"]*"/, '$1' + escAttr(nl['og.alt']) + '"');
 

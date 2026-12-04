@@ -231,6 +231,27 @@ section { position: relative; }
 .track strong { font-family: var(--display); font-size: 1.15rem; }
 .track span:last-child { color: var(--muted); font-size: 1rem; }
 
+/* Gratis of met licentie */
+.compare { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--l3); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.compare th, .compare td { padding: 16px clamp(14px, 2.4vw, 28px); text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.compare thead th { border-top: 0; font-family: var(--display); font-size: 1.15rem; font-weight: 700; padding-top: 22px; padding-bottom: 18px; }
+.compare thead th .plan-sub { display: block; font-size: .9rem; font-weight: 500; color: var(--stone); margin-top: 4px; }
+.compare th[scope="row"] { font-weight: 400; color: var(--text); font-size: 1.06rem; }
+.compare th[scope="row"] small { display: block; color: var(--muted); font-size: .95rem; margin-top: 2px; }
+.compare td { width: 24%; color: var(--muted); font-size: 1rem; }
+.compare .lic { background: rgba(232, 89, 12, .07); }
+.compare thead .lic { color: var(--accent-text); box-shadow: inset 0 3px 0 var(--accent); }
+.compare .group th { font-family: var(--display); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--stone); padding-top: 22px; padding-bottom: 10px; background: var(--l2); }
+.yes, .no { font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+.yes { color: var(--accent-text); }
+.no { color: var(--stone-dark); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.compare-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; margin: clamp(40px, 6vw, 56px) 0 0; padding: 0; }
+.compare-notes li { border-top: 3px solid var(--stone-dark); padding-top: 18px; }
+.compare-notes h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+.compare-notes p { color: var(--muted); font-size: 1.02rem; }
+.compare-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(32px, 5vw, 48px); }
+
 /* Licentie aanvragen */
 .license { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
 .license h2 { max-width: 14ch; }
@@ -265,7 +286,7 @@ footer .brand span { color: #FF8A4D; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .head, .story, .editions, .now-grid, .hero-top, .license, .principles, .gallery { grid-template-columns: 1fr; }
+  .head, .story, .editions, .now-grid, .hero-top, .license, .principles, .gallery, .compare-notes { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr 1fr; }
   .head .lead { justify-self: start; }
   .nav ul { display: none; }
@@ -279,6 +300,10 @@ footer .brand span { color: #FF8A4D; }
   .app-icon { width: 56px; height: 56px; }
   .track li { grid-template-columns: 1fr; }
   .track .tag { grid-row: auto; }
+  .compare th, .compare td { padding: 12px 10px; }
+  .compare th[scope="row"] { font-size: 1rem; }
+  .compare td { width: 26%; font-size: .92rem; }
+  .compare thead th { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -304,7 +329,7 @@ footer .brand span { color: #FF8A4D; }
         <li><a href="#how" data-i18n="nav.how">How it works</a></li>
         <li><a href="#care" data-i18n="nav.care">Security</a></li>
         <li><a href="#status" data-i18n="nav.status">Where we are</a></li>
-        <li><a href="#license" data-i18n="nav.license">License</a></li>
+        <li><a href="#compare" data-i18n="nav.license">License</a></li>
       </ul>
     </nav>
     <div class="nav-right">
@@ -539,6 +564,114 @@ footer .brand span { color: #FF8A4D; }
     </div>
   </section>
 
+  <!-- GRATIS OF MET LICENTIE -->
+  <section class="layer s2" id="compare">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow" data-i18n="cmp.eyebrow">Free or with a license</p>
+          <h2 data-i18n="cmp.h2">Free on your own computer. With a license, for your whole team.</h2>
+        </div>
+        <p class="lead" data-i18n="cmp.lead">The free version is not a trial: on one computer you get all of Bridgeview, for as long as you like. A license adds what you need as soon as more than one person manages the same servers.</p>
+      </div>
+
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col"><span class="vh" data-i18n="cmp.col0">Feature</span></th>
+            <th scope="col"><span data-i18n="cmp.free">Free</span><span class="plan-sub" data-i18n="cmp.free.sub">One computer</span></th>
+            <th scope="col" class="lic"><span data-i18n="cmp.paid">With a license</span><span class="plan-sub" data-i18n="cmp.paid.sub">Your team, per year</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th scope="colgroup" colspan="3" data-i18n="cmp.g1">Working with your servers</th></tr>
+          <tr>
+            <th scope="row" data-i18n="cmp.r1">RDP and SSH as tabs, or in their own window</th>
+            <td><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+            <td class="lic"><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="cmp.r2">A dropped session back with one click, and your tabs from last time</th>
+            <td><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+            <td class="lic"><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="cmp.r3">Folders with a filter, a wizard and a default account per folder</th>
+            <td><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+            <td class="lic"><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="cmp.r4">Sign in with 1Password, a passkey or a smartcard, with Remote Credential Guard</th>
+            <td><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+            <td class="lic"><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="cmp.r5">Sharp sessions on high-DPI screens, and automatic updates</th>
+            <td><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+            <td class="lic"><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+          </tr>
+
+          <tr class="group"><th scope="colgroup" colspan="3" data-i18n="cmp.g2">Working as a team</th></tr>
+          <tr>
+            <th scope="row"><span data-i18n="cmp.r6">Where your list of connections lives</span></th>
+            <td data-i18n="cmp.r6.free">On this computer</td>
+            <td class="lic" data-i18n="cmp.r6.paid">On a network share, SQL Server or PostgreSQL</td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-i18n="cmp.r7">One list for the whole team</span><small data-i18n="cmp.r7.s">Add a server once and every colleague has it. No more spreadsheet that nobody keeps up to date.</small></th>
+            <td><span class="no" aria-hidden="true">–</span><span class="vh" data-i18n="cmp.no">Not included</span></td>
+            <td class="lic"><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-i18n="cmp.r8">See who is already on a server</span><small data-i18n="cmp.r8.s">A blue dot shows when a colleague is in a session, so you do not get in each other’s way.</small></th>
+            <td><span class="no" aria-hidden="true">–</span><span class="vh" data-i18n="cmp.no">Not included</span></td>
+            <td class="lic"><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-i18n="cmp.r9">A shared list, with everyone on their own admin account</span><small data-i18n="cmp.r9.s">The list says which account to use; each person’s own account and password stay on their own computer.</small></th>
+            <td><span class="no" aria-hidden="true">–</span><span class="vh" data-i18n="cmp.no">Not included</span></td>
+            <td class="lic"><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-i18n="cmp.r10">One key for the whole team</span><small data-i18n="cmp.r10.s">One admin enters it once. Everyone who opens the shared list is covered.</small></th>
+            <td><span class="no" aria-hidden="true">–</span><span class="vh" data-i18n="cmp.no">Not included</span></td>
+            <td class="lic"><span class="yes" aria-hidden="true">✓</span><span class="vh" data-i18n="cmp.yes">Included</span></td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="cmp.r11">Users</th>
+            <td data-i18n="cmp.r11.free">You, on one computer</td>
+            <td class="lic" data-i18n="cmp.r11.paid">1 to 5, 6 to 25, 26 to 100, or a number of your own</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="cmp.r12">How long</th>
+            <td data-i18n="cmp.r12.free">No time limit</td>
+            <td class="lic" data-i18n="cmp.r12.paid">One year, with a reminder a month before it ends</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul class="compare-notes">
+        <li>
+          <h3 data-i18n="cn1.h">Try it with your team first</h3>
+          <p data-i18n="cn1.p">Want to see how a shared list works for your team? Ask for a free trial key with a short term. Your connections simply stay where they are afterwards.</p>
+        </li>
+        <li>
+          <h3 data-i18n="cn2.h">Nothing is lost when it ends</h3>
+          <p data-i18n="cn2.p">After the end date the shared list keeps working for another 30 days. After that Bridgeview falls back to the list on your own computer; the shared database is left untouched and opens again with a new key.</p>
+        </li>
+        <li>
+          <h3 data-i18n="cn3.h">No account with us</h3>
+          <p data-i18n="cn3.p">Bridgeview checks the key on your own computer, without contacting us. No account, no telemetry, and it keeps working on a network without internet.</p>
+        </li>
+      </ul>
+
+      <div class="compare-cta">
+        <a class="btn" href="#license" data-i18n="cmp.cta1">Request a license</a>
+        <a class="btn ghost" href="https://apps.microsoft.com/detail/9MTFKFBT6FST?hl=en-US" data-i18n="cmp.cta2">Start for free</a>
+      </div>
+    </div>
+  </section>
+
   <!-- LICENTIE AANVRAGEN -->
   <section class="layer s4" id="license">
     <div class="wrap">
@@ -600,7 +733,7 @@ footer .brand span { color: #FF8A4D; }
       </svg>
       <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
     </a>
-    <p><a href="bridgeview-privacy.html" data-i18n="foot.privacy">Privacy statement</a> · Built on solid ground. © 2026 BedrockDock</p>
+    <p><a href="bridgeview-privacy.html" data-i18n="foot.privacy">Privacy statement</a> · <a href="bridgeview-1password.html" data-i18n="foot.1p">1Password guide</a> · Built on solid ground. © 2026 BedrockDock</p>
   </div>
 </footer>
 
@@ -679,6 +812,30 @@ footer .brand span { color: #FF8A4D; }
     't5.h': 'Scherpe schermen en SSH-passkeys', 't5.p': 'RDP dat de schaal van je scherm volgt, en security keys voor SSH.',
     't6.h': 'Eerste release', 't6.p': 'In de Microsoft Store, met automatische updates.',
 
+    'cmp.eyebrow': 'Gratis of met licentie',
+    'cmp.h2': 'Gratis op je eigen computer. Met een licentie voor je hele team.',
+    'cmp.lead': 'De gratis versie is geen proefversie: op één computer krijg je heel Bridgeview, zo lang als je wilt. Een licentie voegt toe wat je nodig hebt zodra meer mensen dezelfde servers beheren.',
+    'cmp.col0': 'Onderdeel', 'cmp.free': 'Gratis', 'cmp.free.sub': 'Eén computer', 'cmp.paid': 'Met licentie', 'cmp.paid.sub': 'Je team, per jaar',
+    'cmp.yes': 'Inbegrepen', 'cmp.no': 'Niet inbegrepen',
+    'cmp.g1': 'Werken met je servers',
+    'cmp.r1': 'RDP en SSH als tabbladen, of in een eigen venster',
+    'cmp.r2': 'Een verbroken sessie terug met één klik, en je tabbladen van de vorige keer',
+    'cmp.r3': 'Mappen met een filter, een wizard en een standaardaccount per map',
+    'cmp.r4': 'Aanmelden met 1Password, een passkey of een smartcard, met Remote Credential Guard',
+    'cmp.r5': 'Scherpe sessies op schermen met hoge DPI, en automatische updates',
+    'cmp.g2': 'Werken als team',
+    'cmp.r6': 'Waar je lijst met verbindingen staat', 'cmp.r6.free': 'Op deze computer', 'cmp.r6.paid': 'Op een netwerkshare, SQL Server of PostgreSQL',
+    'cmp.r7': 'Eén lijst voor het hele team', 'cmp.r7.s': 'Zet een server er één keer in en elke collega heeft hem. Geen spreadsheet meer die niemand bijhoudt.',
+    'cmp.r8': 'Zien wie er al op een server zit', 'cmp.r8.s': 'Een blauw bolletje laat zien wanneer een collega in een sessie zit, zodat jullie elkaar niet in de weg zitten.',
+    'cmp.r9': 'Een gedeelde lijst, met iedereen op zijn eigen beheeraccount', 'cmp.r9.s': 'De lijst zegt welk account je gebruikt; ieders eigen account en wachtwoord blijven op zijn eigen computer.',
+    'cmp.r10': 'Eén sleutel voor het hele team', 'cmp.r10.s': 'Eén beheerder voert hem één keer in. Iedereen die de gedeelde lijst opent, valt eronder.',
+    'cmp.r11': 'Gebruikers', 'cmp.r11.free': 'Jij, op één computer', 'cmp.r11.paid': '1 tot 5, 6 tot 25, 26 tot 100, of een eigen aantal',
+    'cmp.r12': 'Looptijd', 'cmp.r12.free': 'Geen einddatum', 'cmp.r12.paid': 'Een jaar, met een herinnering een maand voor het einde',
+    'cn1.h': 'Eerst proberen met je team', 'cn1.p': 'Wil je zien hoe een gedeelde lijst werkt voor je team? Vraag een gratis proefsleutel aan met een korte looptijd. Je verbindingen blijven daarna gewoon staan.',
+    'cn2.h': 'Er gaat niets verloren als hij afloopt', 'cn2.p': 'Na de einddatum werkt de gedeelde lijst nog 30 dagen. Daarna valt Bridgeview terug op de lijst op je eigen computer; de gedeelde database blijft ongemoeid en opent weer met een nieuwe sleutel.',
+    'cn3.h': 'Geen account bij ons', 'cn3.p': 'Bridgeview controleert de sleutel op je eigen computer, zonder contact met ons. Geen account, geen telemetrie, en het werkt ook op een netwerk zonder internet.',
+    'cmp.cta1': 'Licentie aanvragen', 'cmp.cta2': 'Gratis beginnen',
+
     'lic.eyebrow': 'Licentie',
     'lic.h2': 'Vraag een licentie aan voor je team',
     'lic.lead': 'Bridgeview is gratis voor eigen gebruik. Voor een gedeelde database, zodat je hele team vanuit dezelfde lijst werkt, heb je een betaalde licentie nodig. Die staat nog niet in een webshop: tot die tijd vraag je hem hier aan en regelen we het persoonlijk met je.',
@@ -691,6 +848,7 @@ footer .brand span { color: #FF8A4D; }
     'f.send': 'Verstuur licentieaanvraag',
     'f.hint': 'Dit opent je eigen e-mailprogramma met alles al ingevuld.',
     'foot.privacy': 'Privacyverklaring',
+    'foot.1p': 'Handleiding 1Password',
     'disc': 'Bridgeview is een onafhankelijk product van BedrockDock en is niet verbonden aan Microsoft of 1Password.'
   };
 
