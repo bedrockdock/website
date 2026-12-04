@@ -156,8 +156,6 @@ p { margin: 0; }
 .hero .claim { font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem, 2.8vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.2; margin-top: 32px; max-width: 26ch; }
 .hero .lead { margin-top: 20px; font-size: 1.25rem; max-width: 54ch; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-.hero-side { align-self: start; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
-.hero-side .status { align-self: auto; }
 .status { align-self: flex-start; justify-self: start; font-family: var(--display); font-size: .85rem; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent-text); white-space: nowrap; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 36px 0 0; padding: 0; }
 .chips li { font-family: var(--display); font-size: .88rem; font-weight: 500; padding: 7px 14px; border-radius: 999px; background: var(--l2); border: 1px solid var(--line); color: var(--text); }
@@ -268,7 +266,6 @@ footer .brand span { color: #FF8A4D; }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .head, .story, .editions, .now-grid, .hero-top, .license, .principles, .gallery { grid-template-columns: 1fr; }
-  .hero-side { align-items: flex-start; }
   .features { grid-template-columns: 1fr 1fr; }
   .head .lead { justify-self: start; }
   .nav ul { display: none; }
@@ -346,10 +343,7 @@ footer .brand span { color: #FF8A4D; }
             </div>
           </div>
         </div>
-        <div class="hero-side">
-          <span class="status" data-i18n="status">Available</span>
-          <a class="btn" href="https://apps.microsoft.com/detail/9MTFKFBT6FST?hl=en-US" data-i18n="top.dl">Download</a>
-        </div>
+        <span class="status" data-i18n="status">Available</span>
       </div>
 
       <p class="claim" data-i18n="claim">All your servers in one window, and your whole team on the same list.</p>
@@ -619,7 +613,7 @@ footer .brand span { color: #FF8A4D; }
     'desc': 'Bridgeview brengt al je servers samen in één venster: RDP- en SSH-sessies als tabbladen, één gedeelde lijst voor je team en aanmelden met je eigen beheeraccount, via 1Password of helemaal zonder wachtwoord.',
     'aria.home': 'BedrockDock, naar de homepage',
     'nav.why': 'Waarom', 'nav.how': 'Zo werkt het', 'nav.care': 'Veiligheid', 'nav.status': 'Waar we staan', 'nav.license': 'Licentie',
-    'cta': 'Licentie aanvragen', 'top.dl': 'Downloaden',
+    'cta': 'Licentie aanvragen',
     'crumb': '← Alle apps en tools',
     'sub': 'Verbindingsmanager voor Windows',
     'status': 'Beschikbaar',
