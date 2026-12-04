@@ -423,6 +423,24 @@ footer .brand span { color: #FF8A4D; }
   .kiempje *, .kiempje.jump * { animation: none !important; }
   * { transition: none !important; }
 }
+
+/* ---------- Mobiel menu ---------- */
+.menu-btn { display: none; width: 42px; height: 42px; padding: 0; border-radius: 10px; border: 1.5px solid var(--line); background: transparent; color: var(--text); cursor: pointer; align-items: center; justify-content: center; }
+.menu-btn svg { width: 20px; height: 20px; }
+.menu-btn .x, .nav.open .menu-btn .bars { display: none; }
+.nav.open .menu-btn .x { display: block; }
+@media (max-width: 900px) {
+  .menu-btn { display: inline-flex; }
+  .nav.open nav ul {
+    display: flex; flex-direction: column; gap: 0;
+    position: absolute; left: 0; right: 0; top: 100%;
+    padding: 4px 24px 12px; background: rgba(22, 29, 35, .98);
+    border-bottom: 1px solid rgba(58, 74, 85, .55);
+    max-height: calc(100vh - 68px); overflow-y: auto;
+  }
+  .nav.open nav ul li + li { border-top: 1px solid rgba(58, 74, 85, .55); }
+  .nav.open nav ul a { display: block; padding: 14px 0; font-size: 1.08rem; color: var(--text); }
+}
 </style>
 </head>
 <body>
@@ -438,7 +456,7 @@ footer .brand span { color: #FF8A4D; }
       <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
     </a>
     <nav aria-label="Hoofdmenu" data-i18n-aria="aria.menu">
-      <ul>
+      <ul id="menu">
         <li><a href="#it" data-i18n="nav.tools">Voor IT</a></li>
         <li><a href="#thuis" data-i18n="nav.apps">Voor thuis</a></li>
         <li><a href="harborlight.html">Harborlight</a></li>
@@ -454,6 +472,10 @@ footer .brand span { color: #FF8A4D; }
         <button type="button" data-lang="nl" aria-pressed="true">NL</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -1373,5 +1395,16 @@ footer .brand span { color: #FF8A4D; }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6e8fa0dc9674dd8b993070d1430c759"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function () {
+  var nav = document.querySelector('.nav'), btn = nav && nav.querySelector('.menu-btn');
+  if (!btn) return;
+  function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  nav.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+})();
+</script>
 </body>
 </html>
