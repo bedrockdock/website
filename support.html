@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161D23">
+<title>Support | BedrockDock</title>
+<meta name="description" content="Help with the apps of BedrockDock: manuals, answers to common questions and how to reach us.">
+<link rel="canonical" href="https://bedrockdock.com/support.html">
+<link rel="alternate" hreflang="en" href="https://bedrockdock.com/support.html">
+<link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/support.html">
+<link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/support.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3.26 -3.26 46.52 46.52'%3E%3Crect x='-3.26' y='-3.26' width='46.52' height='46.52' rx='10.2' fill='%230B3C49'/%3E%3Cpath d='M3,5 L37,5 L35.31,14 L4.69,14 Z' fill='%232FA4B5'/%3E%3Cpath d='M4.69,14 L35.31,14 L34,21 L6,21 Z' fill='%2313808E'/%3E%3Ccircle cx='31.2' cy='10.2' r='2.2' fill='%23F2A31B'/%3E%3Cpath d='M3,5 L37,5 L34,21 L6,21 Z M14.33,5 L15.33,21 M25.67,5 L24.67,21' fill='none' stroke='%23C9E0E4' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M20,21.5 V39.5 M11,30.5 H29 M13.64,24.14 L26.36,36.86 M26.36,24.14 L13.64,36.86' fill='none' stroke='%23F2A31B' stroke-width='1.7' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='30.5' r='6.5' fill='none' stroke='%23F2A31B' stroke-width='2.2'/%3E%3Ccircle cx='20' cy='30.5' r='2' fill='%23F2A31B'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BedrockDock">
+<meta property="og:url" content="https://bedrockdock.com/support.html">
+<meta property="og:title" content="Support | BedrockDock">
+<meta property="og:description" content="Help with the apps of BedrockDock: manuals, answers to common questions and how to reach us.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nl_NL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --l0: #161D23;
+  --l1: #1B242B;
+  --l2: #212C34;
+  --l3: #28353E;
+  --line: #3A4A55;
+  --text: #E8ECEE;
+  --muted: #9FACB4;
+  --stone: #6B7983;
+  --accent: #E8590C;
+  --accent-text: #FF7A33;
+  --ok: #5FB08F;
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --wrap: 1180px;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px); color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--l0);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.1875rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.025em; line-height: 1.12; }
+p { margin: 0; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: rgba(22, 29, 35, .86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(58, 74, 85, .55);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.03em; }
+.brand b { font-weight: 700; }
+.brand span { font-weight: 500; color: var(--accent-text); }
+.nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: .95rem; font-weight: 500; }
+.nav ul a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav ul a:hover, .nav ul a[aria-current] { color: var(--text); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.lang { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang button {
+  font-family: var(--display); font-weight: 700; font-size: .82rem; letter-spacing: .02em;
+  color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: #161D23; }
+
+/* ---------- Pagina ---------- */
+.page { padding: clamp(40px, 7vw, 88px) 0 clamp(72px, 10vw, 120px); }
+.crumb { font-family: var(--display); font-size: .95rem; font-weight: 500; color: var(--muted); text-decoration: none; display: inline-flex; gap: 8px; margin-bottom: 28px; }
+.crumb:hover { color: var(--text); }
+.eyebrow { font-family: var(--display); font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 16px; }
+h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; max-width: 16ch; }
+.lead { margin-top: 22px; color: var(--muted); font-size: 1.25rem; max-width: 58ch; }
+
+/* Inhoud links, tekst rechts */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 780px); gap: clamp(32px, 5vw, 64px); margin-top: clamp(40px, 6vw, 64px); align-items: start; }
+.toc { position: sticky; top: 100px; font-family: var(--display); font-size: .95rem; }
+.toc p { font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--stone); margin-bottom: 12px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+.toc a { display: block; text-decoration: none; color: var(--muted); padding: 6px 12px; border-left: 2px solid var(--line); transition: color .2s, border-color .2s; }
+.toc a:hover { color: var(--text); }
+.toc a.on { color: var(--text); border-left-color: var(--accent); }
+
+.doc { display: grid; gap: clamp(28px, 4vw, 40px); }
+.card { background: var(--l2); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 4vw, 34px); display: grid; gap: 14px; }
+.step-head { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center; }
+.num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: #161D23; font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+h2 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; margin-top: 8px; }
+.card p, .card li { color: var(--muted); }
+.card ol, .card ul { margin: 0; padding-left: 1.25em; display: grid; gap: 8px; }
+.card li::marker { color: var(--accent-text); font-family: var(--display); font-weight: 700; }
+.why { font-size: 1rem; color: var(--stone) !important; }
+.path { font-family: var(--display); font-weight: 500; color: var(--text); background: var(--l1); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.ext { color: var(--accent-text); font-family: var(--display); font-weight: 500; text-underline-offset: 3px; }
+.note { border-left: 3px solid var(--accent); padding-left: 16px; }
+
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 0; }
+.keys dt { font-family: var(--mono); font-size: .92rem; color: var(--text); background: var(--l1); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; justify-self: start; white-space: nowrap; }
+.keys dd { margin: 0; color: var(--muted); }
+
+figure { margin: 6px 0 0; display: grid; gap: 10px; }
+figure a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--l1); }
+figure img { width: 100%; height: auto; }
+figure.narrow a { max-width: 420px; }
+figcaption { font-size: .95rem; color: var(--stone); }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; }
+.faq details { background: var(--l1); border: 1px solid var(--line); border-radius: 12px; }
+.faq summary { cursor: pointer; list-style: none; font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: var(--text); padding: 14px 44px 14px 18px; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--accent-text); font-weight: 700; font-size: 1.3rem; }
+.faq details[open] summary::after { content: '−'; }
+.faq details p { padding: 0 18px 16px; color: var(--muted); }
+
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: clamp(40px, 6vw, 64px); }
+.product { align-content: start; }
+.product h2 { display: flex; align-items: center; gap: 14px; }
+.product .links { list-style: none; padding: 0; display: grid; gap: 4px; }
+.product .links a { display: block; text-decoration: none; padding: 12px 16px; border-radius: 12px; background: var(--l1); border: 1px solid var(--line); font-family: var(--display); font-weight: 500; color: var(--text); transition: border-color .2s; }
+.product .links a:hover { border-color: var(--accent); }
+.product .links small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
+.contact { margin-top: 24px; }
+
+/* Footer = bedrock */
+footer { background: #34444F; padding: 44px 0 48px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+footer p { color: #C2CCD2; font-size: 1rem; }
+footer .brand { font-size: 1.25rem; }
+footer .brand span { color: #FF8A4D; }
+footer .links { display: flex; flex-wrap: wrap; gap: 20px; font-family: var(--display); font-size: .95rem; }
+footer .links a { color: #C2CCD2; text-underline-offset: 3px; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static; background: var(--l2); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+@media (max-width: 720px) { .nav ul { display: none; } }
+@media (max-width: 520px) {
+  body { font-size: 1.125rem; }
+  .step-head { grid-template-columns: 36px 1fr; gap: 12px; }
+  .num { width: 36px; height: 36px; font-size: 1rem; }
+  .keys { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, home">
+      <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="0" y="80" width="120" height="36" rx="6" fill="#6B7983"/>
+        <rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/>
+        <rect x="28" y="4" width="64" height="34" rx="6" fill="#E8590C"/>
+      </svg>
+      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
+    </a>
+    <nav aria-label="Support">
+      <ul>
+        <li><a href="harborlight.html">Harborlight</a></li>
+        <li><a href="bridgeview.html">Bridgeview</a></li>
+        <li><a href="support.html" aria-current="page" data-i18n="nav.support">Support</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Taal / Language" data-alt="nl/support.html">
+        <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="eyebrow">Support</p>
+    <h1 data-i18n="h1">How can we help?</h1>
+    <p class="lead" data-i18n="lead">Manuals and answers to common questions, per app. Can't find what you need? Send us an email; a real person reads it.</p>
+
+    <div class="products">
+      <section class="card product" id="bridgeview">
+        <h2>Bridgeview</h2>
+        <p data-i18n="bv.p">Remote desktop and SSH in tabs, for IT admins.</p>
+        <ul class="links">
+          <li><a href="bridgeview-help.html"><span data-i18n="bv.help">Manual</span><small data-i18n="bv.help.s">How Bridgeview works, step by step</small></a></li>
+          <li><a href="bridgeview-help.html#faq"><span data-i18n="bv.faq">Questions and answers</span><small data-i18n="bv.faq.s">Common questions about passwords, reconnect, the team and the license</small></a></li>
+          <li><a href="bridgeview-1password.html"><span data-i18n="bv.1p">Sign in with 1Password</span><small data-i18n="bv.1p.s">Set it up in six steps</small></a></li>
+          <li><a href="bridgeview-privacy.html"><span data-i18n="bv.priv">Privacy statement</span><small data-i18n="bv.priv.s">What Bridgeview does and does not do with your data</small></a></li>
+        </ul>
+        <p class="why" data-i18n="bv.report">In the app: Settings › Report a problem.</p>
+      </section>
+
+      <section class="card product" id="harborlight">
+        <h2>Harborlight</h2>
+        <p data-i18n="hl.p">A help page for Harborlight is on its way. Until then you find everything on the product page.</p>
+        <ul class="links">
+          <li><a href="harborlight.html"><span data-i18n="hl.page">About Harborlight</span><small data-i18n="hl.page.s">What it does and where we are</small></a></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card contact" id="contact">
+      <h2 data-i18n="ct.h">Contact</h2>
+      <p data-i18n="ct.p1">Questions about an app, or something that does not work:</p>
+      <p><a class="ext" href="mailto:support@bedrockdock.com">support@bedrockdock.com</a></p>
+      <p data-i18n="ct.p2">Everything else, such as licenses and partnerships:</p>
+      <p><a class="ext" href="mailto:info@bedrockdock.com">info@bedrockdock.com</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, home">
+      <svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="0" y="80" width="120" height="36" rx="6" fill="#8896A0"/>
+        <rect x="12" y="42" width="96" height="34" rx="6" fill="#C2CCD2"/>
+        <rect x="28" y="4" width="64" height="34" rx="6" fill="#FF8A4D"/>
+      </svg>
+      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
+    </a>
+    <p>© 2026 BedrockDock</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Engels staat in de HTML zelf; hier alleen de Nederlandse vertaling.
+  var NL = {
+    'title': 'Support | BedrockDock',
+    'desc': 'Hulp bij de apps van BedrockDock: handleidingen, antwoorden op veelgestelde vragen en hoe je ons bereikt.',
+    'aria.home': 'BedrockDock, naar de homepage',
+    'nav.support': 'Support',
+    'eyebrow': 'Support',
+    'h1': 'Waarmee kunnen we helpen?',
+    'lead': 'Handleidingen en antwoorden op veelgestelde vragen, per app. Vind je niet wat je zoekt? Stuur ons een e-mail; een echt mens leest hem.',
+    'bv.p': 'Extern bureaublad en SSH in tabs, voor IT-beheerders.',
+    'bv.help': 'Handleiding',
+    'bv.help.s': 'Zo werkt Bridgeview, stap voor stap',
+    'bv.faq': 'Vragen en antwoorden',
+    'bv.faq.s': 'Veelgestelde vragen over wachtwoorden, opnieuw verbinden, het team en de licentie',
+    'bv.1p': 'Aanmelden met 1Password',
+    'bv.1p.s': 'In zes stappen ingesteld',
+    'bv.priv': 'Privacyverklaring',
+    'bv.priv.s': 'Wat Bridgeview wel en niet met je gegevens doet',
+    'bv.report': 'In de app: Instellingen › Probleem melden.',
+    'hl.p': 'Een hulppagina voor Harborlight is onderweg. Tot die tijd vind je alles op de productpagina.',
+    'hl.page': 'Over Harborlight',
+    'hl.page.s': 'Wat het doet en waar we staan',
+    'ct.h': 'Contact',
+    'ct.p1': 'Vragen over een app, of iets dat niet werkt:',
+    'ct.p2': 'Al het andere, zoals licenties en samenwerking:'
+  };
+
+  // Engelse teksten één keer uit de HTML bewaren, zodat terugschakelen werkt.
+  var EN = { 'title': document.title, 'desc': document.querySelector('meta[name="description"]').getAttribute('content') };
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { EN[el.getAttribute('data-i18n')] = el.textContent; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { EN[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { EN[el.getAttribute('data-i18n-alt')] = el.getAttribute('alt'); });
+
+  // Elke taal heeft een eigen URL. De knop gaat naar de andere versie.
+  var lang = document.documentElement.lang === 'nl' ? 'nl' : 'en';
+  var alt = document.querySelector('.lang').getAttribute('data-alt');
+  try { var saved = localStorage.getItem('bd-lang'); if ((saved === 'nl' || saved === 'en') && saved !== lang) { location.replace(alt + location.hash); return; } } catch (e) {}
+
+  function t(k) { return (lang === 'nl' && NL[k]) || EN[k]; }
+
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = t(el.getAttribute('data-i18n')); if (v) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-aria')); if (v) el.setAttribute('aria-label', v); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-alt')); if (v) el.setAttribute('alt', v); });
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var to = b.getAttribute('data-lang');
+      try { localStorage.setItem('bd-lang', to); } catch (e) {}
+      if (to !== lang) location.href = alt + location.hash;
+    });
+  });
+
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6e8fa0dc9674dd8b993070d1430c759"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -70,4 +70,32 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/bridgeview-1password.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/bridgeview-1password.html"/>
   </url>
+  <url>
+    <loc>https://bedrockdock.com/support.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bedrockdock.com/support.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/support.html"/>
+  </url>
+  <url>
+    <loc>https://bedrockdock.com/nl/support.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bedrockdock.com/support.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/support.html"/>
+  </url>
+  <url>
+    <loc>https://bedrockdock.com/bridgeview-help.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bedrockdock.com/bridgeview-help.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/bridgeview-help.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/bridgeview-help.html"/>
+  </url>
+  <url>
+    <loc>https://bedrockdock.com/nl/bridgeview-help.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bedrockdock.com/bridgeview-help.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/bridgeview-help.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/bridgeview-help.html"/>
+  </url>
 </urlset>

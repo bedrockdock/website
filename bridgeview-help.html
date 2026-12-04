@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161D23">
+<title>Bridgeview manual and FAQ | BedrockDock</title>
+<meta name="description" content="How Bridgeview works: connecting over RDP and SSH, tabs and reconnect, saved connections, secure sign-in, working as a team, the license and settings. With answers to common questions.">
+<link rel="canonical" href="https://bedrockdock.com/bridgeview-help.html">
+<link rel="alternate" hreflang="en" href="https://bedrockdock.com/bridgeview-help.html">
+<link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/bridgeview-help.html">
+<link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/bridgeview-help.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3.26 -3.26 46.52 46.52'%3E%3Crect x='-3.26' y='-3.26' width='46.52' height='46.52' rx='10.2' fill='%230B3C49'/%3E%3Cpath d='M3,5 L37,5 L35.31,14 L4.69,14 Z' fill='%232FA4B5'/%3E%3Cpath d='M4.69,14 L35.31,14 L34,21 L6,21 Z' fill='%2313808E'/%3E%3Ccircle cx='31.2' cy='10.2' r='2.2' fill='%23F2A31B'/%3E%3Cpath d='M3,5 L37,5 L34,21 L6,21 Z M14.33,5 L15.33,21 M25.67,5 L24.67,21' fill='none' stroke='%23C9E0E4' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M20,21.5 V39.5 M11,30.5 H29 M13.64,24.14 L26.36,36.86 M26.36,24.14 L13.64,36.86' fill='none' stroke='%23F2A31B' stroke-width='1.7' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='30.5' r='6.5' fill='none' stroke='%23F2A31B' stroke-width='2.2'/%3E%3Ccircle cx='20' cy='30.5' r='2' fill='%23F2A31B'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BedrockDock">
+<meta property="og:url" content="https://bedrockdock.com/bridgeview-help.html">
+<meta property="og:title" content="Bridgeview manual and FAQ | BedrockDock">
+<meta property="og:description" content="How Bridgeview works: connecting over RDP and SSH, tabs and reconnect, saved connections, secure sign-in, working as a team, the license and settings. With answers to common questions.">
+<meta property="og:image" content="https://bedrockdock.com/img/bridgeview/session.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nl_NL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --l0: #161D23;
+  --l1: #1B242B;
+  --l2: #212C34;
+  --l3: #28353E;
+  --line: #3A4A55;
+  --text: #E8ECEE;
+  --muted: #9FACB4;
+  --stone: #6B7983;
+  --accent: #E8590C;
+  --accent-text: #FF7A33;
+  --ok: #5FB08F;
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --wrap: 1180px;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px); color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--l0);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.1875rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.025em; line-height: 1.12; }
+p { margin: 0; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: rgba(22, 29, 35, .86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(58, 74, 85, .55);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.03em; }
+.brand b { font-weight: 700; }
+.brand span { font-weight: 500; color: var(--accent-text); }
+.nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: .95rem; font-weight: 500; }
+.nav ul a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav ul a:hover, .nav ul a[aria-current] { color: var(--text); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.lang { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang button {
+  font-family: var(--display); font-weight: 700; font-size: .82rem; letter-spacing: .02em;
+  color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: #161D23; }
+
+/* ---------- Pagina ---------- */
+.page { padding: clamp(40px, 7vw, 88px) 0 clamp(72px, 10vw, 120px); }
+.crumb { font-family: var(--display); font-size: .95rem; font-weight: 500; color: var(--muted); text-decoration: none; display: inline-flex; gap: 8px; margin-bottom: 28px; }
+.crumb:hover { color: var(--text); }
+.eyebrow { font-family: var(--display); font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 16px; }
+h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; max-width: 16ch; }
+.lead { margin-top: 22px; color: var(--muted); font-size: 1.25rem; max-width: 58ch; }
+
+/* Inhoud links, tekst rechts */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 780px); gap: clamp(32px, 5vw, 64px); margin-top: clamp(40px, 6vw, 64px); align-items: start; }
+.toc { position: sticky; top: 100px; font-family: var(--display); font-size: .95rem; }
+.toc p { font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--stone); margin-bottom: 12px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+.toc a { display: block; text-decoration: none; color: var(--muted); padding: 6px 12px; border-left: 2px solid var(--line); transition: color .2s, border-color .2s; }
+.toc a:hover { color: var(--text); }
+.toc a.on { color: var(--text); border-left-color: var(--accent); }
+
+.doc { display: grid; gap: clamp(28px, 4vw, 40px); }
+.card { background: var(--l2); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 4vw, 34px); display: grid; gap: 14px; }
+.step-head { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center; }
+.num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: #161D23; font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+h2 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; margin-top: 8px; }
+.card p, .card li { color: var(--muted); }
+.card ol, .card ul { margin: 0; padding-left: 1.25em; display: grid; gap: 8px; }
+.card li::marker { color: var(--accent-text); font-family: var(--display); font-weight: 700; }
+.why { font-size: 1rem; color: var(--stone) !important; }
+.path { font-family: var(--display); font-weight: 500; color: var(--text); background: var(--l1); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.ext { color: var(--accent-text); font-family: var(--display); font-weight: 500; text-underline-offset: 3px; }
+.note { border-left: 3px solid var(--accent); padding-left: 16px; }
+
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 0; }
+.keys dt { font-family: var(--mono); font-size: .92rem; color: var(--text); background: var(--l1); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; justify-self: start; white-space: nowrap; }
+.keys dd { margin: 0; color: var(--muted); }
+
+figure { margin: 6px 0 0; display: grid; gap: 10px; }
+figure a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--l1); }
+figure img { width: 100%; height: auto; }
+figure.narrow a { max-width: 420px; }
+figcaption { font-size: .95rem; color: var(--stone); }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; }
+.faq details { background: var(--l1); border: 1px solid var(--line); border-radius: 12px; }
+.faq summary { cursor: pointer; list-style: none; font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: var(--text); padding: 14px 44px 14px 18px; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--accent-text); font-weight: 700; font-size: 1.3rem; }
+.faq details[open] summary::after { content: '−'; }
+.faq details p { padding: 0 18px 16px; color: var(--muted); }
+
+/* Footer = bedrock */
+footer { background: #34444F; padding: 44px 0 48px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+footer p { color: #C2CCD2; font-size: 1rem; }
+footer .brand { font-size: 1.25rem; }
+footer .brand span { color: #FF8A4D; }
+footer .links { display: flex; flex-wrap: wrap; gap: 20px; font-family: var(--display); font-size: .95rem; }
+footer .links a { color: #C2CCD2; text-underline-offset: 3px; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static; background: var(--l2); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+@media (max-width: 720px) { .nav ul { display: none; } }
+@media (max-width: 520px) {
+  body { font-size: 1.125rem; }
+  .step-head { grid-template-columns: 36px 1fr; gap: 12px; }
+  .num { width: 36px; height: 36px; font-size: 1rem; }
+  .keys { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, home">
+      <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="0" y="80" width="120" height="36" rx="6" fill="#6B7983"/>
+        <rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/>
+        <rect x="28" y="4" width="64" height="34" rx="6" fill="#E8590C"/>
+      </svg>
+      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
+    </a>
+    <nav aria-label="Support">
+      <ul>
+        <li><a href="bridgeview.html">Bridgeview</a></li>
+        <li><a href="support.html" data-i18n="nav.support">Support</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Taal / Language" data-alt="nl/bridgeview-help.html">
+        <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <a class="crumb" href="support.html" data-i18n="crumb">← Support</a>
+    <p class="eyebrow" data-i18n="eyebrow">Bridgeview manual</p>
+    <h1 data-i18n="h1">How Bridgeview works</h1>
+    <p class="lead" data-i18n="lead">Bridgeview keeps your Windows servers (RDP) and Linux machines (SSH) together in one window, in tabs. This manual explains everything step by step. At the bottom you find answers to common questions.</p>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Contents" data-i18n-aria="toc.aria">
+        <p data-i18n="toc.h">Contents</p>
+        <ol>
+          <li><a href="#start" data-i18n="c1.t">Install and first start</a></li>
+          <li><a href="#connect" data-i18n="c2.t">Connect quickly</a></li>
+          <li><a href="#tabs" data-i18n="c3.t">Tabs and reconnect</a></li>
+          <li><a href="#saved" data-i18n="c4.t">Saved connections</a></li>
+          <li><a href="#signin" data-i18n="c5.t">Signing in safely</a></li>
+          <li><a href="#ssh" data-i18n="c6.t">SSH</a></li>
+          <li><a href="#team" data-i18n="c7.t">Working as a team</a></li>
+          <li><a href="#license" data-i18n="c8.t">License</a></li>
+          <li><a href="#settings" data-i18n="c9.t">Settings and more</a></li>
+          <li><a href="#faq" data-i18n="faq.t">Questions and answers</a></li>
+        </ol>
+      </nav>
+
+      <div class="doc">
+
+        <!-- 1. Installeren en eerste start -->
+        <section class="card" id="start">
+          <div class="step-head"><span class="num">1</span><h2 data-i18n="c1.h">Install and first start</h2></div>
+          <p data-i18n="c1.p1">Install Bridgeview from the Microsoft Store. Updates also come through the Store.</p>
+          <p><a class="ext" href="https://apps.microsoft.com/detail/9MTFKFBT6FST?hl=en-US" data-i18n="c1.store">Bridgeview in the Microsoft Store</a></p>
+          <p data-i18n="c1.p2">The very first time you start Bridgeview, the window Welcome to Bridgeview asks where your saved connections should be kept:</p>
+          <ul>
+            <li data-i18n="c1.a">On this computer (the default). Free, and the right choice if you work alone.</li>
+            <li data-i18n="c1.b">On a database server, SQL Server or PostgreSQL. For a team that shares one list. This needs a license.</li>
+          </ul>
+          <p data-i18n="c1.p3">Not sure? Choose On this computer. You can change it later under Settings › Saved connections.</p>
+          <!-- SCREENSHOT LATER: venster "Welkom bij Bridgeview" (eerste start, keuze lokaal of databaseserver) -->
+        </section>
+
+        <!-- 2. Snel verbinden -->
+        <section class="card" id="connect">
+          <div class="step-head"><span class="num">2</span><h2 data-i18n="c2.h">Connect quickly</h2></div>
+          <p data-i18n="c2.p1">At the top of the window is the connection bar. Use it for a quick connection that you do not need to save.</p>
+          <ol>
+            <li data-i18n="c2.a">Choose RDP for a Windows machine, or SSH for a Linux or Unix machine.</li>
+            <li data-i18n="c2.b">Fill in the server: a name or IP address. Another port? Add it after a colon, for example server01:3390 or linux01:2222.</li>
+            <li data-i18n="c2.c">For RDP, fill in the domain if you have one. Then the user and the password.</li>
+            <li data-i18n="c2.d">Press Enter or click Connect. The session opens in a new tab.</li>
+          </ol>
+          <p class="why" data-i18n="c2.why">The password field is cleared as soon as the tab opens. Bridgeview never writes the password down.</p>
+          <figure>
+            <a href="img/bridgeview/session.png"><img src="img/bridgeview/session.png" width="1584" height="992" loading="lazy" alt="Bridgeview with the connection bar at the top, the saved connections on the left and an SSH session on the right." data-i18n-alt="c2.alt"></a>
+            <figcaption data-i18n="c2.cap">At the top the connection bar, on the left the saved connections, on the right a session in a tab.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 3. Tabs -->
+        <section class="card" id="tabs">
+          <div class="step-head"><span class="num">3</span><h2 data-i18n="c3.h">Tabs and reconnect</h2></div>
+          <p data-i18n="c3.p1">Every session gets its own tab. Sessions stay connected when you switch tabs. The dot on a tab shows the status, and turns green when the session is connected.</p>
+          <h3 data-i18n="c3.h3a">Reconnect: when a session hangs or is locked</h3>
+          <p data-i18n="c3.p2">Use the ↻ button on the tab, Reconnect at the top right, or Ctrl+Shift+R. Bridgeview closes the session and connects again, and signs you back in. A locked Windows session opens again without typing in the lock screen. Ctrl+Shift+R also works while you are typing inside a session.</p>
+          <h3 data-i18n="c3.h3b">A session in its own window</h3>
+          <p data-i18n="c3.p3">Click ⧉ on the tab, or drag the tab out of the tab bar. The session moves to its own window, for example on a second screen, and stays connected. Move back puts it in the main window again. The close button of that window also moves it back, so you never lose a session by accident.</p>
+          <figure class="narrow">
+            <a href="img/bridgeview/detached.png"><img src="img/bridgeview/detached.png" width="1006" height="912" loading="lazy" alt="An SSH session in its own window, with the buttons Reconnect and Move back." data-i18n-alt="c3.alt"></a>
+            <figcaption data-i18n="c3.cap">A session in its own window, with Reconnect and Move back.</figcaption>
+          </figure>
+          <h3 data-i18n="c3.h3c">Sessions from last time</h3>
+          <p data-i18n="c3.p4">When you start Bridgeview, it offers the sessions that were open last time. Tick the ones you want and choose Open, or choose Skip. Passwords are never stored: a session that needs a password comes back as a grey tab with Reconnect. You can turn this off under Settings › Appearance.</p>
+          <!-- SCREENSHOT LATER: venster "Sessies van de vorige keer" met vinkjes -->
+          <h3 data-i18n="c3.h3d">Keyboard shortcuts</h3>
+          <dl class="keys">
+            <dt>Ctrl+Shift+R</dt><dd data-i18n="k1">Reconnect the current session</dd>
+            <dt>Ctrl+Shift+C</dt><dd data-i18n="k2">Copy in an SSH terminal</dd>
+            <dt>Ctrl+Shift+V</dt><dd data-i18n="k3">Paste in an SSH terminal</dd>
+            <dt data-i18n="k4.k">Right mouse button</dt><dd data-i18n="k4">In an SSH terminal: copy the selection, or paste when nothing is selected</dd>
+            <dt>Escape</dt><dd data-i18n="k5">Leave the settings</dd>
+          </dl>
+        </section>
+
+        <!-- 4. Opgeslagen verbindingen -->
+        <section class="card" id="saved">
+          <div class="step-head"><span class="num">4</span><h2 data-i18n="c4.h">Saved connections</h2></div>
+          <p data-i18n="c4.p1">The button at the far left of the connection bar opens the list of saved connections, in folders. Without the pin, the panel closes as soon as you continue elsewhere. With the pin, it stays open.</p>
+          <h3 data-i18n="c4.h3a">Add a server</h3>
+          <p data-i18n="c4.p2">Click + in the panel. A wizard guides you in four steps:</p>
+          <ol>
+            <li data-i18n="c4.a">RDP or SSH.</li>
+            <li data-i18n="c4.b">The server, the port and a name for the list. Test reachability checks whether the server answers on that port.</li>
+            <li data-i18n="c4.c">How you sign in: the account of the folder, a fixed account (the same for everyone), or your personal admin account (everyone their own).</li>
+            <li data-i18n="c4.d">The folder. Tick Open right away to connect immediately.</li>
+          </ol>
+          <figure class="narrow">
+            <a href="img/bridgeview/add-server.png"><img src="img/bridgeview/add-server.png" width="734" height="892" loading="lazy" alt="Add server, step 3 of 4: how do you sign in?" data-i18n-alt="c4.alt"></a>
+            <figcaption data-i18n="c4.cap">Step 3 of the wizard: how do you sign in?</figcaption>
+          </figure>
+          <h3 data-i18n="c4.h3b">Open a connection</h3>
+          <p data-i18n="c4.p3">Double-click it, or select it and press Enter. Bridgeview fills in the connection bar and puts the cursor in the password field: type the password and press Enter. With a sign-in method without a password, it connects right away.</p>
+          <p data-i18n="c4.p4">Open with another account… (right mouse button) fills in the server but leaves the user and password empty, so you can sign in as someone else.</p>
+          <h3 data-i18n="c4.h3c">Organise</h3>
+          <ul>
+            <li data-i18n="c4.e">Filter: type in the box at the bottom left. It searches names, servers, users and folders. Escape clears the filter.</li>
+            <li data-i18n="c4.f">Drag connections to another folder. F2 renames, Del deletes (after a question).</li>
+            <li data-i18n="c4.g">Edit… or Alt+Enter opens the wizard again, to change a connection.</li>
+            <li data-i18n="c4.i">Save the connection from the bar (right mouse button) keeps what you just typed in the bar.</li>
+          </ul>
+          <h3 data-i18n="c4.h3d">A default account per folder</h3>
+          <p data-i18n="c4.p5">Right-click a folder and choose Default account…. All connections in it that use the account of the folder sign in with that account, also those in subfolders. Handy when a whole folder of servers uses the same admin account. Move a connection to another folder, and its account moves along.</p>
+          <h3 data-i18n="c4.h3e">Which sessions are open?</h3>
+          <p data-i18n="c4.p6">A saved connection with an open tab shows a status dot in front of its name, with ×2 or ×3 when it is open more than once. Opening it again takes you to the open tab. For an extra session, choose Open another session.</p>
+        </section>
+
+        <!-- 5. Aanmelden -->
+        <section class="card" id="signin">
+          <div class="step-head"><span class="num">5</span><h2 data-i18n="c5.h">Signing in safely</h2></div>
+          <p data-i18n="c5.p1">Bridgeview never puts passwords in the list of connections. You choose how you sign in.</p>
+          <h3 data-i18n="c5.h3a">Your personal admin account</h3>
+          <p data-i18n="c5.p2">Under Settings › Saved connections you set up your own admin account, for example LAB\adm-jan. Connections set to My personal admin account sign in with it. In a shared list, every colleague then uses their own account. Your account and your choices stay on your own computer, never in the shared list.</p>
+          <figure>
+            <a href="img/bridgeview/settings-account.png"><img src="img/bridgeview/settings-account.png" width="1584" height="992" loading="lazy" alt="Settings, Saved connections: the personal admin account with the sign-in options." data-i18n-alt="c5.alt"></a>
+            <figcaption data-i18n="c5.cap">The personal admin account and the ways to sign in.</figcaption>
+          </figure>
+          <h3 data-i18n="c5.h3b">Sign in with</h3>
+          <ul>
+            <li data-i18n="c5.a">Password, entered each time you connect. Nothing secret is stored. The default.</li>
+            <li data-i18n="c5.b">Password from 1Password. Bridgeview fetches the password at the moment you connect, after you approve with Windows Hello.</li>
+            <li data-i18n="c5.c">Passkey via Microsoft Entra ID. Without a password, with a passkey, a security key or Windows Hello for Business. The server must be joined to Entra ID (or hybrid), and you connect by name, not by IP address.</li>
+            <li data-i18n="c5.d">Smart card or Windows Hello for Business (domain). Windows asks in its own secure window. RDP only.</li>
+            <li data-i18n="c5.e">Password stored in Windows Credential Manager. Not recommended: any program running under your account can read it.</li>
+          </ul>
+          <p><a class="ext" href="bridgeview-1password.html" data-i18n="c5.guide">Step by step: sign in with 1Password</a></p>
+          <h3 data-i18n="c5.h3c">Protection on the server (RDP)</h3>
+          <p data-i18n="c5.p3">With Remote Credential Guard or Restricted Admin mode, your account cannot be misused on a server that has been compromised. If the server refuses the protection you chose, Bridgeview does not connect, instead of silently connecting without it.</p>
+          <p class="why" data-i18n="c5.why">A fixed account, on a connection or as the default account of a folder, can also use a passkey, a smart card and protection on the server.</p>
+        </section>
+
+        <!-- 6. SSH -->
+        <section class="card" id="ssh">
+          <div class="step-head"><span class="num">6</span><h2 data-i18n="c6.h">SSH</h2></div>
+          <p data-i18n="c6.p1">An SSH tab is a full terminal. For each connection or folder you choose which SSH client connects:</p>
+          <ul>
+            <li data-i18n="c6.a">Built-in (password or key). Bridgeview tries your keys in the .ssh folder of your Windows profile first (id_ed25519, id_ecdsa, id_rsa), then the password. If a key has a passphrase, the terminal asks for it. Bridgeview remembers it until you quit.</li>
+            <li data-i18n="c6.b">Windows OpenSSH client. For the ssh-agent (also the one of 1Password), FIDO2 security keys and passkeys, SSH certificates and your ssh config file. You sign in inside the terminal.</li>
+          </ul>
+          <p data-i18n="c6.p2">The connection bar always uses the built-in client.</p>
+          <h3 data-i18n="c6.h3a">Host keys</h3>
+          <p data-i18n="c6.p3">The first time you connect to a server, Bridgeview asks whether you trust its key. After that, it checks the key every time. If the key of a server changes, Bridgeview refuses to connect: that can mean someone is pretending to be your server. You manage trusted keys under Settings › SSH.</p>
+          <h3 data-i18n="c6.h3b">Stay connected</h3>
+          <p data-i18n="c6.p4">Does a firewall close idle connections? Turn on keepalive under Settings › SSH.</p>
+        </section>
+
+        <!-- 7. Team -->
+        <section class="card" id="team">
+          <div class="step-head"><span class="num">7</span><h2 data-i18n="c7.h">Working as a team</h2></div>
+          <p data-i18n="c7.p1">With a shared database, your whole team uses the same list of connections. Add a server once, and everyone has it.</p>
+          <ul>
+            <li data-i18n="c7.a">A small team: a database file on a network share. Settings › Saved connections › Other database…, and choose a file on the share.</li>
+            <li data-i18n="c7.b">A larger team: SQL Server or PostgreSQL. Settings › Saved connections › SQL Server or PostgreSQL…, then Test and Use. Signing in with your Windows account is recommended.</li>
+          </ul>
+          <p data-i18n="c7.p2">A shared database needs a license. The list only holds servers, folders and the choice of account, never passwords.</p>
+          <!-- SCREENSHOT LATER: venster "SQL Server of PostgreSQL" met Testen en Gebruiken -->
+          <h3 data-i18n="c7.h3a">The blue dot: a colleague is connected</h3>
+          <p data-i18n="c7.p3">A blue dot in front of a saved connection means that a colleague has it open. Hover over it to see who, on which computer, with which account and since when. It is information only: you can still connect.</p>
+          <p class="note" data-i18n="c7.p4">Careful with RDP and the same account: Windows then gives the session to whoever connects last, and the other is disconnected. Working together goes best when everyone has their own account.</p>
+        </section>
+
+        <!-- 8. Licentie -->
+        <section class="card" id="license">
+          <div class="step-head"><span class="num">8</span><h2 data-i18n="c8.h">License</h2></div>
+          <p data-i18n="c8.p1">Working locally on one computer is free. A shared database (a file on a network share, SQL Server or PostgreSQL) needs a license for a fixed number of users.</p>
+          <ol>
+            <li data-i18n="c8.a">Request a license on our website. We reply by email with the options.</li>
+            <li data-i18n="c8.b">You receive a license key. In Bridgeview, go to Settings › License, paste the key and choose Activate.</li>
+          </ol>
+          <p><a class="ext" href="bridgeview.html#license" data-i18n="c8.link">Request a license</a></p>
+          <p data-i18n="c8.p2">One admin enters the key, and it is stored in the shared database as well: everyone who uses that database is licensed. Every Windows user who opens it takes a seat. A seat that has not been used for 30 days becomes free automatically, and an admin can release a seat under Settings › License.</p>
+          <p data-i18n="c8.p3">30 days before the license ends, Bridgeview shows a notice. After the end date, the shared database keeps working for another 30 days. After that, Bridgeview uses the local database. The shared database itself stays unchanged and opens again as soon as the license is renewed.</p>
+        </section>
+
+        <!-- 9. Instellingen -->
+        <section class="card" id="settings">
+          <div class="step-head"><span class="num">9</span><h2 data-i18n="c9.h">Settings and more</h2></div>
+          <p data-i18n="c9.p1">Open the settings with the gear at the top right. Your sessions stay connected while you are in the settings.</p>
+          <ul>
+            <li data-i18n="c9.a">Appearance: light, dark or the Windows setting; the language (after a restart); keep running in the notification area; sessions from last time.</li>
+            <li data-i18n="c9.b">Terminal: font size and a blinking cursor.</li>
+            <li data-i18n="c9.c">Remote desktop: Network Level Authentication, scaling, and following the scale of your screen.</li>
+            <li data-i18n="c9.d">SSH: keepalive and the trusted host keys.</li>
+            <li data-i18n="c9.e">Saved connections: the database and your personal admin account.</li>
+            <li data-i18n="c9.f">License, Report a problem, and About (version, updates, privacy).</li>
+          </ul>
+          <h3 data-i18n="c9.h3a">The notification area</h3>
+          <p data-i18n="c9.p2">The close button hides the window; Bridgeview keeps running next to the clock and your sessions stay connected. To really quit, right-click the Bridgeview icon there and choose Quit. If sessions are open, Bridgeview asks first.</p>
+          <h3 data-i18n="c9.h3b">Report a problem</h3>
+          <p data-i18n="c9.p3">Under Settings › Report a problem you describe what went wrong. Bridgeview opens your mail program with the report filled in, including the version of Bridgeview and Windows. You send it yourself: nothing is sent without you seeing it.</p>
+        </section>
+
+        <!-- FAQ -->
+        <section class="card" id="faq">
+          <h2 data-i18n="faq.h">Questions and answers</h2>
+          <div class="faq">
+            <details><summary data-i18n="q1">Is Bridgeview free?</summary><p data-i18n="a1">Yes, for working on one computer with the local database. You only need a license to share your connections with a team in a shared database.</p></details>
+            <details><summary data-i18n="q2">Does Bridgeview store my passwords?</summary><p data-i18n="a2">No. By default you type the password each time. With 1Password, Bridgeview fetches it at the moment you connect and does not keep it. Only if you choose Windows Credential Manager yourself is a password stored, on your own computer.</p></details>
+            <details><summary data-i18n="q3">What is in a shared database?</summary><p data-i18n="a3">Folders and connections (names, servers, ports, the choice of account), who has which connection open (for the blue dot), the seats of the license and the license key. Never passwords.</p></details>
+            <details><summary data-i18n="q4">Does Bridgeview send data to BedrockDock?</summary><p data-i18n="a4">No. Bridgeview connects to your own servers and your own database. A problem report goes through your own mail program, and only when you press Send.</p></details>
+            <details><summary data-i18n="q5">My RDP session is frozen or locked. What now?</summary><p data-i18n="a5">Press Ctrl+Shift+R or the ↻ button. Bridgeview closes the session and connects again, and you are signed in without typing in the lock screen. That needs Network Level Authentication, which is on by default.</p></details>
+            <details><summary data-i18n="q6">A colleague was disconnected when I connected. Why?</summary><p data-i18n="a6">You were using the same account. Windows allows one session per user by default and gives it to whoever connects last. Use your own account, for example with My personal admin account, or ask the server admin to allow multiple sessions per user.</p></details>
+            <details><summary data-i18n="q7">What does the blue dot mean?</summary><p data-i18n="a7">A colleague has that connection open. Hover over the dot to see who. It only appears with a shared database.</p></details>
+            <details><summary data-i18n="q8">I closed the window, but Bridgeview is still running.</summary><p data-i18n="a8">That is on purpose: your sessions stay connected. Quit with the right mouse button on the icon in the notification area, or turn it off under Settings › Appearance › Window.</p></details>
+            <details><summary data-i18n="q9">Bridgeview refuses an SSH server because the host key changed.</summary><p data-i18n="a9">That protects you against someone pretending to be your server. Ask the admin of the server whether the key really changed, for example after a reinstall. If it did, remove the old key under Settings › SSH › Trusted host keys and connect again.</p></details>
+            <details><summary data-i18n="q10">Why does PowerShell not ask for my key passphrase, but Bridgeview does?</summary><p data-i18n="a10">PowerShell uses the ssh-agent of Windows, the built-in client of Bridgeview does not. Set SSH client to Windows OpenSSH client for that connection or folder, and the agent is used.</p></details>
+            <details><summary data-i18n="q11">Passkey via Microsoft Entra ID does not work with an IP address.</summary><p data-i18n="a11">That is a limit of Windows: signing in with an Entra account needs the name of the server. Use the server name instead of the IP address.</p></details>
+            <details><summary data-i18n="q12">Everything in my RDP session is tiny or too large.</summary><p data-i18n="a12">Bridgeview follows the scale of your screen. Want more space on a small screen? Turn off Follow the scale of my screen under Settings › Remote desktop. It applies at the next connection or reconnect.</p></details>
+            <details><summary data-i18n="q13">How do I change the language?</summary><p data-i18n="a13">Settings › Appearance › Language. The new language takes effect after a restart; Restart now closes open sessions.</p></details>
+            <details><summary data-i18n="q14">Bridgeview says all seats are taken.</summary><p data-i18n="a14">The license is for a fixed number of users. A seat that has not been used for 30 days becomes free by itself. An admin with a seat can release one under Settings › License, or you can request more users.</p></details>
+            <details><summary data-i18n="q15">The license expired. Are my connections gone?</summary><p data-i18n="a15">No. The shared database keeps working for 30 days after the end date. After that, Bridgeview uses the local database, but the shared database stays as it is and opens again once the license is renewed.</p></details>
+            <details><summary data-i18n="q16">Network share or a database server: which one?</summary><p data-i18n="a16">A database file on a network share is fine for a small team. For more users, SQL Server or PostgreSQL is more robust. Both need a license.</p></details>
+          </div>
+        </section>
+
+        <section class="card" id="contact">
+          <h2 data-i18n="ct.h">Still stuck?</h2>
+          <p data-i18n="ct.p">Use Report a problem in Bridgeview, or send an email. Tell us what you did, what you expected and what happened instead.</p>
+          <p><a class="ext" href="mailto:support@bedrockdock.com">support@bedrockdock.com</a></p>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, home">
+      <svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="0" y="80" width="120" height="36" rx="6" fill="#8896A0"/>
+        <rect x="12" y="42" width="96" height="34" rx="6" fill="#C2CCD2"/>
+        <rect x="28" y="4" width="64" height="34" rx="6" fill="#FF8A4D"/>
+      </svg>
+      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
+    </a>
+    <div class="links">
+      <a href="bridgeview-1password.html" data-i18n="foot.1p">1Password guide</a>
+      <a href="bridgeview-privacy.html" data-i18n="foot.privacy">Privacy</a>
+    </div>
+    <p>© 2026 BedrockDock</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Engels staat in de HTML zelf; hier alleen de Nederlandse vertaling.
+  var NL = {
+    'title': 'Handleiding en veelgestelde vragen over Bridgeview | BedrockDock',
+    'desc': 'Zo werkt Bridgeview: verbinden via RDP en SSH, tabs en opnieuw verbinden, opgeslagen verbindingen, veilig aanmelden, samenwerken, de licentie en de instellingen. Met antwoorden op veelgestelde vragen.',
+    'aria.home': 'BedrockDock, naar de homepage',
+    'nav.support': 'Support',
+    'crumb': '← Support',
+    'eyebrow': 'Handleiding Bridgeview',
+    'h1': 'Zo werkt Bridgeview',
+    'lead': 'Bridgeview houdt je Windows-servers (RDP) en Linux-machines (SSH) bij elkaar in één venster, in tabs. Deze handleiding legt alles stap voor stap uit. Onderaan staan antwoorden op veelgestelde vragen.',
+    'toc.aria': 'Inhoud',
+    'toc.h': 'Inhoud',
+    'c1.t': 'Installeren en eerste start',
+    'c2.t': 'Snel verbinden',
+    'c3.t': 'Tabs en opnieuw verbinden',
+    'c4.t': 'Opgeslagen verbindingen',
+    'c5.t': 'Veilig aanmelden',
+    'c6.t': 'SSH',
+    'c7.t': 'Samenwerken',
+    'c8.t': 'Licentie',
+    'c9.t': 'Instellingen en meer',
+    'faq.t': 'Vragen en antwoorden',
+
+    'c1.h': 'Installeren en eerste start',
+    'c1.p1': 'Installeer Bridgeview uit de Microsoft Store. Updates komen ook via de Store.',
+    'c1.store': 'Bridgeview in de Microsoft Store',
+    'c1.p2': 'De allereerste keer dat je Bridgeview start, vraagt het venster Welkom bij Bridgeview waar je opgeslagen verbindingen moeten staan:',
+    'c1.a': 'Op deze computer (standaard). Gratis, en de goede keuze als je alleen werkt.',
+    'c1.b': 'Op een databaseserver, SQL Server of PostgreSQL. Voor een team dat één lijst deelt. Daarvoor is een licentie nodig.',
+    'c1.p3': 'Twijfel je? Kies Op deze computer. Je kunt het later wijzigen onder Instellingen › Opgeslagen verbindingen.',
+
+    'c2.h': 'Snel verbinden',
+    'c2.p1': 'Bovenin het venster staat de verbindingsbalk. Gebruik die voor een snelle verbinding die je niet hoeft te bewaren.',
+    'c2.a': 'Kies RDP voor een Windows-machine, of SSH voor een Linux- of Unix-machine.',
+    'c2.b': 'Vul de server in: een naam of IP-adres. Een andere poort? Zet die achter een dubbele punt, bijvoorbeeld server01:3390 of linux01:2222.',
+    'c2.c': 'Vul bij RDP het domein in als je dat hebt. Daarna de gebruiker en het wachtwoord.',
+    'c2.d': 'Druk op Enter of klik op Verbinden. De sessie opent in een nieuwe tab.',
+    'c2.why': 'Het wachtwoordveld wordt leeggemaakt zodra de tab opent. Bridgeview schrijft het wachtwoord nergens op.',
+    'c2.alt': 'Bridgeview met bovenin de verbindingsbalk, links de opgeslagen verbindingen en rechts een SSH-sessie.',
+    'c2.cap': 'Bovenin de verbindingsbalk, links de opgeslagen verbindingen, rechts een sessie in een tab.',
+
+    'c3.h': 'Tabs en opnieuw verbinden',
+    'c3.p1': 'Elke sessie krijgt een eigen tab. Sessies blijven verbonden als je van tab wisselt. Het bolletje op een tab toont de status, en wordt groen als de sessie verbonden is.',
+    'c3.h3a': 'Opnieuw verbinden: als een sessie hangt of vergrendeld is',
+    'c3.p2': 'Gebruik de knop ↻ op de tab, Opnieuw verbinden rechtsboven, of Ctrl+Shift+R. Bridgeview sluit de sessie, verbindt opnieuw en meldt je weer aan. Een vergrendelde Windows-sessie gaat weer open zonder dat je in het vergrendelscherm typt. Ctrl+Shift+R werkt ook terwijl je in een sessie aan het typen bent.',
+    'c3.h3b': 'Een sessie in een eigen venster',
+    'c3.p3': 'Klik op ⧉ op de tab, of sleep de tab uit de tabbalk. De sessie verhuist naar een eigen venster, bijvoorbeeld op een tweede scherm, en blijft verbonden. Terugzetten zet hem weer in het hoofdvenster. Het kruisje van dat venster zet hem ook terug, zodat je nooit per ongeluk een sessie kwijtraakt.',
+    'c3.alt': 'Een SSH-sessie in een eigen venster, met de knoppen Opnieuw verbinden en Terugzetten.',
+    'c3.cap': 'Een sessie in een eigen venster, met Opnieuw verbinden en Terugzetten.',
+    'c3.h3c': 'Sessies van de vorige keer',
+    'c3.p4': 'Als je Bridgeview start, biedt het de sessies aan die de vorige keer open stonden. Vink aan welke je wilt en kies Openen, of kies Overslaan. Wachtwoorden worden nooit bewaard: een sessie die een wachtwoord nodig heeft, komt terug als grijze tab met Opnieuw verbinden. Je zet dit uit onder Instellingen › Weergave.',
+    'c3.h3d': 'Sneltoetsen',
+    'k1': 'De huidige sessie opnieuw verbinden',
+    'k2': 'Kopiëren in een SSH-terminal',
+    'k3': 'Plakken in een SSH-terminal',
+    'k4.k': 'Rechtermuisknop',
+    'k4': 'In een SSH-terminal: de selectie kopiëren, of plakken als er niets geselecteerd is',
+    'k5': 'De instellingen verlaten',
+
+    'c4.h': 'Opgeslagen verbindingen',
+    'c4.p1': 'De knop helemaal links in de verbindingsbalk opent de lijst met opgeslagen verbindingen, in mappen. Zonder punaise sluit het paneel zodra je ergens anders verdergaat. Met de punaise blijft het open.',
+    'c4.h3a': 'Een server toevoegen',
+    'c4.p2': 'Klik op + in het paneel. Een wizard helpt je in vier stappen:',
+    'c4.a': 'RDP of SSH.',
+    'c4.b': 'De server, de poort en een naam voor de lijst. Bereikbaarheid testen kijkt of de server op die poort antwoordt.',
+    'c4.c': 'Hoe je aanmeldt: het account van de map, een vast account (voor iedereen hetzelfde), of je persoonlijke beheeraccount (ieder zijn eigen).',
+    'c4.d': 'De map. Vink Direct openen aan om meteen te verbinden.',
+    'c4.alt': 'Server toevoegen, stap 3 van 4: hoe log je in?',
+    'c4.cap': 'Stap 3 van de wizard: hoe log je in?',
+    'c4.h3b': 'Een verbinding openen',
+    'c4.p3': 'Dubbelklik erop, of selecteer hem en druk op Enter. Bridgeview vult de verbindingsbalk en zet de cursor in het wachtwoordveld: typ het wachtwoord en druk op Enter. Met een aanmeldmethode zonder wachtwoord verbindt hij meteen.',
+    'c4.p4': 'Openen met ander account… (rechtermuisknop) vult de server in maar laat gebruiker en wachtwoord leeg, zodat je als iemand anders kunt aanmelden.',
+    'c4.h3c': 'Ordenen',
+    'c4.e': 'Filteren: typ in het vak linksonder. Het zoekt op namen, servers, gebruikers en mappen. Escape wist het filter.',
+    'c4.f': 'Sleep verbindingen naar een andere map. F2 hernoemt, Del verwijdert (na een vraag).',
+    'c4.g': 'Bewerken… of Alt+Enter opent de wizard opnieuw, om een verbinding te wijzigen.',
+    'c4.i': 'Verbinding uit de balk opslaan (rechtermuisknop) bewaart wat je net in de balk hebt getypt.',
+    'c4.h3d': 'Een standaardaccount per map',
+    'c4.p5': 'Klik met de rechtermuisknop op een map en kies Standaardaccount…. Alle verbindingen erin die het account van de map gebruiken, melden zich met dat account aan, ook die in submappen. Handig als een hele map servers hetzelfde beheeraccount gebruikt. Verplaats je een verbinding naar een andere map, dan verhuist het account mee.',
+    'c4.h3e': 'Welke sessies zijn open?',
+    'c4.p6': 'Een opgeslagen verbinding met een open tab heeft een statusbolletje voor de naam, met ×2 of ×3 als hij vaker open is. Opnieuw openen brengt je naar de open tab. Voor een extra sessie kies je Nog een sessie openen.',
+
+    'c5.h': 'Veilig aanmelden',
+    'c5.p1': 'Bridgeview zet nooit wachtwoorden in de lijst met verbindingen. Jij kiest hoe je aanmeldt.',
+    'c5.h3a': 'Je persoonlijke beheeraccount',
+    'c5.p2': 'Onder Instellingen › Opgeslagen verbindingen stel je je eigen beheeraccount in, bijvoorbeeld LAB\\adm-jan. Verbindingen die op Mijn persoonlijke beheeraccount staan, melden zich daarmee aan. In een gedeelde lijst gebruikt elke collega zo zijn eigen account. Je account en je keuzes blijven op je eigen computer, nooit in de gedeelde lijst.',
+    'c5.alt': 'Instellingen, Opgeslagen verbindingen: het persoonlijke beheeraccount met de aanmeldopties.',
+    'c5.cap': 'Het persoonlijke beheeraccount en de manieren om aan te melden.',
+    'c5.h3b': 'Aanmelden met',
+    'c5.a': 'Wachtwoord, bij elk verbinden invullen. Er wordt niets geheims bewaard. De standaard.',
+    'c5.b': 'Wachtwoord uit 1Password. Bridgeview haalt het wachtwoord op als je verbindt, nadat jij het goedkeurt met Windows Hello.',
+    'c5.c': 'Passkey via Microsoft Entra ID. Zonder wachtwoord, met een passkey, een beveiligingssleutel of Windows Hello for Business. De server moet aan Entra ID gekoppeld zijn (of hybride), en je verbindt met de naam, niet met het IP-adres.',
+    'c5.d': 'Smartcard of Windows Hello for Business (domein). Windows vraagt erom in een eigen beveiligd venster. Alleen RDP.',
+    'c5.e': 'Wachtwoord in Windows Referentiebeheer. Afgeraden: elk programma dat onder jouw account draait, kan het lezen.',
+    'c5.guide': 'Stap voor stap: aanmelden met 1Password',
+    'c5.h3c': 'Bescherming op de server (RDP)',
+    'c5.p3': 'Met Remote Credential Guard of Restricted Admin mode kan je account niet misbruikt worden op een server die gehackt is. Weigert de server de gekozen bescherming, dan verbindt Bridgeview niet, in plaats van stilletjes zonder bescherming te verbinden.',
+    'c5.why': 'Een vast account, op een verbinding of als standaardaccount van een map, kan ook een passkey, een smartcard en bescherming op de server gebruiken.',
+
+    'c6.h': 'SSH',
+    'c6.p1': 'Een SSH-tab is een volwaardige terminal. Per verbinding of map kies je welke SSH-client verbindt:',
+    'c6.a': 'Ingebouwd (wachtwoord of sleutel). Bridgeview probeert eerst je sleutels in de map .ssh van je Windows-profiel (id_ed25519, id_ecdsa, id_rsa), daarna het wachtwoord. Heeft een sleutel een wachtzin, dan vraagt de terminal erom. Bridgeview onthoudt hem tot je afsluit.',
+    'c6.b': 'OpenSSH-client van Windows. Voor de ssh-agent (ook die van 1Password), FIDO2-beveiligingssleutels en passkeys, SSH-certificaten en je ssh-configbestand. Je meldt je aan in de terminal.',
+    'c6.p2': 'De verbindingsbalk gebruikt altijd de ingebouwde client.',
+    'c6.h3a': 'Hostsleutels',
+    'c6.p3': 'De eerste keer dat je met een server verbindt, vraagt Bridgeview of je de sleutel vertrouwt. Daarna controleert hij de sleutel elke keer. Verandert de sleutel van een server, dan weigert Bridgeview te verbinden: dat kan betekenen dat iemand zich voordoet als jouw server. Vertrouwde sleutels beheer je onder Instellingen › SSH.',
+    'c6.h3b': 'Verbonden blijven',
+    'c6.p4': 'Sluit een firewall verbindingen die niets doen? Zet keepalive aan onder Instellingen › SSH.',
+
+    'c7.h': 'Samenwerken',
+    'c7.p1': 'Met een gedeelde database gebruikt je hele team dezelfde lijst met verbindingen. Voeg een server één keer toe, en iedereen heeft hem.',
+    'c7.a': 'Een klein team: een databasebestand op een netwerkshare. Instellingen › Opgeslagen verbindingen › Andere database…, en kies een bestand op de share.',
+    'c7.b': 'Een groter team: SQL Server of PostgreSQL. Instellingen › Opgeslagen verbindingen › SQL Server of PostgreSQL…, dan Testen en Gebruiken. Aanmelden met je Windows-account is aanbevolen.',
+    'c7.p2': 'Een gedeelde database vraagt een licentie. In de lijst staan alleen servers, mappen en de keuze van het account, nooit wachtwoorden.',
+    'c7.h3a': 'Het blauwe bolletje: een collega is verbonden',
+    'c7.p3': 'Een blauw bolletje voor een opgeslagen verbinding betekent dat een collega hem open heeft. Ga erop staan met de muis en je ziet wie, op welke computer, met welk account en sinds wanneer. Het is alleen informatie: je kunt gewoon verbinden.',
+    'c7.p4': 'Let op bij RDP met hetzelfde account: Windows geeft de sessie dan aan wie het laatst verbindt, en de ander valt eruit. Samenwerken gaat het best als iedereen een eigen account heeft.',
+
+    'c8.h': 'Licentie',
+    'c8.p1': 'Lokaal werken op één computer is gratis. Een gedeelde database (een bestand op een netwerkshare, SQL Server of PostgreSQL) vraagt een licentie voor een vast aantal gebruikers.',
+    'c8.a': 'Vraag een licentie aan op onze website. We antwoorden per e-mail met de mogelijkheden.',
+    'c8.b': 'Je krijgt een licentiesleutel. Ga in Bridgeview naar Instellingen › Licentie, plak de sleutel en kies Activeren.',
+    'c8.link': 'Licentie aanvragen',
+    'c8.p2': 'Eén beheerder voert de sleutel in, en die komt ook in de gedeelde database: iedereen die die database gebruikt, heeft dan een licentie. Elke Windows-gebruiker die hem opent, neemt een plaats. Een plaats die 30 dagen niet gebruikt is, komt vanzelf vrij, en een beheerder kan een plaats vrijgeven onder Instellingen › Licentie.',
+    'c8.p3': '30 dagen voor het einde van de licentie toont Bridgeview een melding. Na de einddatum werkt de gedeelde database nog 30 dagen. Daarna gebruikt Bridgeview de lokale database. De gedeelde database zelf blijft ongewijzigd en opent weer zodra de licentie verlengd is.',
+
+    'c9.h': 'Instellingen en meer',
+    'c9.p1': 'Open de instellingen met het tandwiel rechtsboven. Je sessies blijven verbonden terwijl je in de instellingen bent.',
+    'c9.a': 'Weergave: licht, donker of de instelling van Windows; de taal (na herstarten); doordraaien in het systeemvak; sessies van de vorige keer.',
+    'c9.b': 'Terminal: lettergrootte en een knipperende cursor.',
+    'c9.c': 'Extern bureaublad: Network Level Authentication, schalen, en de schaal van je scherm volgen.',
+    'c9.d': 'SSH: keepalive en de vertrouwde hostsleutels.',
+    'c9.e': 'Opgeslagen verbindingen: de database en je persoonlijke beheeraccount.',
+    'c9.f': 'Licentie, Probleem melden, en Over (versie, updates, privacy).',
+    'c9.h3a': 'Het systeemvak',
+    'c9.p2': 'Het kruisje verbergt het venster; Bridgeview blijft naast de klok draaien en je sessies blijven verbonden. Echt afsluiten doe je met de rechtermuisknop op het Bridgeview-pictogram daar, en dan Afsluiten. Zijn er sessies open, dan vraagt Bridgeview het eerst.',
+    'c9.h3b': 'Probleem melden',
+    'c9.p3': 'Onder Instellingen › Probleem melden beschrijf je wat er misging. Bridgeview opent je mailprogramma met de melding ingevuld, inclusief de versie van Bridgeview en Windows. Je verstuurt hem zelf: er gaat niets weg zonder dat je het ziet.',
+
+    'faq.h': 'Vragen en antwoorden',
+    'q1': 'Is Bridgeview gratis?',
+    'a1': 'Ja, voor werken op één computer met de lokale database. Je hebt alleen een licentie nodig om je verbindingen met een team te delen in een gedeelde database.',
+    'q2': 'Bewaart Bridgeview mijn wachtwoorden?',
+    'a2': 'Nee. Standaard typ je het wachtwoord elke keer. Met 1Password haalt Bridgeview het op als je verbindt, en houdt het niet vast. Alleen als je zelf voor Windows Referentiebeheer kiest, wordt een wachtwoord bewaard, op je eigen computer.',
+    'q3': 'Wat staat er in een gedeelde database?',
+    'a3': 'Mappen en verbindingen (namen, servers, poorten, de keuze van het account), wie welke verbinding open heeft (voor het blauwe bolletje), de plaatsen van de licentie en de licentiesleutel. Nooit wachtwoorden.',
+    'q4': 'Stuurt Bridgeview gegevens naar BedrockDock?',
+    'a4': 'Nee. Bridgeview verbindt met je eigen servers en je eigen database. Een probleemmelding gaat via je eigen mailprogramma, en alleen als jij op Verzenden drukt.',
+    'q5': 'Mijn RDP-sessie hangt of is vergrendeld. Wat nu?',
+    'a5': 'Druk op Ctrl+Shift+R of de knop ↻. Bridgeview sluit de sessie, verbindt opnieuw, en je bent aangemeld zonder in het vergrendelscherm te typen. Daarvoor is Network Level Authentication nodig, en dat staat standaard aan.',
+    'q6': 'Een collega viel eruit toen ik verbond. Hoe kan dat?',
+    'a6': 'Jullie gebruikten hetzelfde account. Windows staat standaard één sessie per gebruiker toe en geeft die aan wie het laatst verbindt. Gebruik je eigen account, bijvoorbeeld met Mijn persoonlijke beheeraccount, of vraag de beheerder van de server om meerdere sessies per gebruiker toe te staan.',
+    'q7': 'Wat betekent het blauwe bolletje?',
+    'a7': 'Een collega heeft die verbinding open. Ga met de muis op het bolletje staan om te zien wie. Het verschijnt alleen bij een gedeelde database.',
+    'q8': 'Ik heb het venster gesloten, maar Bridgeview draait nog.',
+    'a8': 'Dat is bewust: je sessies blijven zo verbonden. Sluit af met de rechtermuisknop op het pictogram in het systeemvak, of zet het uit onder Instellingen › Weergave › Venster.',
+    'q9': 'Bridgeview weigert een SSH-server omdat de hostsleutel veranderd is.',
+    'a9': 'Dat beschermt je tegen iemand die zich voordoet als jouw server. Vraag de beheerder van de server of de sleutel echt veranderd is, bijvoorbeeld na een herinstallatie. Is dat zo, verwijder dan de oude sleutel onder Instellingen › SSH › Vertrouwde hostsleutels en verbind opnieuw.',
+    'q10': 'Waarom vraagt PowerShell niet om de wachtzin van mijn sleutel, en Bridgeview wel?',
+    'a10': 'PowerShell gebruikt de ssh-agent van Windows, de ingebouwde client van Bridgeview niet. Zet de SSH-client voor die verbinding of map op OpenSSH-client van Windows, dan wordt de agent gebruikt.',
+    'q11': 'Passkey via Microsoft Entra ID werkt niet met een IP-adres.',
+    'a11': 'Dat is een grens van Windows: aanmelden met een Entra-account vraagt de naam van de server. Gebruik de servernaam in plaats van het IP-adres.',
+    'q12': 'Alles in mijn RDP-sessie is piepklein of te groot.',
+    'a12': 'Bridgeview volgt de schaal van je scherm. Wil je op een klein scherm meer ruimte? Zet De schaal van mijn scherm volgen uit onder Instellingen › Extern bureaublad. Dat geldt bij de volgende verbinding of reconnect.',
+    'q13': 'Hoe verander ik de taal?',
+    'a13': 'Instellingen › Weergave › Taal. De nieuwe taal geldt na herstarten; Nu herstarten sluit open sessies.',
+    'q14': 'Bridgeview zegt dat alle plaatsen bezet zijn.',
+    'a14': 'De licentie geldt voor een vast aantal gebruikers. Een plaats die 30 dagen niet gebruikt is, komt vanzelf vrij. Een beheerder met een plaats kan er een vrijgeven onder Instellingen › Licentie, of je vraagt meer gebruikers aan.',
+    'q15': 'De licentie is verlopen. Zijn mijn verbindingen weg?',
+    'a15': 'Nee. De gedeelde database werkt na de einddatum nog 30 dagen. Daarna gebruikt Bridgeview de lokale database, maar de gedeelde database blijft zoals hij is en opent weer zodra de licentie verlengd is.',
+    'q16': 'Netwerkshare of databaseserver: welke kies ik?',
+    'a16': 'Een databasebestand op een netwerkshare is prima voor een klein team. Voor meer gebruikers is SQL Server of PostgreSQL steviger. Voor allebei is een licentie nodig.',
+
+    'ct.h': 'Kom je er niet uit?',
+    'ct.p': 'Gebruik Probleem melden in Bridgeview, of stuur een e-mail. Vertel wat je deed, wat je verwachtte en wat er in plaats daarvan gebeurde.',
+    'foot.1p': 'Handleiding 1Password',
+    'foot.privacy': 'Privacy'
+  };
+
+  // Engelse teksten één keer uit de HTML bewaren, zodat terugschakelen werkt.
+  var EN = { 'title': document.title, 'desc': document.querySelector('meta[name="description"]').getAttribute('content') };
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { EN[el.getAttribute('data-i18n')] = el.textContent; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { EN[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { EN[el.getAttribute('data-i18n-alt')] = el.getAttribute('alt'); });
+
+  // Elke taal heeft een eigen URL. De knop gaat naar de andere versie.
+  var lang = document.documentElement.lang === 'nl' ? 'nl' : 'en';
+  var alt = document.querySelector('.lang').getAttribute('data-alt');
+  try { var saved = localStorage.getItem('bd-lang'); if ((saved === 'nl' || saved === 'en') && saved !== lang) { location.replace(alt + location.hash); return; } } catch (e) {}
+
+  function t(k) { return (lang === 'nl' && NL[k]) || EN[k]; }
+
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = t(el.getAttribute('data-i18n')); if (v) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-aria')); if (v) el.setAttribute('aria-label', v); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-alt')); if (v) el.setAttribute('alt', v); });
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var to = b.getAttribute('data-lang');
+      try { localStorage.setItem('bd-lang', to); } catch (e) {}
+      if (to !== lang) location.href = alt + location.hash;
+    });
+  });
+
+  // Inhoudsopgave: het hoofdstuk dat in beeld is, oplichten.
+  var links = {};
+  document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === e.target.id); });
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6e8fa0dc9674dd8b993070d1430c759"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

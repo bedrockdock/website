@@ -14,6 +14,8 @@ const PAGES = [
   { file: 'bridgeview.html', url: '/bridgeview.html', nlUrl: '/nl/bridgeview.html', alt: '../bridgeview.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
   { file: 'bridgeview-privacy.html', url: '/bridgeview-privacy.html', nlUrl: '/nl/bridgeview-privacy.html', alt: '../bridgeview-privacy.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
   { file: 'bridgeview-1password.html', url: '/bridgeview-1password.html', nlUrl: '/nl/bridgeview-1password.html', alt: '../bridgeview-1password.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
+  { file: 'bridgeview-help.html', url: '/bridgeview-help.html', nlUrl: '/nl/bridgeview-help.html', alt: '../bridgeview-help.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
+  { file: 'support.html', url: '/support.html', nlUrl: '/nl/support.html', alt: '../support.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
 ];
 
 function evalDict(src, re) {
