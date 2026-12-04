@@ -206,6 +206,7 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 }
 .card.big { background: linear-gradient(160deg, #2B3944 0%, var(--l2) 70%); }
 .status { align-self: flex-start; font-family: var(--display); font-size: .85rem; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent-text); }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .card h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; }
 .card p { color: var(--muted); max-width: 44ch; }
 .card .viz { margin-top: auto; padding-top: 12px; }
@@ -553,7 +554,10 @@ footer .brand span { color: #FF8A4D; }
         </article>
 
         <article class="card">
-          <span class="status" data-i18n="bv.status">Available</span>
+          <div class="card-top">
+            <span class="status" data-i18n="bv.status">Available</span>
+            <a class="btn" href="https://apps.microsoft.com/detail/9MTFKFBT6FST?hl=en-US" data-i18n="bv.dl">Download</a>
+          </div>
           <div class="prod-head">
             <svg class="app-icon" viewBox="-3.26 -3.26 46.52 46.52" aria-hidden="true">
               <rect x="-3.26" y="-3.26" width="46.52" height="46.52" rx="10.2" fill="#0B3C49"/>
@@ -577,8 +581,8 @@ footer .brand span { color: #FF8A4D; }
           </ul>
           <ol class="track">
             <li class="done"><span class="tag" data-i18n="hlx.t1tag">Done</span><strong data-i18n="bv.t1h">Prototype for teams</strong><span data-i18n="bv.t1p">Tabs, saved connections, a shared list and secure sign-in.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Done</span><strong data-i18n="bv.t2h">First release</strong><span data-i18n="bv.t2p">A Windows installer with automatic updates.</span></li>
-            <li class="now"><span class="tag" data-i18n="hlx.t2tag">Now</span><strong data-i18n="bv.t3h">Licenses for teams</strong><span data-i18n="bv.t3p">Request one now; later through a webshop.</span></li>
+            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Done</span><strong data-i18n="bv.t2h">First release</strong><span data-i18n="bv.t2p">In the Microsoft Store, with automatic updates.</span></li>
+            <li class="now"><span class="tag" data-i18n="hlx.t2tag">Now</span><strong data-i18n="bv.t3h">Licenses for teams</strong><span data-i18n="bv.t3p">For a shared database. Request one now; later through a webshop.</span></li>
           </ol>
           <a class="more" href="bridgeview.html" data-i18n="bv.more">More about Bridgeview →</a>
           <div class="viz" aria-hidden="true">
@@ -810,8 +814,8 @@ footer .brand span { color: #FF8A4D; }
             <li class="done"><span class="tag" data-i18n="hlx.t1tag">Done</span><strong data-i18n="bvx.t2h">Tabs in their own window</strong><span data-i18n="bvx.t2p">Drag a tab out and put it back. The connection stays open.</span></li>
             <li class="done"><span class="tag" data-i18n="hlx.t1tag">Done</span><strong data-i18n="bvx.t3h">Saved connections</strong><span data-i18n="bvx.t3p">Folders, a filter, a wizard for new servers and a default account per folder.</span></li>
             <li class="done"><span class="tag" data-i18n="hlx.t1tag">Done</span><strong data-i18n="bvx.t4h">Working together and signing in safely</strong><span data-i18n="bvx.t4p">A shared list with a blue dot for colleagues, and sign-in through 1Password, a passkey or a smartcard.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Done</span><strong data-i18n="bv.t2h">First release</strong><span data-i18n="bv.t2p">A Windows installer with automatic updates.</span></li>
-            <li class="now"><span class="tag" data-i18n="hlx.t2tag">Now</span><strong data-i18n="bv.t3h">Licenses for teams</strong><span data-i18n="bv.t3p">Request one now; later through a webshop.</span></li>
+            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Done</span><strong data-i18n="bv.t2h">First release</strong><span data-i18n="bv.t2p">In the Microsoft Store, with automatic updates.</span></li>
+            <li class="now"><span class="tag" data-i18n="hlx.t2tag">Now</span><strong data-i18n="bv.t3h">Licenses for teams</strong><span data-i18n="bv.t3p">For a shared database. Request one now; later through a webshop.</span></li>
           </ol>
         </div>
       </div>
@@ -1064,12 +1068,12 @@ footer .brand span { color: #FF8A4D; }
       'hl.p': 'Een desktop-app die je Zabbix-meldingen in één rustig overzicht bij elkaar brengt, met tabs per hostgroep, filters op severity, een pop-up bij nieuwe problemen en een snooze-knop. Hij laat ook zien welke problemen eraan zitten te komen.',
       'hl.plat': 'Eerst voor Windows, daarna Mac en Linux.', 'hl.free': 'Gratis tot 25 hosts',
       'hl.more': 'Meer over Harborlight →',
-      'bv.status': 'Beschikbaar', 'bv.sub': 'Verbindingsmanager voor Windows',
+      'bv.status': 'Beschikbaar', 'bv.dl': 'Downloaden', 'bv.sub': 'Verbindingsmanager voor Windows',
       'bv.p': 'Al je servers in één venster. Open RDP- en SSH-sessies als tabbladen, sleep een tab naar een eigen venster en haal een verbroken sessie met één klik terug. Je team deelt één lijst met verbindingen, en iedereen logt in met zijn eigen beheeraccount: met een wachtwoord uit 1Password, of helemaal zonder wachtwoord.',
       'bv.c1': 'RDP en SSH in tabbladen', 'bv.c4': 'Eén lijst voor je team', 'bv.c3': 'Nederlands, Engels, Duits en Frans',
       'bv.t1h': 'Prototype voor teams', 'bv.t1p': 'Tabs, opgeslagen verbindingen, een gedeelde lijst en veilig aanmelden.',
-      'bv.t2h': 'Eerste release', 'bv.t2p': 'Een Windows-installer met automatische updates.',
-      'bv.t3h': 'Licenties voor teams', 'bv.t3p': 'Vraag er nu een aan; later via een webshop.',
+      'bv.t2h': 'Eerste release', 'bv.t2p': 'In de Microsoft Store, met automatische updates.',
+      'bv.t3h': 'Licenties voor teams', 'bv.t3p': 'Voor een gedeelde database. Vraag er nu een aan; later via een webshop.',
       'bv.more': 'Meer over Bridgeview →',
       'sw.status': 'Live op 25 oktober 2026', 'sw.sub': 'Moestuinplanner',
       'sw.p': 'Zie per maand wat je in je moestuin zaait, verpot, uitplant en oogst. Houd je eigen tuin bij met een tijdlijn per gewas en tuinier samen door iemand uit te nodigen met een link. Bij elk gewas zie je hoeveel licht, water en voeding het nodig heeft, en met welke buren het wel en niet goed gaat. De teeltgegevens komen uit Nederlandse en Belgische bronnen; wat nog niet bevestigd is, staat er duidelijk bij. En de planten zijn tekenfilmfiguurtjes die bewegen.',
@@ -1181,12 +1185,12 @@ footer .brand span { color: #FF8A4D; }
       'hl.p': 'A desktop app that brings your Zabbix alerts together in one calm overview, with tabs per host group, severity filters, a pop-up for new problems and a snooze button. It also shows which problems are on their way.',
       'hl.plat': 'Windows first, then Mac and Linux.', 'hl.free': 'Free up to 25 hosts',
       'hl.more': 'More about Harborlight →',
-      'bv.status': 'Available', 'bv.sub': 'Connection manager for Windows',
+      'bv.status': 'Available', 'bv.dl': 'Download', 'bv.sub': 'Connection manager for Windows',
       'bv.p': 'All your servers in one window. Open RDP and SSH sessions as tabs, drag a tab into its own window and get a dropped session back with one click. Your team shares one list of connections, and everyone signs in with their own admin account: with a password from 1Password, or without a password at all.',
       'bv.c1': 'RDP and SSH in tabs', 'bv.c4': 'One list for your team', 'bv.c3': 'English, Dutch, German and French',
       'bv.t1h': 'Prototype for teams', 'bv.t1p': 'Tabs, saved connections, a shared list and secure sign-in.',
-      'bv.t2h': 'First release', 'bv.t2p': 'A Windows installer with automatic updates.',
-      'bv.t3h': 'Licenses for teams', 'bv.t3p': 'Request one now; later through a webshop.',
+      'bv.t2h': 'First release', 'bv.t2p': 'In the Microsoft Store, with automatic updates.',
+      'bv.t3h': 'Licenses for teams', 'bv.t3p': 'For a shared database. Request one now; later through a webshop.',
       'bv.more': 'More about Bridgeview →',
       'sw.status': 'Live on 25 October 2026', 'sw.sub': 'Vegetable garden planner',
       'sw.p': 'See each month what to sow, repot, plant out and harvest in your vegetable garden. Keep track of your own garden with a timeline per crop, and garden together by sending an invite link. For every crop you see how much light, water and feeding it needs, and which neighbours it does or does not get along with. The growing data comes from Dutch and Belgian sources; anything not yet confirmed is clearly marked. And the plants are cartoon characters that move.',
