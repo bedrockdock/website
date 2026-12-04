@@ -229,7 +229,10 @@ footer .links a { color: #C2CCD2; text-underline-offset: 3px; }
             <li data-i18n="c1.b">On a database server, SQL Server or PostgreSQL. For a team that shares one list. This needs a license.</li>
           </ul>
           <p data-i18n="c1.p3">Not sure? Choose On this computer. You can change it later under Settings › Saved connections.</p>
-          <!-- SCREENSHOT LATER: venster "Welkom bij Bridgeview" (eerste start, keuze lokaal of databaseserver) -->
+          <figure class="narrow">
+            <a href="img/bridgeview/first-run.png"><img src="img/bridgeview/first-run.png" width="734" height="632" loading="lazy" alt="The window Welcome to Bridgeview, with the choice between On this computer and On a database server." data-i18n-alt="c1.alt"></a>
+            <figcaption data-i18n="c1.cap">The first start: where your saved connections are kept.</figcaption>
+          </figure>
         </section>
 
         <!-- 2. Snel verbinden -->
@@ -263,7 +266,10 @@ footer .links a { color: #C2CCD2; text-underline-offset: 3px; }
           </figure>
           <h3 data-i18n="c3.h3c">Sessions from last time</h3>
           <p data-i18n="c3.p4">When you start Bridgeview, it offers the sessions that were open last time. Tick the ones you want and choose Open, or choose Skip. Passwords are never stored: a session that needs a password comes back as a grey tab with Reconnect. You can turn this off under Settings › Appearance.</p>
-          <!-- SCREENSHOT LATER: venster "Sessies van de vorige keer" met vinkjes -->
+          <figure class="narrow">
+            <a href="img/bridgeview/restore-sessions.png"><img src="img/bridgeview/restore-sessions.png" width="634" height="493" loading="lazy" alt="The window Sessions from last time, with four ticked sessions and the buttons Skip and Open." data-i18n-alt="c3r.alt"></a>
+            <figcaption data-i18n="c3r.cap">Sessions from last time: per session whether it connects right away or asks for your password.</figcaption>
+          </figure>
           <h3 data-i18n="c3.h3d">Keyboard shortcuts</h3>
           <dl class="keys">
             <dt>Ctrl+Shift+R</dt><dd data-i18n="k1">Reconnect the current session</dd>
@@ -354,7 +360,10 @@ footer .links a { color: #C2CCD2; text-underline-offset: 3px; }
             <li data-i18n="c7.b">A larger team: SQL Server or PostgreSQL. Settings › Saved connections › SQL Server or PostgreSQL…, then Test and Use. Signing in with your Windows account is recommended.</li>
           </ul>
           <p data-i18n="c7.p2">A shared database needs a license. The list only holds servers, folders and the choice of account, never passwords.</p>
-          <!-- SCREENSHOT LATER: venster "SQL Server of PostgreSQL" met Testen en Gebruiken -->
+          <figure class="narrow">
+            <a href="img/bridgeview/database-server.png"><img src="img/bridgeview/database-server.png" width="709" height="1102" loading="lazy" alt="The window SQL Server or PostgreSQL: server, database, and signing in with your Windows account." data-i18n-alt="c7.alt"></a>
+            <figcaption data-i18n="c7.cap">Setting up a database server for the team.</figcaption>
+          </figure>
           <h3 data-i18n="c7.h3a">The blue dot: a colleague is connected</h3>
           <p data-i18n="c7.p3">A blue dot in front of a saved connection means that a colleague has it open. Hover over it to see who, on which computer, with which account and since when. It is information only: you can still connect.</p>
           <p class="note" data-i18n="c7.p4">Careful with RDP and the same account: Windows then gives the session to whoever connects last, and the other is disconnected. Working together goes best when everyone has their own account.</p>
@@ -474,6 +483,8 @@ footer .links a { color: #C2CCD2; text-underline-offset: 3px; }
     'c1.p2': 'De allereerste keer dat je Bridgeview start, vraagt het venster Welkom bij Bridgeview waar je opgeslagen verbindingen moeten staan:',
     'c1.a': 'Op deze computer (standaard). Gratis, en de goede keuze als je alleen werkt.',
     'c1.b': 'Op een databaseserver, SQL Server of PostgreSQL. Voor een team dat één lijst deelt. Daarvoor is een licentie nodig.',
+    'c1.alt': 'Het venster Welkom bij Bridgeview, met de keuze tussen Op deze computer en Op een databaseserver.',
+    'c1.cap': 'De eerste start: waar je opgeslagen verbindingen komen te staan.',
     'c1.p3': 'Twijfel je? Kies Op deze computer. Je kunt het later wijzigen onder Instellingen › Opgeslagen verbindingen.',
 
     'c2.h': 'Snel verbinden',
@@ -496,6 +507,8 @@ footer .links a { color: #C2CCD2; text-underline-offset: 3px; }
     'c3.cap': 'Een sessie in een eigen venster, met Opnieuw verbinden en Terugzetten.',
     'c3.h3c': 'Sessies van de vorige keer',
     'c3.p4': 'Als je Bridgeview start, biedt het de sessies aan die de vorige keer open stonden. Vink aan welke je wilt en kies Openen, of kies Overslaan. Wachtwoorden worden nooit bewaard: een sessie die een wachtwoord nodig heeft, komt terug als grijze tab met Opnieuw verbinden. Je zet dit uit onder Instellingen › Weergave.',
+    'c3r.alt': 'Het venster Sessies van de vorige keer, met vier aangevinkte sessies en de knoppen Overslaan en Openen.',
+    'c3r.cap': 'Sessies van de vorige keer: per sessie of hij meteen verbindt of om je wachtwoord vraagt.',
     'c3.h3d': 'Sneltoetsen',
     'k1': 'De huidige sessie opnieuw verbinden',
     'k2': 'Kopiëren in een SSH-terminal',
@@ -559,6 +572,8 @@ footer .links a { color: #C2CCD2; text-underline-offset: 3px; }
     'c7.a': 'Een klein team: een databasebestand op een netwerkshare. Instellingen › Opgeslagen verbindingen › Andere database…, en kies een bestand op de share.',
     'c7.b': 'Een groter team: SQL Server of PostgreSQL. Instellingen › Opgeslagen verbindingen › SQL Server of PostgreSQL…, dan Testen en Gebruiken. Aanmelden met je Windows-account is aanbevolen.',
     'c7.p2': 'Een gedeelde database vraagt een licentie. In de lijst staan alleen servers, mappen en de keuze van het account, nooit wachtwoorden.',
+    'c7.alt': 'Het venster SQL Server of PostgreSQL: server, database, en aanmelden met je Windows-account.',
+    'c7.cap': 'Een databaseserver instellen voor het team.',
     'c7.h3a': 'Het blauwe bolletje: een collega is verbonden',
     'c7.p3': 'Een blauw bolletje voor een opgeslagen verbinding betekent dat een collega hem open heeft. Ga erop staan met de muis en je ziet wie, op welke computer, met welk account en sinds wanneer. Het is alleen informatie: je kunt gewoon verbinden.',
     'c7.p4': 'Let op bij RDP met hetzelfde account: Windows geeft de sessie dan aan wie het laatst verbindt, en de ander valt eruit. Samenwerken gaat het best als iedereen een eigen account heeft.',
