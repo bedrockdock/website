@@ -198,7 +198,6 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 /* Eigen werk */
 .work { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; }
 .work .card.big .viz { flex: 1; display: flex; align-items: flex-end; }
-.work .card.big .meter { flex: 1; height: 100%; min-height: 90px; max-height: 220px; }
 .card {
   position: relative; overflow: hidden;
   background: var(--l2); border: 1px solid var(--line); border-radius: 18px;
@@ -210,10 +209,8 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .card h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; }
 .card p { color: var(--muted); max-width: 44ch; }
+.viz.thumb img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
 .card .viz { margin-top: auto; padding-top: 12px; }
-.meter { display: flex; align-items: flex-end; gap: 6px; height: 90px; }
-.meter i { flex: 1; background: var(--stone-dark); border-radius: 4px 4px 0 0; display: block; }
-.meter i.hl { background: var(--accent); }
 .gauge { display: grid; gap: 10px; }
 .gauge div { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 12px; font-family: var(--display); font-size: .9rem; color: var(--muted); }
 .gauge span { display: block; height: 8px; border-radius: 4px; background: var(--stone-dark); position: relative; overflow: hidden; }
@@ -256,19 +253,6 @@ textarea { min-height: 140px; resize: vertical; }
 .lang button[aria-pressed="true"] { background: var(--accent); color: #161D23; }
 
 /* Harborlight: meldingen */
-.alerts { display: grid; gap: 10px; }
-.alerts div { display: grid; grid-template-columns: 14px 1fr; align-items: center; gap: 14px; background: var(--l1); border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; }
-.alerts b { width: 12px; height: 12px; border-radius: 50%; background: var(--stone); display: block; }
-.alerts i { height: 8px; border-radius: 4px; background: var(--stone-dark); display: block; width: var(--w); }
-.alerts div.hot { border-color: var(--accent); }
-.alerts div.hot b { background: var(--accent); box-shadow: 0 0 0 5px rgba(232, 89, 12, .25), 0 0 18px 4px rgba(232, 89, 12, .45); }
-.alerts div.hot i { background: #8C5A3C; }
-.tabs-viz { background: var(--l1); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.tabs-viz .tb { display: flex; gap: 4px; padding: 8px 8px 0; background: var(--l3); }
-.tabs-viz .tb span { width: 64px; height: 22px; border-radius: 6px 6px 0 0; background: var(--stone-dark); display: block; }
-.tabs-viz .tb span.on { background: var(--l1); border-top: 2px solid var(--accent); }
-.tabs-viz .scr { display: grid; gap: 8px; padding: 14px 16px; }
-.tabs-viz .scr i { height: 8px; border-radius: 4px; background: var(--stone-dark); display: block; width: var(--w); }
 .sub { font-family: var(--display); font-weight: 500; font-size: 1rem; color: var(--accent-text); margin-top: -10px; }
 .more { font-family: var(--display); font-weight: 500; font-size: 1rem; color: var(--accent-text); text-decoration: none; }
 .more:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -278,21 +262,8 @@ textarea { min-height: 140px; resize: vertical; }
 .hl-block > h3, .hl-now h3.sh { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; margin-bottom: 24px; }
 .hl-now { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
 .hl-now > div > p { color: var(--muted); max-width: 46ch; margin-bottom: 28px; }
-.panel { background: var(--l1); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
-.panel .bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--l0); }
-.panel .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--stone-dark); display: block; }
-.panel .tabs { display: flex; gap: 4px; padding: 12px 14px 0; border-bottom: 1px solid var(--line); font-family: var(--display); font-size: .88rem; font-weight: 500; }
-.panel .tabs span { padding: 8px 12px; color: var(--muted); border-bottom: 2px solid transparent; }
-.panel .tabs span.on { color: var(--text); border-bottom-color: var(--accent); }
-.panel .rows2 { display: grid; gap: 10px; padding: 16px; }
-.panel .rows2 div { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 14px; background: var(--l2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-.panel .rows2 b { width: 12px; height: 12px; border-radius: 50%; background: var(--stone); display: block; }
-.panel .rows2 .hot { border-color: var(--accent); }
-.panel .rows2 .hot b { background: var(--accent); box-shadow: 0 0 0 5px rgba(232, 89, 12, .25); }
-.panel .rows2 i { height: 8px; border-radius: 4px; background: var(--stone-dark); display: block; width: var(--w); }
-.panel .rows2 em { width: 38px; height: 8px; border-radius: 4px; background: var(--l4); display: block; }
-.panel .foot { display: flex; justify-content: flex-end; padding: 0 16px 16px; }
-.panel .foot span { font-family: var(--display); font-size: .85rem; font-weight: 500; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.hl-now .shot { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.28); background: var(--l1); }
+.hl-now .shot img { display: block; width: 100%; height: auto; }
 .track { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .track li { display: grid; grid-template-columns: 76px 1fr; gap: 4px 18px; align-items: baseline; background: var(--l2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
 .track li.now { border-color: var(--accent); }
@@ -319,35 +290,8 @@ textarea { min-height: 140px; resize: vertical; }
 /* Bridgeview: detailsectie */
 .s-bv { background: var(--l2); }
 .s-bv .card, .s-bv .hl-cta, .s-bv .track li { background: var(--l3); }
-.bv-split { display: grid; grid-template-columns: 38% 1fr; min-height: 250px; }
-.bv-tree { display: grid; gap: 8px; align-content: start; padding: 14px; border-right: 1px solid var(--line); background: var(--l0); }
-.bv-tree div { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; }
-.bv-tree div.dir { grid-template-columns: 1fr; padding: 4px 2px 0; }
-.bv-tree div.dir i { width: 54%; background: var(--l4); }
-.bv-tree div.on { background: var(--l2); }
-.bv-tree b { width: 10px; height: 10px; border-radius: 50%; display: block; }
-.bv-tree div.on b { background: var(--accent); box-shadow: 0 0 0 4px rgba(232, 89, 12, .22); }
-.bv-tree i { height: 7px; border-radius: 4px; background: var(--stone-dark); display: block; width: var(--w); }
-.bv-tree u { width: 9px; height: 9px; border-radius: 50%; background: #4C8DF6; box-shadow: 0 0 0 4px rgba(76, 141, 246, .22); display: block; }
-.bv-sess { display: flex; flex-direction: column; min-width: 0; }
-.bv-sess .tabs { overflow: hidden; white-space: nowrap; }
-.bv-term { display: grid; gap: 9px; align-content: start; padding: 16px; flex: 1; }
-.bv-term i { height: 7px; border-radius: 4px; background: var(--stone-dark); display: block; width: var(--w); }
-.bv-term i.ok { background: #3F7F6A; }
 
 /* HuisLast: detailsectie */
-.hu-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px 16px 0; }
-.hu-sum div { background: var(--l2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; }
-.hu-sum div.up { border-color: var(--accent); }
-.hu-sum span { color: var(--muted); font-size: .85rem; }
-.hu-sum strong { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 700; }
-.hu-sum div.up strong { color: var(--accent-text); }
-.hu-rows { display: grid; gap: 8px; padding: 16px; }
-.hu-rows div { display: grid; grid-template-columns: 1fr 30% auto; align-items: center; gap: 12px; background: var(--l2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: .9rem; }
-.hu-rows i { height: 8px; border-radius: 4px; background: var(--stone-dark); display: block; width: var(--w); }
-.hu-rows .ok i { background: #3F7F6A; }
-.hu-rows em { font-style: normal; font-family: var(--display); font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
-.hu-rows .ok em { border-color: #3F7F6A; color: #7CC4A9; }
 .hl-cta .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Sowly: brede kaart met mascotte Kiempje */
@@ -568,12 +512,8 @@ footer .brand span { color: #FF8A4D; }
             <li><span class="tag" data-i18n="hlx.t3tag">Daarna</span><strong data-i18n="hlx.t3h">Mac en Linux</strong><span data-i18n="hlx.t3p">Na de Windows-versie.</span></li>
           </ol>
           <a class="more" href="harborlight.html" data-i18n="hl.more">Meer over Harborlight →</a>
-          <div class="viz" aria-hidden="true">
-            <div class="alerts">
-              <div class="hot"><b></b><i style="--w:78%"></i></div>
-              <div><b></b><i style="--w:56%"></i></div>
-              <div><b></b><i style="--w:66%"></i></div>
-            </div>
+          <div class="viz thumb" aria-hidden="true">
+            <img src="../img/harborlight/panel-dark.png" alt="" loading="lazy" style="object-position:0 50%">
           </div>
         </article>
 
@@ -609,11 +549,8 @@ footer .brand span { color: #FF8A4D; }
             <li class="now"><span class="tag" data-i18n="hlx.t2tag">Nu</span><strong data-i18n="bv.t3h">Licenties voor teams</strong><span data-i18n="bv.t3p">Voor een gedeelde database. Vraag er nu een aan; later via een webshop.</span></li>
           </ol>
           <a class="more" href="bridgeview.html" data-i18n="bv.more">Meer over Bridgeview →</a>
-          <div class="viz" aria-hidden="true">
-            <div class="tabs-viz">
-              <div class="tb"><span class="on"></span><span></span><span></span></div>
-              <div class="scr"><i style="--w:72%"></i><i style="--w:54%"></i><i style="--w:63%"></i></div>
-            </div>
+          <div class="viz thumb" aria-hidden="true">
+            <img src="../img/bridgeview/session.png" alt="" loading="lazy" style="object-position:0 0">
           </div>
         </article>
       </div>
@@ -638,10 +575,8 @@ footer .brand span { color: #FF8A4D; }
           </ol>
           <a class="btn" href="https://huislast.nl/" style="align-self:flex-start" data-i18n="wlho.cta">Doe de gratis check</a>
           <a class="more" href="#huislast" data-i18n="wlho.more">Meer over HuisLast →</a>
-          <div class="viz" aria-hidden="true">
-            <div class="meter">
-              <i style="height:18%"></i><i style="height:26%"></i><i style="height:34%"></i><i style="height:42%"></i><i style="height:50%"></i><i style="height:57%"></i><i style="height:64%"></i><i class="hl" style="height:72%"></i><i class="hl" style="height:80%"></i><i class="hl" style="height:88%"></i><i class="hl" style="height:96%"></i>
-            </div>
+          <div class="viz thumb" aria-hidden="true">
+            <img src="../img/huislast/home.png" alt="" loading="lazy" style="object-position:100% 40%">
           </div>
         </article>
 
@@ -703,21 +638,9 @@ footer .brand span { color: #FF8A4D; }
       </div>
 
       <div class="hl-now">
-        <div class="panel" aria-hidden="true">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <div class="tabs">
-            <span class="on" data-i18n="hlx.tab1">Productie</span>
-            <span data-i18n="hlx.tab2">Netwerk</span>
-            <span data-i18n="hlx.tab3">Kantoor</span>
-          </div>
-          <div class="rows2">
-            <div class="hot"><b></b><i style="--w:82%"></i><em></em></div>
-            <div><b></b><i style="--w:60%"></i><em></em></div>
-            <div><b></b><i style="--w:70%"></i><em></em></div>
-            <div><b></b><i style="--w:48%"></i><em></em></div>
-          </div>
-          <div class="foot"><span data-i18n="hlx.snooze">Snooze 1 u</span></div>
-        </div>
+        <figure class="shot">
+          <img src="../img/harborlight/panel-dark.png" width="1104" height="872" loading="lazy" alt="Het Harborlight-paneel: zeven open problemen met een gekleurd label per severity, en tabs voor de hostgroepen Network, Office en Production." data-i18n-alt="hlx.alt">
+        </figure>
 
         <div>
           <h3 class="sh" data-i18n="hlx.nowh">Waar we nu staan</h3>
@@ -800,35 +723,9 @@ footer .brand span { color: #FF8A4D; }
       </div>
 
       <div class="hl-now">
-        <div class="panel" aria-hidden="true">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <div class="bv-split">
-            <div class="bv-tree">
-              <div class="dir"><i></i></div>
-              <div class="on"><b></b><i style="--w:70%"></i></div>
-              <div><b></b><i style="--w:58%"></i><u></u></div>
-              <div><b></b><i style="--w:76%"></i></div>
-              <div class="dir"><i></i></div>
-              <div><b></b><i style="--w:62%"></i></div>
-              <div><b></b><i style="--w:50%"></i><u></u></div>
-            </div>
-            <div class="bv-sess">
-              <div class="tabs">
-                <span class="on">web-01</span>
-                <span>db-02</span>
-                <span>fw-core</span>
-              </div>
-              <div class="bv-term">
-                <i class="ok" style="--w:44%"></i>
-                <i style="--w:78%"></i>
-                <i style="--w:64%"></i>
-                <i style="--w:86%"></i>
-                <i style="--w:52%"></i>
-                <i class="ok" style="--w:38%"></i>
-              </div>
-            </div>
-          </div>
-        </div>
+        <figure class="shot">
+          <img src="../img/bridgeview/session.png" width="1584" height="992" loading="lazy" alt="Bridgeview met opgeslagen verbindingen in mappen links en rechts een open SSH-sessie met htop." data-i18n-alt="bvx.alt">
+        </figure>
 
         <div>
           <h3 class="sh" data-i18n="hlx.nowh">Waar we nu staan</h3>
@@ -912,19 +809,9 @@ footer .brand span { color: #FF8A4D; }
       </div>
 
       <div class="hl-now">
-        <div class="panel" aria-hidden="true">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <div class="hu-sum">
-            <div><span data-i18n="hux.now">Energiekosten nu</span><strong data-i18n="hux.v1">€1.818</strong></div>
-            <div class="up"><span data-i18n="hux.from">Vanaf 2027</span><strong data-i18n="hux.v2">€2.440</strong></div>
-          </div>
-          <div class="hu-rows">
-            <div class="ok"><span data-i18n="hux.r1">Volledige warmtepomp</span><i style="--w:82%"></i><em data-i18n="hux.pays">Loont</em></div>
-            <div class="ok"><span data-i18n="hux.r2">Gevelisolatie</span><i style="--w:46%"></i><em data-i18n="hux.pays">Loont</em></div>
-            <div class="ok"><span data-i18n="hux.r3">Plug-in batterij</span><i style="--w:54%"></i><em data-i18n="hux.pays">Loont</em></div>
-            <div><span data-i18n="hux.r4">Vaste batterij</span><i style="--w:100%"></i><em data-i18n="hux.no">Loont niet</em></div>
-          </div>
-        </div>
+        <figure class="shot">
+          <img src="../img/huislast/home.png" width="1280" height="820" loading="lazy" alt="De homepage van HuisLast met een snelle rekenhulp: bij 10 zonnepanelen en 3.000 kWh per jaar betaal je vanaf 2027 €498 per jaar meer aan stroom." data-i18n-alt="hux.alt">
+        </figure>
 
         <div>
           <h3 class="sh" data-i18n="hlx.nowh">Waar we nu staan</h3>
@@ -1106,6 +993,7 @@ footer .brand span { color: #FF8A4D; }
       'hlx.h2': 'Harborlight: waar staan we nu?',
       'hlx.lead': 'Harborlight is een desktop-app die je Zabbix-meldingen overzichtelijk bij elkaar brengt. Je krijgt een eigen meldingenpaneel met tabs per hostgroep, filters op severity, per-host uitzonderingen, een pop-up bij elk nieuw probleem en een snooze-knop voor als je even geen meldingen wilt. Harborlight kijkt ook vooruit: je ziet welke problemen de komende week waarschijnlijk optreden. Geen ruis van losse Windows-notificaties, maar één rustig overzicht van wat er écht speelt.',
       'hlx.tab1': 'Productie', 'hlx.tab2': 'Netwerk', 'hlx.tab3': 'Kantoor', 'hlx.snooze': 'Snooze 1 u',
+      'hux.alt': 'De homepage van HuisLast met een snelle rekenhulp: bij 10 zonnepanelen en 3.000 kWh per jaar betaal je vanaf 2027 €498 per jaar meer aan stroom.', 'hlx.alt': 'Het Harborlight-paneel: zeven open problemen met een gekleurd label per severity, en tabs voor de hostgroepen Network, Office en Production.', 'bvx.alt': 'Bridgeview met opgeslagen verbindingen in mappen links en rechts een open SSH-sessie met htop.',
       'hlx.nowh': 'Waar we nu staan',
       'hlx.nowp': 'De eerste versie werkt en we gebruiken hem elke dag. Hij is er in het Nederlands, Engels, Duits en Frans. Nu maken we hem klaar voor de release, zodat je hem veilig kunt installeren en bijwerken.',
       'hlx.t1tag': 'Klaar', 'hlx.t1h': 'Ontwerp', 'hlx.t1p': 'Uiterlijk, functies en omgang met je gegevens.',
@@ -1223,6 +1111,7 @@ footer .brand span { color: #FF8A4D; }
       'hlx.h2': 'Harborlight: where we are now',
       'hlx.lead': 'Harborlight is a desktop app that brings your Zabbix alerts together in one clear place. You get your own alert panel with tabs per host group, severity filters, per-host exceptions, a pop-up for each new problem and a snooze button for when you need a moment without alerts. Harborlight also looks ahead: it shows which problems are likely to occur in the coming week. No noise from separate Windows notifications, just one calm overview of what is really going on.',
       'hlx.tab1': 'Production', 'hlx.tab2': 'Network', 'hlx.tab3': 'Office', 'hlx.snooze': 'Snooze 1 h',
+      'hux.alt': 'The HuisLast homepage with a quick calculator: 10 solar panels and 3,000 kWh a year cost you €498 a year more for electricity from 2027.', 'hlx.alt': 'The Harborlight panel: seven open problems with a coloured label per severity, and tabs for the host groups Network, Office and Production.', 'bvx.alt': 'Bridgeview with saved connections in folders on the left and an open SSH session running htop on the right.',
       'hlx.nowh': 'Where we are now',
       'hlx.nowp': 'The first version works and we use it every day. It is available in English, Dutch, German and French. Now we are getting it ready for release, so you can install and update it safely.',
       'hlx.t1tag': 'Done', 'hlx.t1h': 'Design', 'hlx.t1p': 'Look, features and data handling.',
@@ -1302,6 +1191,9 @@ footer .brand span { color: #FF8A4D; }
     });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
       var v = t(el.getAttribute('data-i18n-aria')); if (v) el.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var v = t(el.getAttribute('data-i18n-alt')); if (v) el.setAttribute('alt', v);
     });
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
