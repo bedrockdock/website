@@ -39,8 +39,8 @@
       "operatingSystem": "Windows",
       "offers": [
         { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR", "description": "Free on one computer. A license is needed for a shared database." },
-        { "@type": "Offer", "name": "Team license", "priceCurrency": "EUR", "description": "Per user per year, excluding VAT: users 1 to 5 EUR 35, 6 to 25 EUR 29, 26 to 100 EUR 22.",
-          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "22", "priceCurrency": "EUR", "unitText": "user per year", "valueAddedTaxIncluded": false } }
+        { "@type": "Offer", "name": "Team license", "priceCurrency": "EUR", "description": "Per user per year, excluding VAT: EUR 32 for 1 to 5 users, EUR 29 from 6 users, EUR 26 from 26 users.",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "26", "priceCurrency": "EUR", "unitText": "user per year", "valueAddedTaxIncluded": false } }
       ],
       "downloadUrl": "https://apps.microsoft.com/detail/9MTFKFBT6FST?hl=nl-NL&gl=NL",
       "inLanguage": ["en", "nl", "de", "fr"],
@@ -627,7 +627,7 @@ footer .brand span { color: #FF8A4D; }
           <tr>
             <th scope="col"><span class="vh" data-i18n="cmp.col0">Onderdeel</span></th>
             <th scope="col"><span data-i18n="cmp.free">Gratis</span><span class="plan-sub" data-i18n="cmp.free.sub">€ 0, één computer</span></th>
-            <th scope="col" class="lic"><span data-i18n="cmp.paid">Met licentie</span><span class="plan-sub" data-i18n="cmp.paid.sub">Vanaf € 22 per gebruiker, per jaar</span></th>
+            <th scope="col" class="lic"><span data-i18n="cmp.paid">Met licentie</span><span class="plan-sub" data-i18n="cmp.paid.sub">Vanaf € 26 per gebruiker, per jaar</span></th>
           </tr>
         </thead>
         <tbody>
@@ -700,20 +700,20 @@ footer .brand span { color: #FF8A4D; }
       <div class="pricing" id="pricing">
         <div>
           <h3 data-i18n="pr.h">Prijzen: hoe meer gebruikers, hoe minder per gebruiker</h3>
-          <p class="price-intro" data-i18n="pr.p">Per gebruiker, per jaar, exclusief btw. Het werkt als schijven bij de belasting: de eerste 5 gebruikers kosten € 35 per stuk, gebruiker 6 tot en met 25 € 29 per stuk, en vanaf gebruiker 26 kost elke gebruiker € 22. Elke extra gebruiker telt altijd mee, en het gemiddelde blijft dalen.</p>
+          <p class="price-intro" data-i18n="pr.p">Je betaalt per gebruiker, per jaar: € 32, vanaf 6 gebruikers € 29, en vanaf 26 gebruikers € 26 per gebruiker. Exclusief btw.</p>
           <ol class="bands">
-            <li class="first"><span class="band-users" data-i18n="pr.b1">Gebruiker 1 tot en met 5</span><span class="band-price">€ 35</span><span class="band-unit" data-i18n="pr.unit">per gebruiker, per jaar</span></li>
-            <li><span class="band-users" data-i18n="pr.b2">Gebruiker 6 tot en met 25</span><span class="band-price">€ 29</span><span class="band-unit" data-i18n="pr.unit">per gebruiker, per jaar</span></li>
-            <li><span class="band-users" data-i18n="pr.b3">Gebruiker 26 tot en met 100</span><span class="band-price">€ 22</span><span class="band-unit" data-i18n="pr.unit">per gebruiker, per jaar</span></li>
+            <li class="first"><span class="band-users" data-i18n="pr.b1">1 tot en met 5 gebruikers</span><span class="band-price">€ 32</span><span class="band-unit" data-i18n="pr.unit">per gebruiker, per jaar</span></li>
+            <li><span class="band-users" data-i18n="pr.b2">6 tot en met 25 gebruikers</span><span class="band-price">€ 29</span><span class="band-unit" data-i18n="pr.unit">per gebruiker, per jaar</span></li>
+            <li><span class="band-users" data-i18n="pr.b3">26 tot en met 100 gebruikers</span><span class="band-price">€ 26</span><span class="band-unit" data-i18n="pr.unit">per gebruiker, per jaar</span></li>
             <li><span class="band-users" data-i18n="pr.b4">Meer dan 100 gebruikers</span><span class="band-price" data-i18n="pr.b4.p">Vraag het ons</span><span class="band-unit" data-i18n="pr.b4.u">een prijs die past</span></li>
           </ol>
         </div>
         <div class="calc">
           <label for="calc-users"><span data-i18n="pr.calc">Wat kost het voor jouw team?</span></label>
           <input type="number" id="calc-users" min="1" max="1000" step="1" value="10" inputmode="numeric">
-          <p class="calc-total" id="calc-total" aria-live="polite">€ 320</p>
-          <p class="calc-how" id="calc-how">5 × € 35 + 5 × € 29</p>
-          <p class="calc-note" data-i18n="pr.note">Exclusief btw. Eerst gratis proberen met je team kan altijd.</p>
+          <p class="calc-total" id="calc-total" aria-live="polite">€ 290</p>
+          <p class="calc-how" id="calc-how">10 × € 29</p>
+          <p class="calc-note" data-i18n="pr.note">Je betaalt nooit meer dan een groter team. Exclusief btw; eerst gratis proberen met je team kan altijd.</p>
         </div>
       </div>
 
@@ -883,7 +883,7 @@ footer .brand span { color: #FF8A4D; }
     'cmp.eyebrow': 'Gratis of met licentie',
     'cmp.h2': 'Gratis op je eigen computer. Met een licentie voor je hele team.',
     'cmp.lead': 'De gratis versie is geen proefversie: op één computer krijg je heel Bridgeview, zo lang als je wilt. Een licentie voegt toe wat je nodig hebt zodra meer mensen dezelfde servers beheren.',
-    'cmp.col0': 'Onderdeel', 'cmp.free': 'Gratis', 'cmp.free.sub': '€ 0, één computer', 'cmp.paid': 'Met licentie', 'cmp.paid.sub': 'Vanaf € 22 per gebruiker, per jaar',
+    'cmp.col0': 'Onderdeel', 'cmp.free': 'Gratis', 'cmp.free.sub': '€ 0, één computer', 'cmp.paid': 'Met licentie', 'cmp.paid.sub': 'Vanaf € 26 per gebruiker, per jaar',
     'cmp.yes': 'Inbegrepen', 'cmp.no': 'Niet inbegrepen',
     'cmp.g1': 'Werken met je servers',
     'cmp.r1': 'RDP en SSH als tabbladen, of in een eigen venster',
@@ -898,9 +898,9 @@ footer .brand span { color: #FF8A4D; }
     'cmp.r9': 'Een gedeelde lijst, met iedereen op zijn eigen beheeraccount', 'cmp.r9.s': 'De lijst zegt welk account je gebruikt; ieders eigen account en wachtwoord blijven op zijn eigen computer.',
     'cmp.r10': 'Eén sleutel voor het hele team', 'cmp.r10.s': 'Eén beheerder voert hem één keer in. Iedereen die de gedeelde lijst opent, valt eronder.',
     'cmp.r11': 'Gebruikers', 'cmp.r11.free': 'Jij, op één computer', 'cmp.r11.paid': 'Zoveel als je nodig hebt, vanaf 1',
-    'pr.h': 'Prijzen: hoe meer gebruikers, hoe minder per gebruiker', 'pr.p': 'Per gebruiker, per jaar, exclusief btw. Het werkt als schijven bij de belasting: de eerste 5 gebruikers kosten € 35 per stuk, gebruiker 6 tot en met 25 € 29 per stuk, en vanaf gebruiker 26 kost elke gebruiker € 22. Elke extra gebruiker telt altijd mee, en het gemiddelde blijft dalen.',
-    'pr.b1': 'Gebruiker 1 tot en met 5', 'pr.b2': 'Gebruiker 6 tot en met 25', 'pr.b3': 'Gebruiker 26 tot en met 100', 'pr.b4': 'Meer dan 100 gebruikers', 'pr.b4.p': 'Vraag het ons', 'pr.b4.u': 'een prijs die past', 'pr.unit': 'per gebruiker, per jaar',
-    'pr.calc': 'Wat kost het voor jouw team?', 'pr.note': 'Exclusief btw. Eerst gratis proberen met je team kan altijd.',
+    'pr.h': 'Prijzen: hoe meer gebruikers, hoe minder per gebruiker', 'pr.p': 'Je betaalt per gebruiker, per jaar: € 32, vanaf 6 gebruikers € 29, en vanaf 26 gebruikers € 26 per gebruiker. Exclusief btw.',
+    'pr.b1': '1 tot en met 5 gebruikers', 'pr.b2': '6 tot en met 25 gebruikers', 'pr.b3': '26 tot en met 100 gebruikers', 'pr.b4': 'Meer dan 100 gebruikers', 'pr.b4.p': 'Vraag het ons', 'pr.b4.u': 'een prijs die past', 'pr.unit': 'per gebruiker, per jaar',
+    'pr.calc': 'Wat kost het voor jouw team?', 'pr.note': 'Je betaalt nooit meer dan een groter team. Exclusief btw; eerst gratis proberen met je team kan altijd.',
     'cmp.r12': 'Looptijd', 'cmp.r12.free': 'Geen einddatum', 'cmp.r12.paid': 'Een jaar, met een herinnering een maand voor het einde',
     'cn1.h': 'Eerst proberen met je team', 'cn1.p': 'Wil je zien hoe een gedeelde lijst werkt voor je team? Vraag een gratis proefsleutel aan met een korte looptijd. Je verbindingen blijven daarna gewoon staan.',
     'cn2.h': 'Er gaat niets verloren als hij afloopt', 'cn2.p': 'Na de einddatum werkt de gedeelde lijst nog 30 dagen. Daarna valt Bridgeview terug op de lijst op je eigen computer; de gedeelde database blijft ongemoeid en opent weer met een nieuwe sleutel.',
@@ -1046,22 +1046,21 @@ footer .brand span { color: #FF8A4D; }
 </script>
 <script>
 (function () {
-  // Staffel zoals schijven bij de belasting; dezelfde bedragen als Pricing.cs in het licentiebeheer.
-  var BANDS = [[5, 35], [25, 29], [100, 22]], MAX = 100;
+  // Het hele team betaalt de prijs van zijn trap, maar nooit meer dan een groter team; zoals Pricing.cs in het licentiebeheer.
+  var BANDS = [[1, 5, 32], [6, 25, 29], [26, 100, 26]], MAX = 100;
   var nl = document.documentElement.lang === 'nl';
   var fmt = new Intl.NumberFormat(nl ? 'nl-NL' : 'en-IE', { maximumFractionDigits: 0 });
   var T = nl
-    ? { year: 'per jaar, exclusief btw', avg: 'gemiddeld € {0} per gebruiker', ask: 'Meer dan 100 gebruikers: vraag ons om een prijs.', none: 'Vul het aantal gebruikers in.', seat: 'Ongeveer € {0} per jaar, exclusief btw' }
-    : { year: 'per year, excluding VAT', avg: 'on average € {0} per user', ask: 'More than 100 users: ask us for a price.', none: 'Enter the number of users.', seat: 'About € {0} per year, excluding VAT' };
+    ? { year: 'per jaar, exclusief btw', avg: 'gemiddeld € {0} per gebruiker', ask: 'Meer dan 100 gebruikers: vraag ons om een prijs.', none: 'Vul het aantal gebruikers in.', seat: 'Ongeveer € {0} per jaar, exclusief btw', cap: ', maar nooit meer dan {0} gebruikers' }
+    : { year: 'per year, excluding VAT', avg: 'on average € {0} per user', ask: 'More than 100 users: ask us for a price.', none: 'Enter the number of users.', seat: 'About € {0} per year, excluding VAT', cap: ', but never more than {0} users' };
   function f(t, v) { return t.replace('{0}', v); }
   function price(n) {
-    var total = 0, from = 0, parts = [];
-    for (var i = 0; i < BANDS.length; i++) {
-      var c = Math.min(n, BANDS[i][0]) - from;
-      if (c <= 0) break;
-      total += c * BANDS[i][1]; parts.push(c + ' × € ' + BANDS[i][1]); from = BANDS[i][0];
-    }
-    return { total: total, how: parts.join(' + ') };
+    var band = BANDS.filter(function (b) { return n <= b[1]; })[0];
+    var list = n * band[2], total = list, capped = null;
+    BANDS.forEach(function (b) { if (b[0] > n && b[0] * b[2] < total) { total = b[0] * b[2]; capped = b[0]; } });
+    var how = n + ' × € ' + band[2];
+    if (capped) how += ' = € ' + fmt.format(list) + f(T.cap, capped);
+    return { total: total, how: how };
   }
   function users(input) { var n = Math.floor(Number(input.value)); return isFinite(n) ? n : 0; }
 
