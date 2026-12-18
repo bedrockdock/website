@@ -36,7 +36,11 @@
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "Remote desktop and SSH connection manager",
       "operatingSystem": "Windows",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Free for personal use. A paid license is needed for a shared database." },
+      "offers": [
+        { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR", "description": "Free on one computer. A license is needed for a shared database." },
+        { "@type": "Offer", "name": "Team license", "priceCurrency": "EUR", "description": "Per user per year, excluding VAT: users 1 to 5 EUR 35, 6 to 25 EUR 29, 26 to 100 EUR 22.",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "22", "priceCurrency": "EUR", "unitText": "user per year", "valueAddedTaxIncluded": false } }
+      ],
       "downloadUrl": "https://apps.microsoft.com/detail/9MTFKFBT6FST",
       "inLanguage": ["en", "nl", "de", "fr"],
       "image": "https://bedrockdock.com/img/bridgeview/session.png",
@@ -252,6 +256,25 @@ section { position: relative; }
 .compare-notes p { color: var(--muted); font-size: 1.02rem; }
 .compare-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(32px, 5vw, 48px); }
 
+/* Prijzen */
+.pricing { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.pricing h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; }
+.pricing .price-intro { color: var(--muted); margin-top: 12px; font-size: 1.06rem; }
+.bands { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.bands li { background: var(--l3); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 2px; }
+.bands .band-users { font-family: var(--display); font-weight: 500; font-size: .92rem; color: var(--muted); }
+.bands .band-price { font-family: var(--display); font-weight: 700; font-size: 1.9rem; letter-spacing: -0.03em; color: var(--text); }
+.bands .band-unit { font-size: .92rem; color: var(--stone); }
+.bands li.first { border-color: var(--accent); }
+.bands li.first .band-price { color: var(--accent-text); }
+.calc { background: var(--l3); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 4vw, 34px); display: grid; gap: 14px; }
+.calc input { max-width: 180px; }
+.calc-total { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 4vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.1; }
+.calc-total small { display: block; font-size: .95rem; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 6px; }
+.calc-how { color: var(--muted); font-size: 1rem; }
+.calc-note { color: var(--stone); font-size: .95rem; }
+.seat-price { font-family: var(--body); font-weight: 400; font-size: .95rem; color: var(--muted); min-height: 1.4em; }
+
 /* Licentie aanvragen */
 .license { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
 .license h2 { max-width: 14ch; }
@@ -286,7 +309,7 @@ footer .brand span { color: #FF8A4D; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .head, .story, .editions, .now-grid, .hero-top, .license, .principles, .gallery, .compare-notes { grid-template-columns: 1fr; }
+  .head, .story, .editions, .now-grid, .hero-top, .license, .principles, .gallery, .compare-notes, .pricing { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr 1fr; }
   .head .lead { justify-self: start; }
   .nav ul { display: none; }
@@ -602,8 +625,8 @@ footer .brand span { color: #FF8A4D; }
         <thead>
           <tr>
             <th scope="col"><span class="vh" data-i18n="cmp.col0">Feature</span></th>
-            <th scope="col"><span data-i18n="cmp.free">Free</span><span class="plan-sub" data-i18n="cmp.free.sub">One computer</span></th>
-            <th scope="col" class="lic"><span data-i18n="cmp.paid">With a license</span><span class="plan-sub" data-i18n="cmp.paid.sub">Your team, per year</span></th>
+            <th scope="col"><span data-i18n="cmp.free">Free</span><span class="plan-sub" data-i18n="cmp.free.sub">€ 0, one computer</span></th>
+            <th scope="col" class="lic"><span data-i18n="cmp.paid">With a license</span><span class="plan-sub" data-i18n="cmp.paid.sub">From € 22 per user, per year</span></th>
           </tr>
         </thead>
         <tbody>
@@ -663,7 +686,7 @@ footer .brand span { color: #FF8A4D; }
           <tr>
             <th scope="row" data-i18n="cmp.r11">Users</th>
             <td data-i18n="cmp.r11.free">You, on one computer</td>
-            <td class="lic" data-i18n="cmp.r11.paid">1 to 5, 6 to 25, 26 to 100, or a number of your own</td>
+            <td class="lic" data-i18n="cmp.r11.paid">As many as you need, from 1</td>
           </tr>
           <tr>
             <th scope="row" data-i18n="cmp.r12">How long</th>
@@ -672,6 +695,26 @@ footer .brand span { color: #FF8A4D; }
           </tr>
         </tbody>
       </table>
+
+      <div class="pricing" id="pricing">
+        <div>
+          <h3 data-i18n="pr.h">Prices: the more users, the less each one costs</h3>
+          <p class="price-intro" data-i18n="pr.p">Per user, per year, excluding VAT. It works like tax brackets: the first 5 users cost € 35 each, users 6 to 25 cost € 29 each, and from user 26 on every user costs € 22. Every extra user always adds something, and the average keeps going down.</p>
+          <ol class="bands">
+            <li class="first"><span class="band-users" data-i18n="pr.b1">Users 1 to 5</span><span class="band-price">€ 35</span><span class="band-unit" data-i18n="pr.unit">per user, per year</span></li>
+            <li><span class="band-users" data-i18n="pr.b2">Users 6 to 25</span><span class="band-price">€ 29</span><span class="band-unit" data-i18n="pr.unit">per user, per year</span></li>
+            <li><span class="band-users" data-i18n="pr.b3">Users 26 to 100</span><span class="band-price">€ 22</span><span class="band-unit" data-i18n="pr.unit">per user, per year</span></li>
+            <li><span class="band-users" data-i18n="pr.b4">More than 100 users</span><span class="band-price" data-i18n="pr.b4.p">Ask us</span><span class="band-unit" data-i18n="pr.b4.u">a price that fits</span></li>
+          </ol>
+        </div>
+        <div class="calc">
+          <label for="calc-users"><span data-i18n="pr.calc">What does it cost for your team?</span></label>
+          <input type="number" id="calc-users" min="1" max="1000" step="1" value="10" inputmode="numeric">
+          <p class="calc-total" id="calc-total" aria-live="polite">€ 320</p>
+          <p class="calc-how" id="calc-how">5 × € 35 + 5 × € 29</p>
+          <p class="calc-note" data-i18n="pr.note">Excluding VAT. A free trial for your team first is always possible.</p>
+        </div>
+      </div>
 
       <ul class="compare-notes">
         <li>
@@ -725,6 +768,7 @@ footer .brand span { color: #FF8A4D; }
             </label>
             <label><span data-i18n="f.seats">Number of admins</span>
               <input type="number" name="seats" min="1" step="1" inputmode="numeric" required>
+              <span class="seat-price" id="seat-price" aria-live="polite"></span>
             </label>
           </div>
           <label><span data-i18n="f.kind">What would you like?</span>
@@ -838,7 +882,7 @@ footer .brand span { color: #FF8A4D; }
     'cmp.eyebrow': 'Gratis of met licentie',
     'cmp.h2': 'Gratis op je eigen computer. Met een licentie voor je hele team.',
     'cmp.lead': 'De gratis versie is geen proefversie: op één computer krijg je heel Bridgeview, zo lang als je wilt. Een licentie voegt toe wat je nodig hebt zodra meer mensen dezelfde servers beheren.',
-    'cmp.col0': 'Onderdeel', 'cmp.free': 'Gratis', 'cmp.free.sub': 'Eén computer', 'cmp.paid': 'Met licentie', 'cmp.paid.sub': 'Je team, per jaar',
+    'cmp.col0': 'Onderdeel', 'cmp.free': 'Gratis', 'cmp.free.sub': '€ 0, één computer', 'cmp.paid': 'Met licentie', 'cmp.paid.sub': 'Vanaf € 22 per gebruiker, per jaar',
     'cmp.yes': 'Inbegrepen', 'cmp.no': 'Niet inbegrepen',
     'cmp.g1': 'Werken met je servers',
     'cmp.r1': 'RDP en SSH als tabbladen, of in een eigen venster',
@@ -852,7 +896,10 @@ footer .brand span { color: #FF8A4D; }
     'cmp.r8': 'Zien wie er al op een server zit', 'cmp.r8.s': 'Een blauw bolletje laat zien wanneer een collega in een sessie zit, zodat jullie elkaar niet in de weg zitten.',
     'cmp.r9': 'Een gedeelde lijst, met iedereen op zijn eigen beheeraccount', 'cmp.r9.s': 'De lijst zegt welk account je gebruikt; ieders eigen account en wachtwoord blijven op zijn eigen computer.',
     'cmp.r10': 'Eén sleutel voor het hele team', 'cmp.r10.s': 'Eén beheerder voert hem één keer in. Iedereen die de gedeelde lijst opent, valt eronder.',
-    'cmp.r11': 'Gebruikers', 'cmp.r11.free': 'Jij, op één computer', 'cmp.r11.paid': '1 tot 5, 6 tot 25, 26 tot 100, of een eigen aantal',
+    'cmp.r11': 'Gebruikers', 'cmp.r11.free': 'Jij, op één computer', 'cmp.r11.paid': 'Zoveel als je nodig hebt, vanaf 1',
+    'pr.h': 'Prijzen: hoe meer gebruikers, hoe minder per gebruiker', 'pr.p': 'Per gebruiker, per jaar, exclusief btw. Het werkt als schijven bij de belasting: de eerste 5 gebruikers kosten € 35 per stuk, gebruiker 6 tot en met 25 € 29 per stuk, en vanaf gebruiker 26 kost elke gebruiker € 22. Elke extra gebruiker telt altijd mee, en het gemiddelde blijft dalen.',
+    'pr.b1': 'Gebruiker 1 tot en met 5', 'pr.b2': 'Gebruiker 6 tot en met 25', 'pr.b3': 'Gebruiker 26 tot en met 100', 'pr.b4': 'Meer dan 100 gebruikers', 'pr.b4.p': 'Vraag het ons', 'pr.b4.u': 'een prijs die past', 'pr.unit': 'per gebruiker, per jaar',
+    'pr.calc': 'Wat kost het voor jouw team?', 'pr.note': 'Exclusief btw. Eerst gratis proberen met je team kan altijd.',
     'cmp.r12': 'Looptijd', 'cmp.r12.free': 'Geen einddatum', 'cmp.r12.paid': 'Een jaar, met een herinnering een maand voor het einde',
     'cn1.h': 'Eerst proberen met je team', 'cn1.p': 'Wil je zien hoe een gedeelde lijst werkt voor je team? Vraag een gratis proefsleutel aan met een korte looptijd. Je verbindingen blijven daarna gewoon staan.',
     'cn2.h': 'Er gaat niets verloren als hij afloopt', 'cn2.p': 'Na de einddatum werkt de gedeelde lijst nog 30 dagen. Daarna valt Bridgeview terug op de lijst op je eigen computer; de gedeelde database blijft ongemoeid en opent weer met een nieuwe sleutel.',
@@ -994,6 +1041,49 @@ footer .brand span { color: #FF8A4D; }
   nav.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
   document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+})();
+</script>
+<script>
+(function () {
+  // Staffel zoals schijven bij de belasting; dezelfde bedragen als Pricing.cs in het licentiebeheer.
+  var BANDS = [[5, 35], [25, 29], [100, 22]], MAX = 100;
+  var nl = document.documentElement.lang === 'nl';
+  var fmt = new Intl.NumberFormat(nl ? 'nl-NL' : 'en-IE', { maximumFractionDigits: 0 });
+  var T = nl
+    ? { year: 'per jaar, exclusief btw', avg: 'gemiddeld € {0} per gebruiker', ask: 'Meer dan 100 gebruikers: vraag ons om een prijs.', none: 'Vul het aantal gebruikers in.', seat: 'Ongeveer € {0} per jaar, exclusief btw' }
+    : { year: 'per year, excluding VAT', avg: 'on average € {0} per user', ask: 'More than 100 users: ask us for a price.', none: 'Enter the number of users.', seat: 'About € {0} per year, excluding VAT' };
+  function f(t, v) { return t.replace('{0}', v); }
+  function price(n) {
+    var total = 0, from = 0, parts = [];
+    for (var i = 0; i < BANDS.length; i++) {
+      var c = Math.min(n, BANDS[i][0]) - from;
+      if (c <= 0) break;
+      total += c * BANDS[i][1]; parts.push(c + ' × € ' + BANDS[i][1]); from = BANDS[i][0];
+    }
+    return { total: total, how: parts.join(' + ') };
+  }
+  function users(input) { var n = Math.floor(Number(input.value)); return isFinite(n) ? n : 0; }
+
+  var input = document.getElementById('calc-users'), total = document.getElementById('calc-total'), how = document.getElementById('calc-how');
+  function calc() {
+    var n = users(input);
+    if (n < 1) { total.textContent = '–'; how.textContent = T.none; return; }
+    if (n > MAX) { total.textContent = '–'; how.textContent = T.ask; return; }
+    var p = price(n);
+    total.innerHTML = '';
+    total.appendChild(document.createTextNode('€ ' + fmt.format(p.total)));
+    var small = document.createElement('small'); small.textContent = T.year + ' · ' + f(T.avg, (p.total / n).toFixed(2).replace('.', nl ? ',' : '.'));
+    total.appendChild(small);
+    how.textContent = p.how;
+  }
+  if (input) { input.addEventListener('input', calc); calc(); }
+
+  var seats = document.querySelector('input[name="seats"]'), seatPrice = document.getElementById('seat-price');
+  function seat() {
+    var n = users(seats);
+    seatPrice.textContent = n < 1 ? '' : n > MAX ? T.ask : f(T.seat, fmt.format(price(n).total));
+  }
+  if (seats && seatPrice) { seats.addEventListener('input', seat); seat(); }
 })();
 </script>
 </body>
