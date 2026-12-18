@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161D23">
+<title>Harborlight privacy statement | BedrockDock</title>
+<meta name="description" content="What Harborlight stores, where it stays and what it sends. In short: nothing goes to BedrockDock. No account, no telemetry, no tracking.">
+<link rel="canonical" href="https://bedrockdock.com/harborlight-privacy.html">
+<link rel="alternate" hreflang="en" href="https://bedrockdock.com/harborlight-privacy.html">
+<link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/harborlight-privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/harborlight-privacy.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3.26 -3.26 46.52 46.52'%3E%3Crect x='-3.26' y='-3.26' width='46.52' height='46.52' rx='10.2' fill='%230B3C49'/%3E%3Cpath d='M3,5 L37,5 L35.31,14 L4.69,14 Z' fill='%232FA4B5'/%3E%3Cpath d='M4.69,14 L35.31,14 L34,21 L6,21 Z' fill='%2313808E'/%3E%3Ccircle cx='31.2' cy='10.2' r='2.2' fill='%23F2A31B'/%3E%3Cpath d='M3,5 L37,5 L34,21 L6,21 Z M14.33,5 L15.33,21 M25.67,5 L24.67,21' fill='none' stroke='%23C9E0E4' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M20,21.5 V39.5 M11,30.5 H29 M13.64,24.14 L26.36,36.86 M26.36,24.14 L13.64,36.86' fill='none' stroke='%23F2A31B' stroke-width='1.7' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='30.5' r='6.5' fill='none' stroke='%23F2A31B' stroke-width='2.2'/%3E%3Ccircle cx='20' cy='30.5' r='2' fill='%23F2A31B'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BedrockDock">
+<meta property="og:url" content="https://bedrockdock.com/harborlight-privacy.html">
+<meta property="og:title" content="Harborlight privacy statement | BedrockDock">
+<meta property="og:description" content="What Harborlight stores, where it stays and what it sends. In short: nothing goes to BedrockDock. No account, no telemetry, no tracking.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nl_NL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --l0: #161D23;
+  --l1: #1B242B;
+  --l2: #212C34;
+  --l3: #28353E;
+  --line: #3A4A55;
+  --text: #E8ECEE;
+  --muted: #9FACB4;
+  --stone: #6B7983;
+  --accent: #E8590C;
+  --accent-text: #FF7A33;
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --wrap: 1180px;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px); color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--l0);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.1875rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.025em; line-height: 1.12; }
+p { margin: 0; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: rgba(22, 29, 35, .86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(58, 74, 85, .55);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.03em; }
+.brand b { font-weight: 700; }
+.brand span { font-weight: 500; color: var(--accent-text); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.lang { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang button {
+  font-family: var(--display); font-weight: 700; font-size: .82rem; letter-spacing: .02em;
+  color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: #161D23; }
+
+/* ---------- Pagina ---------- */
+.page { padding: clamp(40px, 7vw, 88px) 0 clamp(72px, 10vw, 120px); }
+.crumb { font-family: var(--display); font-size: .95rem; font-weight: 500; color: var(--muted); text-decoration: none; display: inline-flex; gap: 8px; margin-bottom: 28px; }
+.crumb:hover { color: var(--text); }
+.eyebrow { font-family: var(--display); font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 16px; }
+h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; max-width: 16ch; }
+.updated { margin-top: 18px; font-family: var(--display); font-size: .95rem; color: var(--stone); }
+
+.summary {
+  margin-top: clamp(36px, 5vw, 56px); max-width: 760px;
+  background: var(--l3); border: 1px solid var(--accent); border-radius: 18px; padding: clamp(24px, 4vw, 36px);
+}
+.summary p { font-family: var(--display); font-weight: 500; font-size: clamp(1.2rem, 2.2vw, 1.5rem); letter-spacing: -0.015em; line-height: 1.35; }
+.summary ul { margin: 18px 0 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 6px; }
+.summary li::marker { color: var(--accent-text); }
+
+.doc { max-width: 760px; margin-top: clamp(48px, 7vw, 80px); display: grid; gap: clamp(40px, 5vw, 56px); }
+.doc section { display: grid; gap: 14px; }
+.doc h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 700; }
+.doc p { color: var(--muted); }
+.doc ul { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 8px; }
+.doc li::marker { color: var(--accent-text); }
+.doc li strong { color: var(--text); font-weight: 500; }
+.doc a { color: var(--accent-text); text-underline-offset: 3px; }
+.doc code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: .85em; color: var(--text); background: var(--l2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; word-break: break-all; }
+.contact { font-family: var(--display); font-weight: 500; }
+
+/* Footer = bedrock */
+footer { background: #34444F; padding: 44px 0 48px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+footer p { color: #C2CCD2; font-size: 1rem; }
+footer .brand { font-size: 1.25rem; }
+footer .brand span { color: #FF8A4D; }
+
+@media (max-width: 520px) { body { font-size: 1.125rem; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+.nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: .95rem; font-weight: 500; }
+.nav ul a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav ul a:hover, .nav ul a[aria-current] { color: var(--text); }
+@media (max-width: 720px) { .nav ul { display: none; } }
+
+/* ---------- Mobiel menu ---------- */
+.menu-btn { display: none; width: 42px; height: 42px; padding: 0; border-radius: 10px; border: 1.5px solid var(--line); background: transparent; color: var(--text); cursor: pointer; align-items: center; justify-content: center; }
+.menu-btn svg { width: 20px; height: 20px; }
+.menu-btn .x, .nav.open .menu-btn .bars { display: none; }
+.nav.open .menu-btn .x { display: block; }
+@media (max-width: 720px) {
+  .menu-btn { display: inline-flex; }
+  .nav.open nav ul {
+    display: flex; flex-direction: column; gap: 0;
+    position: absolute; left: 0; right: 0; top: 100%;
+    padding: 4px 24px 12px; background: rgba(22, 29, 35, .98);
+    border-bottom: 1px solid rgba(58, 74, 85, .55);
+    max-height: calc(100vh - 68px); overflow-y: auto;
+  }
+  .nav.open nav ul li + li { border-top: 1px solid rgba(58, 74, 85, .55); }
+  .nav.open nav ul a { display: block; padding: 14px 0; font-size: 1.08rem; color: var(--text); }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, home">
+      <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="0" y="80" width="120" height="36" rx="6" fill="#6B7983"/>
+        <rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/>
+        <rect x="28" y="4" width="64" height="34" rx="6" fill="#E8590C"/>
+      </svg>
+      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
+    </a>
+    <nav aria-label="Support">
+      <ul id="menu">
+        <li><a href="bridgeview.html">Bridgeview</a></li>
+        <li><a href="support.html" data-i18n="nav.support">Support</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Taal / Language" data-alt="nl/harborlight-privacy.html">
+        <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      </div>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <a class="crumb" href="harborlight.html" data-i18n="crumb">← Harborlight</a>
+    <p class="eyebrow" data-i18n="eyebrow">Privacy</p>
+    <h1 data-i18n="h1">Harborlight privacy statement</h1>
+    <p class="updated" data-i18n="updated">Last updated: 18 December 2026</p>
+
+    <div class="summary">
+      <p data-i18n="sum.p">Harborlight does not send anything to BedrockDock. It connects from your computer straight to your own Zabbix server, and your data stays there and on your computer.</p>
+      <ul>
+        <li data-i18n="sum.a">No account with us, no telemetry, no analytics, no crash reports.</li>
+        <li data-i18n="sum.b">Read-only access to Zabbix is enough. Harborlight changes nothing there unless you turn on acknowledging problems.</li>
+        <li data-i18n="sum.c">We only see what you send us yourself, such as an email or a license request.</li>
+      </ul>
+    </div>
+
+    <div class="doc">
+      <section>
+        <h2 data-i18n="who.h">Who we are</h2>
+        <p data-i18n="who.p">Harborlight is made by BedrockDock. This statement covers the Harborlight app for Windows from the Microsoft Store, and the license request on our website.</p>
+        <p data-i18n="who.kvk">BedrockDock is registered with the Netherlands Chamber of Commerce (KvK) under number 42216279.</p>
+        <p><span data-i18n="who.q">Questions about privacy:</span> <a class="contact" href="mailto:info@bedrockdock.com">info@bedrockdock.com</a></p>
+      </section>
+
+      <section>
+        <h2 data-i18n="local.h">What Harborlight keeps on your computer</h2>
+        <p data-i18n="local.p">Harborlight stores its data in your Windows user profile. It stays there, and we cannot see it.</p>
+        <ul>
+          <li data-i18n="local.a">Your settings: the address of your Zabbix server, the host groups you chose, overrides per host or host group, snooze, sound, theme and language.</li>
+          <li data-i18n="local.b">Your Zabbix API token or password, encrypted with Windows (DPAPI) so only your Windows account can read it.</li>
+          <li data-i18n="local.c">Problems you dismissed in Harborlight. These marks stay on your computer and are not sent to Zabbix.</li>
+          <li data-i18n="local.d">Your license key, if you entered one. It holds the name of your organisation, the number of users and the end date.</li>
+        </ul>
+        <p data-i18n="local.del">You can delete this data at any time: uninstall Harborlight and remove the Harborlight folders in your AppData folder.</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="net.h">What Harborlight connects to</h2>
+        <ul>
+          <li data-i18n="net.a">Your own Zabbix server, through the Zabbix API. Harborlight connects to it directly from your computer, not through us. Your Zabbix server does not have to be reachable from the internet.</li>
+          <li data-i18n="net.b">Updates come through the Microsoft Store, under the privacy statement of Microsoft. Harborlight does not check for updates itself.</li>
+          <li data-i18n="net.c">Links in the app, such as Open in Zabbix or the one to request a license, open in your own browser.</li>
+        </ul>
+        <p data-i18n="net.d">That is all. The license key is checked on your computer, without contacting us.</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="claude.h">Claude Desktop</h2>
+        <p data-i18n="claude.p">If you connect Harborlight to Claude Desktop, Claude by Anthropic can look up data in your Zabbix server through Harborlight to answer your questions, such as problem names, host names, item values, tags and comments. That data goes from your computer to Anthropic, under your own Claude account and the privacy statement of Anthropic. It does not go to us. Through Harborlight, Claude can only read. This is off until you turn it on in Harborlight, and you can disconnect at any time.</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="contact.h">When you contact us</h2>
+        <ul>
+          <li data-i18n="contact.a">An email to support@bedrockdock.com contains what you write yourself.</li>
+          <li data-i18n="contact.b">A license request contains your name, work email, organisation and the number of users.</li>
+        </ul>
+        <p data-i18n="contact.use">We use these details only to answer you, and to issue and manage your license. We do not share them with anyone else and do not use them for marketing. We keep emails as long as we need them for your question or license, and invoices and license records as long as the law requires for our accounts.</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="site.h">This website</h2>
+        <p data-i18n="site.p">Our website uses Cloudflare Web Analytics to count visits. It does not use cookies and does not build a profile of you. The website sets no cookies of its own; it only remembers your language choice in your browser.</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="rights.h">Your rights</h2>
+        <p data-i18n="rights.p">You may ask us which of your details we have, and ask us to correct or delete them. Email us and we will answer within a month. Data on your computer or in your Zabbix server is not with us: you or your organisation manage it. If you think we handle your details wrongly, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).</p>
+      </section>
+
+      <section>
+        <h2 data-i18n="change.h">Changes</h2>
+        <p data-i18n="change.p">If Harborlight starts to handle data differently, we update this page first. The date at the top shows when it last changed.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, home">
+      <svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="0" y="80" width="120" height="36" rx="6" fill="#8896A0"/>
+        <rect x="12" y="42" width="96" height="34" rx="6" fill="#C2CCD2"/>
+        <rect x="28" y="4" width="64" height="34" rx="6" fill="#FF8A4D"/>
+      </svg>
+      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
+    </a>
+    <p>Built on solid ground. © 2026 BedrockDock</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Engels staat in de HTML zelf; hier alleen de Nederlandse vertaling.
+  var NL = {
+    'title': 'Privacyverklaring Harborlight | BedrockDock',
+    'desc': 'Wat Harborlight bewaart, waar het blijft en wat het verstuurt. Kort gezegd: er gaat niets naar BedrockDock. Geen account, geen telemetrie, geen tracking.',
+    'aria.home': 'BedrockDock, naar de homepage',
+    'nav.support': 'Support',
+    'crumb': '← Harborlight',
+    'eyebrow': 'Privacy',
+    'h1': 'Privacyverklaring Harborlight',
+    'updated': 'Laatst bijgewerkt: 18 december 2026',
+
+    'sum.p': 'Harborlight stuurt niets naar BedrockDock. Het verbindt vanaf je computer rechtstreeks met je eigen Zabbix-server, en je gegevens blijven daar en op je computer.',
+    'sum.a': 'Geen account bij ons, geen telemetrie, geen statistieken, geen crashrapporten.',
+    'sum.b': 'Leesrechten in Zabbix zijn genoeg. Harborlight verandert daar niets, tenzij je het bevestigen van problemen aanzet.',
+    'sum.c': 'We zien alleen wat je ons zelf stuurt, zoals een e-mail of een licentieaanvraag.',
+
+    'who.h': 'Wie we zijn',
+    'who.p': 'Harborlight is gemaakt door BedrockDock. Deze verklaring geldt voor de Harborlight-app voor Windows uit de Microsoft Store, en voor de licentieaanvraag op onze website.',
+    'who.kvk': 'BedrockDock staat ingeschreven bij de Kamer van Koophandel onder nummer 42216279.',
+    'who.q': 'Vragen over privacy:',
+
+    'local.h': 'Wat Harborlight op je computer bewaart',
+    'local.p': 'Harborlight bewaart zijn gegevens in je Windows-gebruikersprofiel. Daar blijven ze, en wij kunnen ze niet zien.',
+    'local.a': 'Je instellingen: het adres van je Zabbix-server, de hostgroepen die je koos, uitzonderingen per host of hostgroep, snooze, geluid, thema en taal.',
+    'local.b': 'Je Zabbix-API-token of wachtwoord, versleuteld met Windows (DPAPI), zodat alleen je eigen Windows-account het kan lezen.',
+    'local.c': 'Problemen die je in Harborlight hebt weggeklikt. Die markeringen blijven op je computer en gaan niet naar Zabbix.',
+    'local.d': 'Je licentiesleutel, als je er een invulde. Daarin staan de naam van je organisatie, het aantal gebruikers en de einddatum.',
+    'local.del': 'Je kunt deze gegevens altijd verwijderen: verwijder Harborlight en de Harborlight-mappen in je AppData-map.',
+
+    'net.h': 'Waar Harborlight verbinding mee maakt',
+    'net.a': 'Je eigen Zabbix-server, via de Zabbix-API. Harborlight verbindt daar rechtstreeks mee vanaf je computer, niet via ons. Je Zabbix-server hoeft niet vanaf internet bereikbaar te zijn.',
+    'net.b': 'Updates komen via de Microsoft Store, onder de privacyverklaring van Microsoft. Harborlight zoekt zelf niet naar updates.',
+    'net.c': 'Links in de app, zoals Openen in Zabbix of die om een licentie aan te vragen, openen in je eigen browser.',
+    'net.d': 'Dat is alles. De licentiesleutel wordt op je computer gecontroleerd, zonder contact met ons.',
+
+    'claude.h': 'Claude Desktop',
+    'claude.p': 'Koppel je Harborlight aan Claude Desktop, dan kan Claude van Anthropic via Harborlight gegevens in je Zabbix-server opzoeken om je vragen te beantwoorden, zoals probleemnamen, hostnamen, waarden, tags en opmerkingen. Die gegevens gaan vanaf je computer naar Anthropic, onder je eigen Claude-account en de privacyverklaring van Anthropic. Ze gaan niet naar ons. Via Harborlight kan Claude alleen lezen. Dit staat uit tot je het in Harborlight aanzet, en je kunt de koppeling altijd weer verbreken.',
+
+    'contact.h': 'Als je contact met ons opneemt',
+    'contact.a': 'Een e-mail aan support@bedrockdock.com bevat wat je zelf schrijft.',
+    'contact.b': 'Een licentieaanvraag bevat je naam, werk-e-mailadres, organisatie en het aantal gebruikers.',
+    'contact.use': 'We gebruiken deze gegevens alleen om je te antwoorden, en om je licentie uit te geven en te beheren. We delen ze met niemand en gebruiken ze niet voor marketing. E-mails bewaren we zolang we ze nodig hebben voor je vraag of licentie, en facturen en licentiegegevens zolang de wet dat voor onze administratie vraagt.',
+
+    'site.h': 'Deze website',
+    'site.p': 'Onze website gebruikt Cloudflare Web Analytics om bezoeken te tellen. Dat gebruikt geen cookies en maakt geen profiel van je. De website zet zelf geen cookies; hij onthoudt alleen je taalkeuze in je browser.',
+
+    'rights.h': 'Je rechten',
+    'rights.p': 'Je mag ons vragen welke gegevens we van je hebben, en vragen om ze te verbeteren of te verwijderen. Mail ons en we antwoorden binnen een maand. Gegevens op je computer of in je Zabbix-server liggen niet bij ons: die beheer je zelf of beheert je organisatie. Vind je dat we verkeerd met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.',
+
+    'change.h': 'Wijzigingen',
+    'change.p': 'Gaat Harborlight anders met gegevens om, dan passen we eerst deze pagina aan. De datum bovenaan laat zien wanneer hij voor het laatst veranderde.'
+  };
+
+  // Engelse teksten één keer uit de HTML bewaren, zodat terugschakelen werkt.
+  var EN = { 'title': document.title, 'desc': document.querySelector('meta[name="description"]').getAttribute('content') };
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { EN[el.getAttribute('data-i18n')] = el.textContent; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { EN[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
+
+  // Elke taal heeft een eigen URL. De knop gaat naar de andere versie.
+  var lang = document.documentElement.lang === 'nl' ? 'nl' : 'en';
+  var alt = document.querySelector('.lang').getAttribute('data-alt');
+  try { var saved = localStorage.getItem('bd-lang'); if ((saved === 'nl' || saved === 'en') && saved !== lang) { location.replace(alt + location.hash); return; } } catch (e) {}
+
+  function t(k) { return (lang === 'nl' && NL[k]) || EN[k]; }
+
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = t(el.getAttribute('data-i18n')); if (v) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-aria')); if (v) el.setAttribute('aria-label', v); });
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var to = b.getAttribute('data-lang');
+      try { localStorage.setItem('bd-lang', to); } catch (e) {}
+      if (to !== lang) location.href = alt + location.hash;
+    });
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6e8fa0dc9674dd8b993070d1430c759"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function () {
+  var nav = document.querySelector('.nav'), btn = nav && nav.querySelector('.menu-btn');
+  if (!btn) return;
+  function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  nav.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+})();
+</script>
+</body>
+</html>

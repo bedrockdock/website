@@ -12,6 +12,7 @@ const PAGES = [
   { file: 'index.html', url: '/', nlUrl: '/nl/', alt: '../', dict: (src) => evalDict(src, /var T = (\{[\s\S]*?\n  \});/).nl },
   { file: 'harborlight.html', url: '/harborlight.html', nlUrl: '/nl/harborlight.html', alt: '../harborlight.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
   { file: 'bridgeview.html', url: '/bridgeview.html', nlUrl: '/nl/bridgeview.html', alt: '../bridgeview.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
+  { file: 'harborlight-privacy.html', url: '/harborlight-privacy.html', nlUrl: '/nl/harborlight-privacy.html', alt: '../harborlight-privacy.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
   { file: 'bridgeview-privacy.html', url: '/bridgeview-privacy.html', nlUrl: '/nl/bridgeview-privacy.html', alt: '../bridgeview-privacy.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
   { file: 'bridgeview-1password.html', url: '/bridgeview-1password.html', nlUrl: '/nl/bridgeview-1password.html', alt: '../bridgeview-1password.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
   { file: 'bridgeview-help.html', url: '/bridgeview-help.html', nlUrl: '/nl/bridgeview-help.html', alt: '../bridgeview-help.html', dict: (src) => evalDict(src, /var NL = (\{[\s\S]*?\n  \});/) },
