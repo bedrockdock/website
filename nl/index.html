@@ -546,6 +546,10 @@ form .btn { justify-self: start; }
       'ct.ok': 'Je e-mailprogramma wordt geopend. Staat er niets? Mail dan naar ',
       'bv.free': 'Gratis voor eigen gebruik',
       'ct.direct': 'Liever zelf mailen?',
+      'req.license': 'Ik wil graag een licentie voor Harborlight.\n\nOrganisatie: \nAantal gebruikers: ',
+      'req.trial': 'Ik wil Harborlight graag 30 dagen gratis proberen.\n\nOrganisatie: \nAantal gebruikers: ',
+      'subj.license': 'Harborlight, licentie', 'subj.trial': 'Harborlight, proefsleutel',
+      'req.err': 'Vul je naam, je organisatie en het aantal gebruikers in, dan kan de e-mail worden geopend.',
       'mail.subj': 'BedrockDock: ', 'mail.hi': 'Hallo,', 'mail.bye': 'Groet,'
     },
     en: {
@@ -601,6 +605,10 @@ form .btn { justify-self: start; }
       'ct.ok': 'Your email app is opening. Nothing happened? Email ',
       'bv.free': 'Free for personal use',
       'ct.direct': 'Prefer your own email?',
+      'req.license': 'I would like a license for Harborlight.\n\nOrganisation: \nNumber of users: ',
+      'req.trial': 'I would like to try Harborlight free for 30 days.\n\nOrganisation: \nNumber of users: ',
+      'subj.license': 'Harborlight, license', 'subj.trial': 'Harborlight, trial key',
+      'req.err': 'Fill in your name, your organisation and the number of users so the email can be opened.',
       'mail.subj': 'BedrockDock: ', 'mail.hi': 'Hello,', 'mail.bye': 'Regards,'
     }
   };
@@ -646,25 +654,32 @@ form .btn { justify-self: start; }
     });
   });
 
+  var req = null; // 'license' of 'trial', via ?for= vanaf de Harborlight-pagina
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = new FormData(form);
     var naam = (d.get('naam') || '').toString().trim();
     var bericht = (d.get('bericht') || '').toString().trim();
-    if (!naam || !bericht) {
-      hintState = 'ct.err'; apply(); hint.style.color = '#FF8A47';
+    // Een ingevulde aanvraagtekst waar niets aan is toegevoegd, telt als leeg.
+    var leeg = req && bericht === t('req.' + req).trim();
+    if (!naam || !bericht || leeg) {
+      hintState = req ? 'req.err' : 'ct.err'; apply(); hint.style.color = '#FF8A47';
       return;
     }
     var sel = form.elements['type'];
     var topic = sel.options[sel.selectedIndex].text;
-    var subject = t('mail.subj') + topic;
+    var subject = t('mail.subj') + (req && topic === 'Harborlight' ? t('subj.' + req) : topic);
     var body = t('mail.hi') + '\n\n' + bericht + '\n\n' + t('mail.bye') + '\n' + naam;
     window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     hintState = 'ct.ok'; apply(); hint.style.color = '';
   });
 
   try {
-    var topic = new URLSearchParams(location.search).get('topic');
+    var params = new URLSearchParams(location.search), topic = params.get('topic'), wat = params.get('for');
+    if (wat === 'license' || wat === 'trial') {
+      req = wat;
+      form.elements['bericht'].value = t('req.' + req);
+    }
     if (topic) {
       var tsel = form.elements['type'];
       for (var j = 0; j < tsel.options.length; j++) { if (tsel.options[j].text === topic) tsel.selectedIndex = j; }

@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://bedrockdock.com/harborlight-help.html">
 <meta property="og:title" content="Harborlight manual and FAQ | BedrockDock">
 <meta property="og:description" content="How Harborlight works: connecting to Zabbix, the panel, notifications and snooze, filters, upcoming problems, Claude Desktop, the license and settings. With answers to common questions.">
-<meta property="og:image" content="https://bedrockdock.com/img/harborlight/help/panel-light.png">
+<meta property="og:image" content="https://bedrockdock.com/img/harborlight/panel-light.png">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="nl_NL">
 <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -178,7 +178,7 @@ figcaption { font-size: .95rem; color: var(--stone); }
           <div class="step-head"><span class="num">3</span><h2 data-i18n="s3.h">The panel</h2></div>
           <p data-i18n="t16">The panel shows all open problems and refreshes every 30 seconds. At the top you see how many there are, with a label per severity. Each host group with problems has its own tab, and the search box searches by hostname.</p>
           <figure>
-            <a href="img/harborlight/help/panel-light.png"><img src="img/harborlight/help/panel-light.png" width="1104" height="872" loading="lazy" alt="The Harborlight panel with seven open problems, labels per severity and tabs per host group." data-i18n-alt="t17"></a>
+            <a href="img/harborlight/panel-light.png"><img src="img/harborlight/panel-light.png" width="1104" height="872" loading="lazy" alt="The Harborlight panel with seven open problems, labels per severity and tabs per host group." data-i18n-alt="t17"></a>
             <figcaption data-i18n="t18">The panel: counters at the top, tabs per host group, and the status of the connection at the bottom.</figcaption>
           </figure>
           <ul>
@@ -194,7 +194,7 @@ figcaption { font-size: .95rem; color: var(--stone); }
           <div class="step-head"><span class="num">4</span><h2 data-i18n="s4.h">Details and acknowledging</h2></div>
           <p data-i18n="t24">Click a problem to open it. You see when it started, the description of the trigger, the latest values, the tags and the comments. Open in Zabbix takes you to the same problem in your browser.</p>
           <figure>
-            <a href="img/harborlight/help/details.png"><img src="img/harborlight/help/details.png" width="1104" height="872" loading="lazy" alt="An opened problem on sql-01 with the start time, description, latest value, tags and the buttons Acknowledge and Open in Zabbix." data-i18n-alt="t25"></a>
+            <a href="img/harborlight/details.png"><img src="img/harborlight/details.png" width="1104" height="872" loading="lazy" alt="An opened problem on sql-01 with the start time, description, latest value, tags and the buttons Acknowledge and Open in Zabbix." data-i18n-alt="t25"></a>
             <figcaption data-i18n="t26">An opened problem. The Acknowledge button only appears once you turn it on.</figcaption>
           </figure>
           <h3 data-i18n="t27">Acknowledge a problem</h3>
@@ -238,7 +238,7 @@ figcaption { font-size: .95rem; color: var(--stone); }
           <div class="step-head"><span class="num">7</span><h2 data-i18n="s7.h">Upcoming problems</h2></div>
           <p data-i18n="t46">With a license, the Upcoming tab shows which triggers are expected to fire within 7 days, such as a disk that is slowly filling up. Harborlight calculates this from the trend of the past 7 days and updates it every 15 minutes. You do not have to set up anything in Zabbix.</p>
           <figure>
-            <a href="img/harborlight/help/upcoming.png"><img src="img/harborlight/help/upcoming.png" width="1104" height="872" loading="lazy" alt="The Upcoming tab: a chart of the data volume of sql-01 with the measurements, the trend line and the trigger threshold." data-i18n-alt="t47"></a>
+            <a href="img/harborlight/upcoming.png"><img src="img/harborlight/upcoming.png" width="1104" height="872" loading="lazy" alt="The Upcoming tab: a chart of the data volume of sql-01 with the measurements, the trend line and the trigger threshold." data-i18n-alt="t47"></a>
             <figcaption data-i18n="t48">Open an expected problem for the chart: the measurements, the trend and the threshold.</figcaption>
           </figure>
           <p data-i18n="t49">It works for triggers that compare one numeric value with a fixed threshold. There must be at least 12 hours of measurements and a clear trend. If the values jump around too much, Harborlight makes no prediction.</p>
@@ -267,7 +267,7 @@ figcaption { font-size: .95rem; color: var(--stone); }
             <li data-i18n="t61">You receive a license key that starts with HL1.</li>
             <li data-i18n="t62">Go to Settings › License, paste the whole key and click Activate. Do this on every computer that uses Harborlight.</li>
           </ol>
-          <p><a href="index.html?topic=Harborlight#contact" class="ext" data-i18n="t63">Request a license or trial key</a></p>
+          <p><a href="harborlight.html#license" class="ext" data-i18n="t63">Request a license or trial key</a></p>
           <p data-i18n="t64">Harborlight checks the key on your own computer, without contacting us. It also works in a network without internet. In the last 30 days Harborlight warns you that the license is ending. After the end date it works as the free version again.</p>
         </section>
 

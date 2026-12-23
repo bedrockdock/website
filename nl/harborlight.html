@@ -130,6 +130,13 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
 .editions ul { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 8px; }
 .editions li::marker { color: var(--accent-text); }
 .note { margin-top: 24px; color: var(--muted); font-size: 1rem; max-width: 70ch; }
+.lic { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(32px, 6vw, 80px); align-items: center; }
+.lic-txt { display: grid; gap: 16px; }
+.lic-txt p { color: var(--muted); max-width: 48ch; }
+.lic .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.lic ol { margin: 0; padding-left: 1.4em; color: var(--muted); display: grid; gap: 12px; }
+.lic li::marker { color: var(--accent-text); font-family: var(--display); font-weight: 700; }
+.lic-have { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; font-size: 1rem; }
 
 /* Waar we staan */
 .now-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
@@ -147,7 +154,7 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .story, .feature, .editions, .now-grid, .hero-top { grid-template-columns: 1fr; }
+  .story, .feature, .editions, .lic, .now-grid, .hero-top { grid-template-columns: 1fr; }
   .feature.flip > .txt { order: 0; }
   .principles { grid-template-columns: 1fr 1fr; }
   .stage .toast { position: relative; right: auto; bottom: auto; width: min(100%, 360px); margin: -24px 12px 0 auto; }
@@ -318,7 +325,7 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
           <a class="shot zoom" href="../img/harborlight/panel-light.png">
             <img src="../img/harborlight/panel-light.png" width="1104" height="872" loading="lazy" alt="Het Harborlight-paneel in het lichte thema met zeven problemen, tabs per hostgroep en tellers per severity." data-i18n-alt="alt.f1">
           </a>
-          <figcaption data-i18n="f1.cap">Het paneel in het lichte thema. Bovenin wissel je tussen Problems, Upcoming en Ask.</figcaption>
+          <figcaption data-i18n="f1.cap">Het paneel in het lichte thema. Bovenin wissel je tussen Problems en Upcoming.</figcaption>
         </figure>
       </article>
 
@@ -352,12 +359,11 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
           <ul>
             <li data-i18n="f3.a">Bevestigen in Zabbix met een opmerking, alleen als je dat aanzet</li>
             <li data-i18n="f3.b">Zie wie een probleem heeft bevestigd</li>
-            <li data-i18n="f3.c">"Explain with AI" vraagt Claude wat er aan de hand is (Pro)</li>
           </ul>
         </div>
         <figure>
           <a class="shot zoom" href="../img/harborlight/details.png">
-            <img src="../img/harborlight/details.png" width="1104" height="872" loading="lazy" alt="Een opengeklapt probleem op sql-01 met starttijd, omschrijving, laatste waarde, tags en de knoppen Acknowledge, Explain with AI en Open in Zabbix." data-i18n-alt="alt.f3">
+            <img src="../img/harborlight/details.png" width="1104" height="872" loading="lazy" alt="Een opengeklapt probleem op sql-01 met starttijd, omschrijving, laatste waarde, tags en de knoppen Acknowledge en Open in Zabbix." data-i18n-alt="alt.f3">
           </a>
           <figcaption data-i18n="f3.cap">Een Disaster op de databaseserver, opengeklapt in het paneel.</figcaption>
         </figure>
@@ -386,19 +392,18 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
         <div class="txt">
           <span class="num">05</span>
           <h3 data-i18n="f5.h">Vraag Claude naar je monitoring</h3>
-          <p data-i18n="f5.p">Met een Pro-licentie stel je vragen in gewone taal: "Waarom is app-01 traag?" of "Welke schijven lopen vol?". Harborlight zoekt de gegevens voor Claude op in Zabbix en laat zien welke gegevens het gebruikte.</p>
+          <p data-i18n="f5.p">Met een Pro-licentie stel je in Claude Desktop vragen in gewone taal: "Waarom is app-01 traag?" of "Welke schijven lopen vol?". Harborlight zoekt de gegevens voor Claude op in Zabbix.</p>
           <ul>
-            <li data-i18n="f5.a">In Claude Desktop, op je eigen Claude-abonnement, zonder API-sleutel: koppelen met één knop</li>
-            <li data-i18n="f5.b">Of in Harborlight zelf onder Ask, met je eigen Anthropic API-sleutel</li>
+            <li data-i18n="f5.a">Op je eigen Claude-abonnement, zonder API-sleutel: koppelen met één knop</li>
             <li data-i18n="f5.c">Claude kan alleen lezen; hij kan niets veranderen in Zabbix</li>
             <li data-i18n="f5.d">Je Zabbix-server hoeft niet vanaf internet bereikbaar te zijn</li>
           </ul>
         </div>
         <figure>
-          <a class="shot zoom" href="../img/harborlight/settings-ai.png">
-            <img src="../img/harborlight/settings-ai.png" width="1104" height="872" loading="lazy" alt="Instellingen, onderdeel AI: koppelen met Claude Desktop op je eigen Claude-account, of de AI-assistent in Harborlight gebruiken met een Anthropic API-sleutel en een keuze uit modellen." data-i18n-alt="alt.f5">
+          <a class="shot zoom" href="../img/harborlight/claude-desktop.png">
+            <img src="../img/harborlight/claude-desktop.png" width="848" height="202" loading="lazy" alt="Deel van de AI-instellingen: Harborlight is gekoppeld aan Claude Desktop, met een knop om te ontkoppelen en uitleg over welke gegevens naar Anthropic gaan." data-i18n-alt="alt.f5">
           </a>
-          <figcaption data-i18n="f5.cap">Jij kiest: Claude Desktop met je abonnement, of Ask in Harborlight met je eigen sleutel. Beide staan uit tot je ze zelf aanzet.</figcaption>
+          <figcaption data-i18n="f5.cap">De koppeling met Claude Desktop, onder Instellingen › AI. Hij staat uit tot je hem zelf aanzet.</figcaption>
         </figure>
       </article>
 
@@ -445,7 +450,7 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
         </li>
         <li>
           <h3 data-i18n="c3.h">Jouw AI, jouw data</h3>
-          <p data-i18n="c3.p">Wij leveren geen AI-dienst en ontvangen niets. Je koppelt je eigen Claude-account of sleutel, en je ziet welke gegevens naar Anthropic gaan voordat je het aanzet.</p>
+          <p data-i18n="c3.p">Wij leveren geen AI-dienst en ontvangen niets. Je koppelt je eigen Claude-account, en je ziet welke gegevens naar Anthropic gaan voordat je het aanzet.</p>
         </li>
         <li>
           <h3 data-i18n="c4.h">Instellingen blijven lokaal</h3>
@@ -483,7 +488,6 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
           <ul>
             <li data-i18n="e2.a">Alles uit Gratis, zonder de grens van 25 hosts</li>
             <li data-i18n="e2.b">Upcoming: problemen die binnen 7 dagen verwacht worden</li>
-            <li data-i18n="e2.c">Ask en "Explain with AI", met je eigen Anthropic API-sleutel</li>
             <li data-i18n="e2.d">Koppelen met Claude Desktop, op je eigen Claude-abonnement</li>
             <li data-i18n="e2.e">Later: aanmelden met Entra ID</li>
             <li data-i18n="e2.f">30 dagen gratis uitproberen</li>
@@ -491,6 +495,23 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
         </article>
       </div>
       <p class="note" data-i18n="ed.note">De 25 hosts tellen binnen de hostgroepen die je kiest om te tonen.</p>
+
+      <div class="card lic" id="license">
+        <div class="lic-txt">
+          <h3 data-i18n="lic.h">Licentie aanvragen</h3>
+          <p data-i18n="lic.p">Stuur ons een bericht en je krijgt je licentiesleutel per e-mail. Nog niet zeker? Vraag dan een proefsleutel aan en gebruik 30 dagen alles uit Pro.</p>
+          <div class="actions">
+            <a class="btn" href="index.html?topic=Harborlight&amp;for=license#contact" data-i18n="lic.btn">Licentie aanvragen</a>
+            <a class="btn ghost" href="index.html?topic=Harborlight&amp;for=trial#contact" data-i18n="lic.trial">30 dagen gratis proberen</a>
+          </div>
+        </div>
+        <ol>
+          <li data-i18n="lic.a">Vertel ons de naam van je organisatie en het aantal gebruikers.</li>
+          <li data-i18n="lic.b">Wij mailen je een licentiesleutel.</li>
+          <li data-i18n="lic.c">Plak de sleutel in Harborlight onder Instellingen › Licentie en klik op Activeren.</li>
+        </ol>
+        <p class="lic-have"><a href="harborlight-help.html#license" data-i18n="lic.have">Heb je al een sleutel? Lees hoe je die invoert</a></p>
+      </div>
     </div>
   </section>
 
@@ -507,14 +528,14 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
           <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t1.h">Ontwerp</strong><span data-i18n="t1.p">Uiterlijk, functies en omgang met je gegevens.</span></li>
           <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t2.h">Eerste versie voor Windows</strong><span data-i18n="t2.p">Meldingenpaneel, pop-ups, snooze, instellingen en vier talen.</span></li>
           <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t3.h">Aankomende problemen en licenties</strong><span data-i18n="t3.p">Een blik op de komende 7 dagen, en gratis tot 25 hosts.</span></li>
-          <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t4.h">Claude en Zabbix 8.0</strong><span data-i18n="t4.p">Ask, Explain with AI en Claude Desktop, getest tegen Zabbix 8.0.</span></li>
+          <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t4.h">Claude en Zabbix 8.0</strong><span data-i18n="t4.p">Koppeling met Claude Desktop, getest tegen Zabbix 8.0.</span></li>
           <li class="done"><span class="tag" data-i18n="tag.done">Klaar</span><strong data-i18n="t5.h">Eerste release</strong><span data-i18n="t5.p">In de Microsoft Store, met automatische updates.</span></li>
           <li><span class="tag" data-i18n="tag.next">Daarna</span><strong data-i18n="t6.h">Mac en Linux</strong><span data-i18n="t6.p">Na de Windows-versie.</span></li>
         </ol>
       </div>
 
       <div class="hl-cta" style="margin-top:clamp(56px,8vw,96px)">
-        <p data-i18n="cta.p">Een vraag, of een licentie voor meer dan 25 hosts? Stuur ons een bericht.</p>
+        <p data-i18n="cta.p">Een vraag over Harborlight? Stuur ons een bericht.</p>
         <a class="btn" href="index.html?topic=Harborlight#contact" data-i18n="cta.btn">Neem contact op</a>
       </div>
       <p class="disclaimer" data-i18n="disc">Harborlight is een onafhankelijk product van BedrockDock en is niet verbonden aan Zabbix LLC. Zabbix is een handelsmerk van Zabbix LLC.</p>
@@ -599,7 +620,7 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
     'f1.p': 'Open Harborlight en je ziet meteen hoeveel problemen er openstaan, per dag gesorteerd, met een kleur per severity. Elke hostgroep krijgt een eigen tab, en je zoekt op hostnaam.',
     'f1.a': 'Tellers per severity bovenin', 'f1.b': 'Hosts in onderhoud in grijs, zonder pop-up of geluid', 'f1.c': 'Licht of donker, wat jij prettig vindt', 'f1.d': 'Woont in het systeemvak, met een teller op het icoon',
     'alt.f1': 'Het Harborlight-paneel in het lichte thema met zeven problemen, tabs per hostgroep en tellers per severity.',
-    'f1.cap': 'Het paneel in het lichte thema. Bovenin wissel je tussen Problems, Upcoming en Ask.',
+    'f1.cap': 'Het paneel in het lichte thema. Bovenin wissel je tussen Problems en Upcoming.',
     'f2.h': 'Een tik op de schouder, alleen als het ertoe doet',
     'f2.p': 'Begint er een nieuw probleem, dan verschijnt rechtsonder een kleine pop-up, als je wilt met geluid. Klik erop en Harborlight opent precies dat probleem. Hij pakt nooit de focus, dus je kunt gewoon doortypen.',
     'f2.a': 'Snooze van 15 minuten tot "tot ik hem uitzet", ook na herstarten', 'f2.b': 'Hooguit drie pop-ups tegelijk; meer wordt één samenvatting', 'f2.c': 'Een melding als de verbinding met Zabbix wegvalt, en weer als hij terug is', 'f2.d': 'Kies de minimale severity, per hostgroep of per host',
@@ -607,8 +628,8 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
     'f2.cap': 'De pop-up telt af en blijft staan zolang je muis erop staat.',
     'f3.h': 'Alle details in één klik',
     'f3.p': 'Klik op een probleem en het klapt open: wanneer het begon, de omschrijving van de trigger, de laatste waarden, tags en opmerkingen. Meer nodig? "Open in Zabbix" brengt je direct naar de juiste pagina.',
-    'f3.a': 'Bevestigen in Zabbix met een opmerking, alleen als je dat aanzet', 'f3.b': 'Zie wie een probleem heeft bevestigd', 'f3.c': '"Explain with AI" vraagt Claude wat er aan de hand is (Pro)',
-    'alt.f3': 'Een opengeklapt probleem op sql-01 met starttijd, omschrijving, laatste waarde, tags en de knoppen Acknowledge, Explain with AI en Open in Zabbix.',
+    'f3.a': 'Bevestigen in Zabbix met een opmerking, alleen als je dat aanzet', 'f3.b': 'Zie wie een probleem heeft bevestigd',
+    'alt.f3': 'Een opengeklapt probleem op sql-01 met starttijd, omschrijving, laatste waarde, tags en de knoppen Acknowledge en Open in Zabbix.',
     'f3.cap': 'Een Disaster op de databaseserver, opengeklapt in het paneel.',
     'f4.h': 'Zie problemen aankomen',
     'f4.p': 'Onder Upcoming kijkt Harborlight naar de trend van de afgelopen week bij je triggers en rekent uit welke waarschijnlijk binnen 7 dagen afgaan. Een schijf die elke dag een beetje voller wordt, zie je hier dagen voordat Zabbix alarm slaat.',
@@ -616,10 +637,10 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
     'alt.f4': 'Upcoming: het datavolume van sql-01 is nu 85,2 procent vol en groeit 2,1 procent per dag. De grafiek laat zien dat het over ongeveer 4 dagen de grens van 95 procent passeert.',
     'f4.cap': 'Het datavolume van sql-01 bereikt over ongeveer 4 dagen de grens van 95%.',
     'f5.h': 'Vraag Claude naar je monitoring',
-    'f5.p': 'Met een Pro-licentie stel je vragen in gewone taal: "Waarom is app-01 traag?" of "Welke schijven lopen vol?". Harborlight zoekt de gegevens voor Claude op in Zabbix en laat zien welke gegevens het gebruikte.',
-    'f5.a': 'In Claude Desktop, op je eigen Claude-abonnement, zonder API-sleutel: koppelen met één knop', 'f5.b': 'Of in Harborlight zelf onder Ask, met je eigen Anthropic API-sleutel', 'f5.c': 'Claude kan alleen lezen; hij kan niets veranderen in Zabbix', 'f5.d': 'Je Zabbix-server hoeft niet vanaf internet bereikbaar te zijn',
-    'alt.f5': 'Instellingen, onderdeel AI: koppelen met Claude Desktop op je eigen Claude-account, of de AI-assistent in Harborlight gebruiken met een Anthropic API-sleutel en een keuze uit modellen.',
-    'f5.cap': 'Jij kiest: Claude Desktop met je abonnement, of Ask in Harborlight met je eigen sleutel. Beide staan uit tot je ze zelf aanzet.',
+    'f5.p': 'Met een Pro-licentie stel je in Claude Desktop vragen in gewone taal: "Waarom is app-01 traag?" of "Welke schijven lopen vol?". Harborlight zoekt de gegevens voor Claude op in Zabbix.',
+    'f5.a': 'Op je eigen Claude-abonnement, zonder API-sleutel: koppelen met één knop', 'f5.c': 'Claude kan alleen lezen; hij kan niets veranderen in Zabbix', 'f5.d': 'Je Zabbix-server hoeft niet vanaf internet bereikbaar te zijn',
+    'alt.f5': 'Deel van de AI-instellingen: Harborlight is gekoppeld aan Claude Desktop, met een knop om te ontkoppelen en uitleg over welke gegevens naar Anthropic gaan.',
+    'f5.cap': 'De koppeling met Claude Desktop, onder Instellingen › AI. Hij staat uit tot je hem zelf aanzet.',
     'f6.h': 'Eén keer instellen, daarna laten staan',
     'f6.p': 'Verbind met een API-token of een gebruikersnaam en wachtwoord, kies de hostgroepen die je wilt zien en je bent klaar. Al het andere is optioneel.',
     'f6.a': 'Uitzonderingen per host en per hostgroep', 'f6.b': 'Geluid, opstarten met Windows, problemen per dag gegroepeerd', 'f6.c': 'Exporteer je instellingen en importeer ze op een andere computer', 'f6.d': 'Token en wachtwoord versleuteld opgeslagen op je eigen computer',
@@ -631,7 +652,7 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
     'care.lead': 'Monitoringgegevens zeggen veel over je netwerk. Daarom doet Harborlight er zo weinig mogelijk mee.',
     'c1.h': 'Standaard alleen lezen', 'c1.p': 'Harborlight leest uit Zabbix en wijzigt daar niets. Een probleem bevestigen kan pas als je dat zelf aanzet. Een kant-en-klare Zabbix-rol geeft precies de rechten die nodig zijn.',
     'c2.h': 'Werkt in afgesloten netwerken', 'c2.p': 'De licentiesleutel wordt offline op je eigen computer gecontroleerd. Harborlight hoeft ons niet te bereiken om te blijven werken.',
-    'c3.h': 'Jouw AI, jouw data', 'c3.p': 'Wij leveren geen AI-dienst en ontvangen niets. Je koppelt je eigen Claude-account of sleutel, en je ziet welke gegevens naar Anthropic gaan voordat je het aanzet.',
+    'c3.h': 'Jouw AI, jouw data', 'c3.p': 'Wij leveren geen AI-dienst en ontvangen niets. Je koppelt je eigen Claude-account, en je ziet welke gegevens naar Anthropic gaan voordat je het aanzet.',
     'c4.h': 'Instellingen blijven lokaal', 'c4.p': 'Je hostgroepen, uitzonderingen en weggeklikte meldingen staan op je eigen computer, niet in Zabbix en niet bij ons.',
 
     'ed.eyebrow': 'Gratis en Pro',
@@ -640,8 +661,14 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
     'e1.h': 'Gratis', 'e1.sub': 'Tot 25 hosts',
     'e1.a': 'Meldingenpaneel met tabs per hostgroep', 'e1.b': 'Filters op severity en uitzonderingen per host en hostgroep', 'e1.c': 'Pop-up bij nieuwe problemen, geluid en een snooze-knop', 'e1.d': 'Details, Open in Zabbix en bevestigen, als je dat aanzet', 'e1.e': 'Licht en donker thema, vier talen',
     'e2.sub': 'Met licentie',
-    'e2.a': 'Alles uit Gratis, zonder de grens van 25 hosts', 'e2.b': 'Upcoming: problemen die binnen 7 dagen verwacht worden', 'e2.c': 'Ask en "Explain with AI", met je eigen Anthropic API-sleutel', 'e2.d': 'Koppelen met Claude Desktop, op je eigen Claude-abonnement', 'e2.e': 'Later: aanmelden met Entra ID', 'e2.f': '30 dagen gratis uitproberen',
+    'e2.a': 'Alles uit Gratis, zonder de grens van 25 hosts', 'e2.b': 'Upcoming: problemen die binnen 7 dagen verwacht worden', 'e2.d': 'Koppelen met Claude Desktop, op je eigen Claude-abonnement', 'e2.e': 'Later: aanmelden met Entra ID', 'e2.f': '30 dagen gratis uitproberen',
     'ed.note': 'De 25 hosts tellen binnen de hostgroepen die je kiest om te tonen.',
+
+    'lic.h': 'Licentie aanvragen',
+    'lic.p': 'Stuur ons een bericht en je krijgt je licentiesleutel per e-mail. Nog niet zeker? Vraag dan een proefsleutel aan en gebruik 30 dagen alles uit Pro.',
+    'lic.btn': 'Licentie aanvragen', 'lic.trial': '30 dagen gratis proberen',
+    'lic.a': 'Vertel ons de naam van je organisatie en het aantal gebruikers.', 'lic.b': 'Wij mailen je een licentiesleutel.', 'lic.c': 'Plak de sleutel in Harborlight onder Instellingen › Licentie en klik op Activeren.',
+    'lic.have': 'Heb je al een sleutel? Lees hoe je die invoert',
 
     'st.eyebrow': 'Waar we nu staan',
     'st.h2': 'De eerste release is uit',
@@ -650,10 +677,10 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
     't1.h': 'Ontwerp', 't1.p': 'Uiterlijk, functies en omgang met je gegevens.',
     't2.h': 'Eerste versie voor Windows', 't2.p': 'Meldingenpaneel, pop-ups, snooze, instellingen en vier talen.',
     't3.h': 'Aankomende problemen en licenties', 't3.p': 'Een blik op de komende 7 dagen, en gratis tot 25 hosts.',
-    't4.h': 'Claude en Zabbix 8.0', 't4.p': 'Ask, Explain with AI en Claude Desktop, getest tegen Zabbix 8.0.',
+    't4.h': 'Claude en Zabbix 8.0', 't4.p': 'Koppeling met Claude Desktop, getest tegen Zabbix 8.0.',
     't5.h': 'Eerste release', 't5.p': 'In de Microsoft Store, met automatische updates.',
     't6.h': 'Mac en Linux', 't6.p': 'Na de Windows-versie.',
-    'cta.p': 'Een vraag, of een licentie voor meer dan 25 hosts? Stuur ons een bericht.',
+    'cta.p': 'Een vraag over Harborlight? Stuur ons een bericht.',
     'cta.btn': 'Neem contact op',
     'disc': 'Harborlight is een onafhankelijk product van BedrockDock en is niet verbonden aan Zabbix LLC. Zabbix is een handelsmerk van Zabbix LLC.'
   };
