@@ -1,9 +1,11 @@
-// Maakt de Nederlandse pagina's in nl/ uit de Engelse HTML en de NL-teksten in het script onderaan.
+// 1. Zet het menu en de footer uit partials.js in alle Engelse pagina's.
+// 2. Maakt de Nederlandse pagina's in nl/ uit de Engelse HTML en de NL-teksten in het script onderaan.
 // Gebruik: node tools/build-nl.js   (vanuit de hoofdmap van de site)
 // Pas nooit de bestanden in nl/ zelf aan: die worden bij elke run overschreven.
 
 const fs = require('fs');
 const path = require('path');
+const partials = require('./partials');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://bedrockdock.com';
@@ -28,8 +30,24 @@ function evalDict(src, re) {
 const escText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escAttr = (s) => escText(s).replace(/"/g, '&quot;');
 
+// Vervangt alles tussen <!-- HEADER --> en <!-- /HEADER -->, en hetzelfde voor FOOTER.
+function fill(html, file, lang) {
+  const eol = html.includes('\r\n') ? '\r\n' : '\n';
+  for (const [name, make] of [['HEADER', partials.header], ['FOOTER', partials.footer]]) {
+    const re = new RegExp('<!-- ' + name + ' -->[\\s\\S]*?<!-- /' + name + ' -->');
+    if (!re.test(html)) throw new Error(file + ': markering ' + name + ' ontbreekt');
+    const block = '<!-- ' + name + ' -->\n' + make(file, lang) + '\n<!-- /' + name + ' -->';
+    html = html.replace(re, () => block.replace(/\n/g, eol));
+  }
+  return html;
+}
+
 function build(page) {
-  let html = fs.readFileSync(path.join(ROOT, page.file), 'utf8');
+  const source = path.join(ROOT, page.file);
+  const before = fs.readFileSync(source, 'utf8');
+  let html = fill(before, page.file, 'en');
+  if (html !== before) fs.writeFileSync(source, html);
+  html = fill(html, page.file, 'nl');
   const nl = page.dict(html);
   const missing = new Set();
   const get = (k) => { if (nl[k] === undefined) { missing.add(k); return null; } return nl[k]; };
@@ -64,9 +82,9 @@ function build(page) {
 
   if (nl['og.alt']) html = html.replace(/(<meta property="og:image:alt" content=")[^"]*"/, '$1' + escAttr(nl['og.alt']) + '"');
 
-  // Paden: afbeeldingen staan een map hoger, de taalknop wijst terug naar Engels.
+  // Paden: afbeeldingen, stijl en script staan een map hoger, de taalknop wijst terug naar Engels.
   html = html
-    .replace(/(src|href)="img\//g, '$1="../img/')
+    .replace(/(src|href)="(img|css|js|fonts)\//g, '$1="../$2/')
     .replace(/data-alt="[^"]*"/, 'data-alt="' + page.alt + '"')
     .replace('data-lang="nl" aria-pressed="false"', 'data-lang="nl" aria-pressed="true"')
     .replace('data-lang="en" aria-pressed="true"', 'data-lang="en" aria-pressed="false"');

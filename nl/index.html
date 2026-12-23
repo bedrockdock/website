@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#161D23">
+<meta name="theme-color" content="#0A1015">
 <title>BedrockDock – eigen apps en tools, op vaste grond gebouwd</title>
 <meta name="description" content="BedrockDock ontwikkelt eigen tools voor IT-beheer (Harborlight en Bridgeview) en apps voor thuis (HuisLast en Sowly).">
 <link rel="canonical" href="https://bedrockdock.com/nl/">
@@ -47,265 +47,67 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
 <style>
-:root {
-  --l0: #161D23;
-  --l1: #1B242B;
-  --l2: #212C34;
-  --l3: #28353E;
-  --l4: #2F3E48;
-  --line: #3A4A55;
-  --text: #E8ECEE;
-  --muted: #9FACB4;
-  --stone: #6B7983;
-  --stone-dark: #4A5760;
-  --accent: #E8590C;
-  --accent-text: #FF7A33;
-  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --body: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --wrap: 1180px;
+/* Hero */
+.hero { padding: clamp(48px, 6vw, 88px) 0 clamp(56px, 7vw, 96px); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.hero h1 { font-size: clamp(2.4rem, 4.7vw, 4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.04; }
+.hero .lead { margin-top: 26px; font-size: 1.2rem; max-width: 46ch; }
+.hero .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
 
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-*, *::before, *::after { box-sizing: inherit; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px); color-scheme: dark; }
-body {
-  margin: 0;
-  background: var(--l0);
-  color: var(--text);
-  font-family: var(--body);
-  font-size: 1.1875rem;
-  line-height: 1.62;
-  -webkit-font-smoothing: antialiased;
-}
-img, svg { max-width: 100%; display: block; }
-a { color: inherit; }
-.wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
-:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
+/* Hero: de vier producten op één fundament. Paden: top (-t), linkerkant (-l), rechterkant (-r). */
+.iso { width: 100%; height: auto; overflow: visible; }
+.contour path { stroke: var(--line); stroke-width: 1; }
+.contour path:nth-child(2) { opacity: .6; } .contour path:nth-child(3) { opacity: .3; }
+.b-t { fill: #3A4A55; } .b-l { fill: #2A3740; } .b-r { fill: #202B33; }
+.m-t { fill: #62727D; } .m-l { fill: #485761; } .m-r { fill: #394650; }
+.p-t { fill: #111B22; stroke: #3D4F5A; stroke-width: 1; } .p-l { fill: #1B2932; } .p-r { fill: #141F27; }
+.mesh { stroke: #1D2B35; stroke-width: 1; }
+.lane { stroke: #35505D; stroke-width: 2; }
+.pulse { stroke: var(--accent-hi); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 14 146; stroke-dashoffset: 160; animation: pulse 3.2s linear infinite; }
+.pulse.two { stroke: var(--teal); animation-delay: -1.6s; }
+@keyframes pulse { to { stroke-dashoffset: 0; } }
+.hub { fill: #111B22; stroke: #35505D; stroke-width: 2; }
+.tile { cursor: pointer; }
+.pad { fill: none; stroke: #35505D; stroke-width: 1.2; transition: stroke .3s, fill .3s; }
+.t-t { fill: #C5D0D6; } .t-l { fill: #8897A1; transition: fill .3s; } .t-r { fill: #6B7983; transition: fill .3s; }
+.lift { transition: transform .55s cubic-bezier(.22, 1, .36, 1); animation: dock .9s cubic-bezier(.22, 1, .36, 1) var(--d) backwards; }
+@keyframes dock { from { transform: translateY(-150px); opacity: 0; } }
+.tile.on .lift, .tile:hover .lift { transform: translateY(-24px); }
+.tile.on .t-l { fill: var(--accent); } .tile.on .t-r { fill: #B94306; }
+.tile.on .pad { stroke: var(--accent-hi); fill: rgba(240, 98, 15, .22); }
+.tile:focus-visible { outline: none; } .tile:focus-visible .t-t { stroke: var(--accent-text); stroke-width: 4; }
+.readout { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 14px; margin-top: 10px; min-height: 2em; }
+.readout strong { font-family: var(--display); font-size: 1.2rem; }
+.readout span { font-family: var(--mono); font-size: .88rem; color: var(--muted); }
 
-h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.025em; line-height: 1.08; }
-h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 700; max-width: 18ch; }
-p { margin: 0; }
-.lead { color: var(--muted); max-width: 46ch; }
-
-/* ---------- Nav ---------- */
-.nav {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  background: rgba(22, 29, 35, .86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(58, 74, 85, .55);
-}
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.03em; }
-.brand b { font-weight: 700; }
-.brand span { font-weight: 500; color: var(--accent-text); }
-.nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: .95rem; font-weight: 500; }
-.nav ul a { text-decoration: none; color: var(--muted); transition: color .2s; }
-.nav ul a:hover { color: var(--text); }
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  font-family: var(--display); font-weight: 700; font-size: 1rem;
-  padding: 15px 26px; border-radius: 10px; text-decoration: none; cursor: pointer; border: 0;
-  background: var(--accent); color: #161D23;
-  transition: background .2s, transform .2s;
-}
-.btn:hover { background: #FF6B1F; transform: translateY(-2px); }
-.btn.ghost { background: transparent; color: var(--text); border: 1.5px solid var(--line); }
-.btn.ghost:hover { border-color: var(--stone); background: rgba(255,255,255,.04); transform: none; }
-.nav .btn { padding: 10px 18px; font-size: .92rem; }
-
-/* ---------- Hero ---------- */
-.hero { position: relative; padding: clamp(56px, 9vw, 120px) 0 0; overflow: hidden; background: var(--l0); }
-.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 5vw, 72px); align-items: center; }
-.hero h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
-.hero .lead { margin-top: 28px; font-size: 1.3rem; }
-.hero .actions { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 14px; }
-.hero-art { position: relative; }
-.hero-art svg { width: 100%; height: auto; overflow: visible; }
-.drop { animation: drop 1.15s cubic-bezier(.22, 1, .36, 1) .35s both; transform-box: fill-box; }
-@keyframes drop {
-  0% { transform: translateY(-150px); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translateY(0); opacity: 1; }
-}
-.drop.now { animation-delay: 0s; }
-.lift { animation: lift .35s ease-in both; transform-box: fill-box; }
-@keyframes lift { to { transform: translateY(-150px); opacity: 0; } }
-.layer-labels text { transition: opacity .3s; }
-.layer-labels.out text { opacity: 0; }
-.waterline { display: block; width: 100%; height: 64px; margin-top: clamp(32px, 5vw, 64px); }
-
-/* ---------- Strata sections ---------- */
-section { position: relative; }
-.layer { padding: clamp(72px, 10vw, 128px) 0; }
-.s-diensten { background: var(--l1); }
-.s-werkwijze { background: var(--l2); }
-.s-werk { background: var(--l3); }
-.s-contact { background: var(--l4); }
-
-.head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: clamp(40px, 6vw, 72px); }
-.head .lead { justify-self: end; }
-
-/* Diensten: accordion */
-.rows { border-top: 1px solid var(--line); }
-details { border-bottom: 1px solid var(--line); }
-summary {
-  list-style: none; cursor: pointer;
-  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px;
-  padding: 30px 4px;
-  font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem, 3.2vw, 2.4rem); letter-spacing: -0.025em;
-  transition: color .2s, padding .25s;
-}
-summary::-webkit-details-marker { display: none; }
-summary:hover { color: var(--accent-text); padding-left: 14px; }
-.plus {
-  width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); position: relative; flex: none;
-  transition: transform .3s, background .2s, border-color .2s;
-}
-.plus::before, .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; background: currentColor; transform: translate(-50%, -50%); }
-.plus::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .3s; }
-details[open] .plus { background: var(--accent); border-color: var(--accent); color: #161D23; transform: rotate(180deg); }
-details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
-.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; padding: 0 4px 40px; }
-.detail p { color: var(--muted); max-width: 52ch; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; list-style: none; margin: 0; padding: 0; justify-self: end; max-width: 420px; }
-.chips li { font-family: var(--display); font-size: .88rem; font-weight: 500; padding: 7px 14px; border-radius: 999px; background: var(--l3); border: 1px solid var(--line); color: var(--text); }
-.s-diensten .chips li { background: var(--l2); }
-
-/* Werkwijze: echte volgorde */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; counter-reset: step; list-style: none; padding: 0; margin: 0; }
-.steps li { position: relative; padding: 0 28px 0 0; counter-increment: step; }
-.steps li::before {
-  content: counter(step);
-  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px;
-  font-family: var(--display); font-weight: 700; font-size: 1.2rem;
-  background: var(--l1); border: 1.5px solid var(--line); color: var(--text);
-  position: relative; z-index: 1;
-}
-.steps li:last-child::before { background: var(--accent); border-color: var(--accent); color: #161D23; }
-.steps li::after { content: ""; position: absolute; top: 25px; left: 52px; right: 0; height: 2px; background: var(--line); }
-.steps li:last-child::after { display: none; }
-.steps h3 { font-size: 1.5rem; margin: 26px 0 10px; font-weight: 700; }
-.steps p { color: var(--muted); font-size: 1.06rem; }
-
-/* Eigen werk */
-.work { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; }
-.work .card.big .viz { flex: 1; display: flex; align-items: flex-end; }
-.card {
-  position: relative; overflow: hidden;
-  background: var(--l2); border: 1px solid var(--line); border-radius: 18px;
-  padding: clamp(28px, 4vw, 44px);
-  display: flex; flex-direction: column; gap: 18px; min-height: 380px;
-}
-.card.big { background: linear-gradient(160deg, #2B3944 0%, var(--l2) 70%); }
-.status { align-self: flex-start; font-family: var(--display); font-size: .85rem; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent-text); }
-.card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.card h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; }
-.card p { color: var(--muted); max-width: 44ch; }
-.viz.thumb img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
-.card .viz { margin-top: auto; padding-top: 12px; }
-.gauge { display: grid; gap: 10px; }
-.gauge div { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 12px; font-family: var(--display); font-size: .9rem; color: var(--muted); }
-.gauge span { display: block; height: 8px; border-radius: 4px; background: var(--stone-dark); position: relative; overflow: hidden; }
-.gauge span::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--accent); border-radius: 4px; }
-.note { margin-top: 28px; color: var(--muted); font-size: 1rem; max-width: 60ch; }
-
-/* Principes */
-.principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; list-style: none; margin: 0; padding: 0; }
-.principles li { border-top: 3px solid var(--stone-dark); padding-top: 22px; }
-.principles li:first-child { border-top-color: var(--accent); }
-.principles h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
-.principles p { color: var(--muted); font-size: 1.06rem; }
-@media (max-width: 900px) { .principles { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .principles { grid-template-columns: 1fr; } }
-
-/* Contact */
-.contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
-.contact h2 { max-width: 12ch; }
-.contact .lead { margin-top: 24px; }
-form { display: grid; gap: 18px; }
-label { display: grid; gap: 8px; font-family: var(--display); font-weight: 500; font-size: .95rem; }
-input, textarea, select {
-  font: inherit; font-family: var(--body); font-size: 1.1rem; color: var(--text);
-  background: var(--l1); border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 16px; width: 100%;
-  transition: border-color .2s;
-}
-input:hover, textarea:hover, select:hover { border-color: var(--stone); }
-textarea { min-height: 140px; resize: vertical; }
-.hint { font-size: .95rem; color: var(--muted); }
-
-/* Taalschakelaar */
-.nav-right { display: flex; align-items: center; gap: 14px; }
-.lang { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
-.lang button {
-  font-family: var(--display); font-weight: 700; font-size: .82rem; letter-spacing: .02em;
-  color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer;
-  transition: background .2s, color .2s;
-}
-.lang button:hover { color: var(--text); }
-.lang button[aria-pressed="true"] { background: var(--accent); color: #161D23; }
-
-/* Harborlight: meldingen */
-.sub { font-family: var(--display); font-weight: 500; font-size: 1rem; color: var(--accent-text); margin-top: -10px; }
-.more { font-family: var(--display); font-weight: 500; font-size: 1rem; color: var(--accent-text); text-decoration: none; }
+/* Producten */
+.group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 24px; }
+.group h3 { font-size: 1.5rem; font-weight: 700; }
+.group p { color: var(--muted); }
+.group.second { margin-top: clamp(48px, 6vw, 80px); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pcard { display: flex; flex-direction: column; background: var(--l2); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: border-color .25s; }
+.pcard:hover { border-color: var(--stone-dark); }
+.pcard .view { display: block; aspect-ratio: 16 / 8; overflow: hidden; background: var(--l0); border-bottom: 1px solid var(--line); }
+.pcard .view img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.pcard a.view:hover img { transform: scale(1.025); }
+.pcard .txt { display: flex; flex-direction: column; gap: 18px; flex: 1; padding: clamp(22px, 2.6vw, 32px); }
+.pcard .top { display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center; }
+.pcard .top > svg { width: 52px; height: 52px; }
+.pcard h3 { font-size: 1.7rem; font-weight: 700; }
+.pcard .sub { font-size: .98rem; line-height: 1.35; margin-top: 3px; }
+.pcard .status { align-self: start; margin-top: 8px; }
+.pcard .txt > p { color: var(--muted); }
+.pcard .go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: auto; padding-top: 6px; }
+.more { font-family: var(--display); font-weight: 500; color: var(--accent-text); text-decoration: none; }
 .more:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-/* Harborlight: detailsectie */
-.hl-block { margin-top: clamp(56px, 8vw, 96px); }
-.hl-block > h3, .hl-now h3.sh { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; margin-bottom: 24px; }
-.hl-now { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
-.hl-now > div > p { color: var(--muted); max-width: 46ch; margin-bottom: 28px; }
-.hl-now .shot { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.28); background: var(--l1); }
-.hl-now .shot img { display: block; width: 100%; height: auto; }
-.track { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.track li { display: grid; grid-template-columns: 76px 1fr; gap: 4px 18px; align-items: baseline; background: var(--l2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
-.track li.now { border-color: var(--accent); }
-.track .tag { grid-row: span 2; font-family: var(--display); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--stone); }
-.track li.done .tag { color: var(--muted); }
-.track li.now .tag { color: var(--accent-text); }
-.track strong { font-family: var(--display); font-size: 1.15rem; }
-.track span:last-child { color: var(--muted); font-size: 1rem; }
-.card .track { gap: 8px; }
-.card .track li { background: var(--l1); padding: 12px 18px; }
-.card .track strong { font-size: 1rem; }
-.card .track span:last-child { font-size: .95rem; }
-.principles.two { grid-template-columns: repeat(2, 1fr); }
-.principles.three { grid-template-columns: repeat(3, 1fr); }
-.editions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.editions .card { min-height: 0; gap: 14px; }
-.editions .card.pro { border-color: var(--accent); }
-.editions ul { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 8px; }
-.editions li::marker { color: var(--accent-text); }
-.hl-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(28px, 4vw, 40px); border-radius: 18px; background: var(--l2); border: 1px solid var(--line); }
-.hl-cta p { font-family: var(--display); font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 500; max-width: 40ch; line-height: 1.35; }
-.disclaimer { margin-top: 20px; color: var(--muted); font-size: .95rem; }
-
-/* Bridgeview: detailsectie */
-.s-bv { background: var(--l2); }
-.s-bv .card, .s-bv .hl-cta, .s-bv .track li { background: var(--l3); }
-
-/* HuisLast: detailsectie */
-.hl-cta .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-
-/* Sowly: brede kaart met mascotte Kiempje */
-.prod-head { display: flex; align-items: center; gap: 16px; }
-.app-icon { width: 56px; height: 56px; flex: none; }
-.group { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; }
-.group-lead { color: var(--muted); margin: 8px 0 28px; max-width: 52ch; }
-.group.second { margin-top: clamp(56px, 8vw, 96px); }
-.work.pair { grid-template-columns: 1fr 1fr; }
-.sowly .txt { display: flex; flex-direction: column; gap: 18px; }
-.status.live { background: var(--accent); border-color: var(--accent); color: #161D23; font-weight: 700; }
-.garden { margin-top: auto !important; background: #E7F4E8; border-radius: 16px; display: grid; place-items: center; padding: 28px 24px 18px; }
+.garden { background: #E7F4E8 !important; display: grid !important; place-items: center; align-content: center; }
 .kiempje {
-  width: min(200px, 60%); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  width: min(170px, 30%); cursor: pointer; -webkit-tap-highlight-color: transparent;
   --k-line: #2B2119; --k-soil: #7A5238; --k-leaf: #57B84F; --k-leaf2: #2F8F46; --k-leaf3: #8FD35C; --k-radish: #E0486E;
 }
 .kiempje svg { width: 100%; height: auto; overflow: visible; }
@@ -336,82 +138,73 @@ textarea { min-height: 140px; resize: vertical; }
 @keyframes mheart { 0%, 70% { opacity: 0; transform: translateY(8px) scale(.4); } 80% { opacity: 1; transform: translateY(-2px) scale(1); } 100% { opacity: 0; transform: translateY(-16px) scale(.9); } }
 @keyframes mheart2 { 0% { opacity: 0; transform: translateY(8px) scale(.4); } 25% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: translateY(-22px) scale(.9); } }
 @keyframes mjump { 0% { transform: scale(1); } 18% { transform: translateY(2px) scale(1.12, .84); } 45% { transform: translateY(-18px) scale(.9, 1.14); } 70% { transform: translateY(0) scale(1.1, .88); } 100% { transform: scale(1); } }
-.garden figcaption { margin-top: 10px; font-family: var(--display); font-size: .9rem; font-weight: 500; color: #47664C; }
+.garden figcaption { margin-top: 6px; font-family: var(--display); font-size: .9rem; font-weight: 500; color: #3C5A41; }
 
-/* Footer = bedrock */
-footer { background: #34444F; padding: 44px 0 48px; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
-footer p { color: #C2CCD2; font-size: 1rem; }
-footer .brand { font-size: 1.25rem; }
-footer .brand span { color: #FF8A4D; }
+/* HuisLast uitgelicht */
+.feature { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.feature .lead { margin-top: 22px; }
+.feature .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; margin: 0; padding: 0; }
+.principles li { border-top: 1px solid var(--stone-dark); padding-top: 22px; position: relative; }
+.principles li::before { content: ""; position: absolute; top: -2px; left: 0; width: 44px; height: 3px; background: var(--accent); }
+.principles h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+.principles p { color: var(--muted); }
+.gap { margin-top: clamp(48px, 6vw, 80px); }
+.editions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.editions article { background: var(--l2); border: 1px solid var(--line); border-radius: 16px; padding: clamp(24px, 3vw, 36px); }
+.editions .pro { border-color: var(--accent); }
+.editions h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+.editions ul { margin: 18px 0 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 8px; }
+.editions li::marker { color: var(--accent-text); }
 
-/* ---------- Responsive ---------- */
+/* Contact */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.contact .lead { margin-top: 22px; }
+.direct { margin-top: 26px; color: var(--muted); }
+.direct a { color: var(--accent-text); text-underline-offset: 4px; }
+form { display: grid; gap: 18px; }
+form .btn { justify-self: start; }
+
 @media (max-width: 900px) {
-  .hero .wrap, .head, .detail, .work, .contact, .hl-now, .editions, .principles.two, .principles.three, .work.pair { grid-template-columns: 1fr; }
-  .head .lead, .chips { justify-self: start; }
-  .hero-art { max-width: 460px; order: 2; }
-  .nav ul { display: none; }
-  .steps { grid-template-columns: 1fr 1fr; gap: 44px 24px; }
-  .steps li::after { display: none; }
-  .card { min-height: 0; }
+  .hero .wrap, .pair, .feature, .editions, .contact, .principles { grid-template-columns: 1fr; }
+  .hero-art { max-width: 520px; width: 100%; margin-inline: auto; }
 }
-@media (max-width: 560px) { .nav .btn { display: none; } }
-@media (max-width: 520px) {
-  body { font-size: 1.125rem; }
-  .steps { grid-template-columns: 1fr; }
-  .gauge div { grid-template-columns: 72px 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .drop { animation: none; }
-  .kiempje *, .kiempje.jump * { animation: none !important; }
-  * { transition: none !important; }
-}
-
-/* ---------- Mobiel menu ---------- */
-.menu-btn { display: none; width: 42px; height: 42px; padding: 0; border-radius: 10px; border: 1.5px solid var(--line); background: transparent; color: var(--text); cursor: pointer; align-items: center; justify-content: center; }
-.menu-btn svg { width: 20px; height: 20px; }
-.menu-btn .x, .nav.open .menu-btn .bars { display: none; }
-.nav.open .menu-btn .x { display: block; }
-@media (max-width: 900px) {
-  .menu-btn { display: inline-flex; }
-  .nav.open nav ul {
-    display: flex; flex-direction: column; gap: 0;
-    position: absolute; left: 0; right: 0; top: 100%;
-    padding: 4px 24px 12px; background: rgba(22, 29, 35, .98);
-    border-bottom: 1px solid rgba(58, 74, 85, .55);
-    max-height: calc(100vh - 68px); overflow-y: auto;
-  }
-  .nav.open nav ul li + li { border-top: 1px solid rgba(58, 74, 85, .55); }
-  .nav.open nav ul a { display: block; padding: 14px 0; font-size: 1.08rem; color: var(--text); }
+@media (max-width: 480px) {
+  .pcard .top { grid-template-columns: 52px 1fr; }
+  .pcard .status { grid-column: 1 / -1; margin-top: 0; }
 }
 </style>
 </head>
 <body>
 
+<!-- HEADER -->
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" data-i18n-aria="aria.top" aria-label="BedrockDock, naar boven">
-      <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true">
-        <rect x="0" y="80" width="120" height="36" rx="6" fill="#6B7983"/>
-        <rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/>
-        <rect x="28" y="4" width="64" height="34" rx="6" fill="#E8590C"/>
-      </svg>
-      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
-    </a>
-    <nav aria-label="Hoofdmenu" data-i18n-aria="aria.menu">
-      <ul id="menu">
-        <li><a href="#it" data-i18n="nav.tools">Voor IT</a></li>
-        <li><a href="#thuis" data-i18n="nav.apps">Voor thuis</a></li>
-        <li><a href="harborlight.html">Harborlight</a></li>
-        <li><a href="bridgeview.html">Bridgeview</a></li>
-        <li><a href="#huislast">HuisLast</a></li>
-        <li><a href="#aanpak" data-i18n="nav.approach">Aanpak</a></li>
-        <li><a href="support.html" data-i18n="nav.support">Support</a></li>
+    <a class="brand" href="#top" aria-label="BedrockDock, naar boven"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><rect y="80" width="120" height="36" rx="6" fill="#6B7983"/><rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/><rect x="28" y="4" width="64" height="34" rx="6" fill="#F0620F"/></svg><span><b>Bedrock</b><i>Dock</i></span></a>
+    <nav id="menu" aria-label="Hoofdmenu">
+      <ul class="menu">
+        <li>
+          <button class="dd-btn" type="button" aria-expanded="false" aria-controls="products">Producten<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+          <div class="dd" id="products">
+            <div>
+            <p>Voor IT-beheer</p>
+            <a href="harborlight.html"><svg viewBox="-3.8 -2.9 47.6 47.6" aria-hidden="true"><rect x="-3.8" y="-2.9" width="47.6" height="47.6" rx="10.5" fill="#0B3C49"/><path d="M16 14h8l3 20H13z" fill="#2FA4B5"/><path d="M15 20h10v3H15zM14 27h12v3H14z" fill="#0B3C49"/><rect x="16" y="8" width="8" height="6" rx="1" fill="#F2A31B"/><path d="M15 8l5-6 5 6z" fill="#2FA4B5"/><path d="M5 37q3.5-3 7 0t7 0 7 0 7 0" fill="none" stroke="#2FA4B5" stroke-width="2" stroke-linecap="round"/></svg><span><strong>Harborlight</strong><small>Notifier for Zabbix</small></span></a>
+            <a href="bridgeview.html"><svg viewBox="-3.26 -3.26 46.52 46.52" aria-hidden="true"><rect x="-3.26" y="-3.26" width="46.52" height="46.52" rx="10.2" fill="#0B3C49"/><path d="M3 5h34l-1.69 9H4.69z" fill="#2FA4B5"/><path d="M4.69 14h30.62L34 21H6z" fill="#13808E"/><circle cx="31.2" cy="10.2" r="2.2" fill="#F2A31B"/><path d="M3 5h34l-3 16H6zM14.33 5l1 16M25.67 5l-1 16" fill="none" stroke="#C9E0E4" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 21.5v18M11 30.5h18M13.64 24.14l12.72 12.72M26.36 24.14L13.64 36.86" fill="none" stroke="#F2A31B" stroke-width="1.7" stroke-linecap="round"/><circle cx="20" cy="30.5" r="6.5" fill="none" stroke="#F2A31B" stroke-width="2.2"/><circle cx="20" cy="30.5" r="2" fill="#F2A31B"/></svg><span><strong>Bridgeview</strong><small>Verbindingsmanager voor Windows</small></span></a>
+            </div>
+            <div>
+            <p>Voor thuis</p>
+            <a href="#huislast"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8.8" fill="#143D2C"/><path d="M7 20L20 8.5 33 20" fill="none" stroke="#5FC49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 20.5V32h18V20.5" fill="none" stroke="#5FC49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 16.5l-5 7h3.6l-1.4 5.5 5.3-7.5h-3.7z" fill="#F2C21B"/></svg><span><strong>HuisLast</strong><small>Duurzaamheidscheck voor je huis</small></span></a>
+            <a href="https://www.sowly.eu"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8.8" fill="#E7F4E8"/><path d="M20 32V18" stroke="#2F8F46" stroke-width="3" stroke-linecap="round"/><path d="M20 21C12 22 7 17 6.500 10 14.500 9.500 19.500 13.500 20 21z" fill="#57B84F"/><path d="M20 18c.3-6.500 5-11 13-11 .3 7.500-5 12-13 11z" fill="#2F8F46"/><path d="M10 32h20" stroke="#7A5238" stroke-width="4" stroke-linecap="round"/></svg><span><strong>Sowly</strong><small>Moestuinplanner</small></span></a>
+            </div>
+          </div>
+        </li>
+        <li><a href="#aanpak">Aanpak</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li class="only-small"><a href="#contact">Contact</a></li>
       </ul>
     </nav>
     <div class="nav-right">
-      <a class="btn" href="#contact" data-i18n="nav.cta">Blijf op de hoogte</a>
+      <a class="btn ghost small" href="#contact">Contact</a>
       <div class="lang" role="group" aria-label="Taal / Language" data-alt="../">
         <button type="button" data-lang="nl" aria-pressed="true">NL</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -423,6 +216,7 @@ footer .brand span { color: #FF8A4D; }
     </div>
   </div>
 </header>
+<!-- /HEADER -->
 
 <main id="top">
 
@@ -438,184 +232,202 @@ footer .brand span { color: #FF8A4D; }
         </div>
       </div>
 
+      <!-- Vier producten op één fundament; het script laat ze om de beurt oplichten. -->
       <div class="hero-art">
-        <svg viewBox="0 0 480 440" role="img" data-i18n-aria="hero.alt" aria-label="Onze producten landen één voor één op een kade, met wat ze doen en voor wie ze zijn">
-          <defs>
-            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#E8590C" stop-opacity=".22"/>
-              <stop offset="1" stop-color="#E8590C" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="240" cy="240" rx="230" ry="150" fill="url(#glow)"/>
-          <rect x="10" y="318" width="460" height="10" rx="3" fill="#3A4A55"/>
-          <rect x="30" y="230" width="420" height="84" rx="12" fill="#4A5760"/>
-          <rect x="70" y="142" width="340" height="84" rx="12" fill="#6B7983"/>
-          <g class="drop" id="crate">
-            <rect x="130" y="54" width="220" height="84" rx="12" fill="#E8590C"/>
-            <g stroke="#B94306" stroke-width="3" stroke-linecap="round" opacity=".7">
-              <line x1="148" y1="66" x2="148" y2="126"/><line x1="332" y1="66" x2="332" y2="126"/>
-            </g>
-            <text id="crateName" x="240" y="106" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="-.5" fill="#161D23">Harborlight</text>
-          </g>
-          <g class="layer-labels" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="20" fill="#E8ECEE">
-            <text id="layerWho" x="240" y="279" text-anchor="middle" data-i18n="hero.l1">Voor IT-beheer</text>
-            <text id="layerWhat" x="240" y="191" text-anchor="middle" fill="#161D23" data-i18n="hero.l2">Meldingen uit Zabbix</text>
-          </g>
-          <path d="M0 350 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#E8590C" stroke-width="4" stroke-linecap="round"/>
-          <path d="M0 376 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#6B7983" stroke-width="4" stroke-linecap="round"/>
-          <path d="M0 402 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#3A4A55" stroke-width="4" stroke-linecap="round"/>
+        <svg class="iso" viewBox="0 150 620 490" role="group" data-i18n-aria="hero.alt" aria-label="Onze vier producten, naast elkaar op één stevig fundament">
+<g class="contour" fill="none"><path d="M620 429L626.7 434L630.8 439.8L632.2 446L630.8 452.2L626.7 458L620 463L339.4 625L330.8 628.8L320.8 631.2L310 632L299.2 631.2L289.2 628.8L280.6 625L0 463L-6.7 458L-10.8 452.2L-12.2 446L-10.8 439.8L-6.7 434L0 429L280.6 267L289.2 263.2L299.2 260.8L310 260L320.8 260.8L330.8 263.2L339.4 267z"/><path d="M665.1 429L671.7 434L675.8 439.8L677.3 446L675.8 452.2L671.7 458L665.1 463L339.4 651L330.8 654.8L320.8 657.2L310 658L299.2 657.2L289.2 654.8L280.6 651L-45.1 463L-51.7 458L-55.8 452.2L-57.3 446L-55.8 439.8L-51.7 434L-45.1 429L280.6 241L289.2 237.2L299.2 234.8L310 234L320.8 234.8L330.8 237.2L339.4 241z"/><path d="M710.1 429L716.7 434L720.9 439.8L722.3 446L720.9 452.2L716.7 458L710.1 463L339.4 677L330.8 680.8L320.8 683.2L310 684L299.2 683.2L289.2 680.8L280.6 677L-90.1 463L-96.7 458L-100.9 452.2L-102.3 446L-100.9 439.8L-96.7 434L-90.1 429L280.6 215L289.2 211.2L299.2 208.8L310 208L320.8 208.8L330.8 211.2L339.4 215z"/></g>
+<path class="b-l" d="M310 610.1L310 610.1L303.7 609.7L297.8 608.2L292.7 606L32.9 456L29 453.1L26.5 449.7L25.7 446L25.7 412L26.5 415.7L29 419.1L32.9 422L292.7 572L297.8 574.2L303.7 575.7L310 576.1L310 576.1z"/><path class="b-r" d="M594.3 446L593.5 449.7L591 453.1L587.1 456L327.3 606L322.2 608.2L316.3 609.7L310 610.1L310 610.1L310 576.1L310 576.1L316.3 575.7L322.2 574.2L327.3 572L587.1 422L591 419.1L593.5 415.7L594.3 412z"/><path class="b-t" d="M587.1 402L591 404.9L593.5 408.3L594.3 412L593.5 415.7L591 419.1L587.1 422L327.3 572L322.2 574.2L316.3 575.7L310 576.1L303.7 575.7L297.8 574.2L292.7 572L32.9 422L29 419.1L26.5 415.7L25.7 412L26.5 408.3L29 404.9L32.9 402L292.7 252L297.8 249.8L303.7 248.3L310 247.9L316.3 248.3L322.2 249.8L327.3 252z"/>
+<path class="m-l" d="M310 546.7L310 546.7L304.3 546.3L299 545L294.4 543L62.3 409L58.8 406.4L56.6 403.3L55.9 400L55.9 366L56.6 369.3L58.8 372.4L62.3 375L294.4 509L299 511L304.3 512.3L310 512.7L310 512.7z"/><path class="m-r" d="M564.1 400L563.4 403.3L561.2 406.4L557.7 409L325.6 543L321 545L315.7 546.3L310 546.7L310 546.7L310 512.7L310 512.7L315.7 512.3L321 511L325.6 509L557.7 375L561.2 372.4L563.4 369.3L564.1 366z"/><path class="m-t" d="M557.7 357L561.2 359.6L563.4 362.7L564.1 366L563.4 369.3L561.2 372.4L557.7 375L325.6 509L321 511L315.7 512.3L310 512.7L304.3 512.3L299 511L294.4 509L62.3 375L58.8 372.4L56.6 369.3L55.9 366L56.6 362.7L58.8 359.6L62.3 357L294.4 223L299 221L304.3 219.7L310 219.3L315.7 219.7L321 221L325.6 223z"/>
+<path class="p-l" d="M310 477.3L310 477.3L304.9 476.9L300.2 475.8L296.1 474L91.8 356L88.6 353.7L86.7 350.9L86 348L86 318L86.7 320.9L88.6 323.7L91.8 326L296.1 444L300.2 445.8L304.9 446.9L310 447.3L310 447.3z"/><path class="p-r" d="M534 348L533.3 350.9L531.4 353.7L528.2 356L323.9 474L319.8 475.8L315.1 476.9L310 477.3L310 477.3L310 447.3L310 447.3L315.1 446.9L319.8 445.8L323.9 444L528.2 326L531.4 323.7L533.3 320.9L534 318z"/><path class="p-t" d="M528.2 310L531.4 312.3L533.3 315.1L534 318L533.3 320.9L531.4 323.7L528.2 326L323.9 444L319.8 445.8L315.1 446.9L310 447.3L304.9 446.9L300.2 445.8L296.1 444L91.8 326L88.6 323.7L86.7 320.9L86 318L86.7 315.1L88.6 312.3L91.8 310L296.1 192L300.2 190.2L304.9 189.1L310 188.7L315.1 189.1L319.8 190.2L323.9 192z"/>
+<g transform="matrix(.866 .5 -.866 .5 310 318)" fill="none"><path class="mesh" d="M-108-128V128M-128 -108H128M-81-128V128M-128 -81H128M-54-128V128M-128 -54H128M-27-128V128M-128 -27H128M0-128V128M-128 0H128M27-128V128M-128 27H128M54-128V128M-128 54H128M81-128V128M-128 81H128M108-128V128M-128 108H128"/><path class="lane" d="M-62-18V18M62-18V18M-18-62H18M-18 62H18M-62 0H62M0-62V62"/><path class="pulse" d="M-62-18V0H62V18"/><path class="pulse two" d="M18-62H0V62H-18"/><circle class="hub" r="9"/></g>
+<a class="tile on" href="harborlight.html" aria-label="Harborlight" data-i="0"><path class="pad" d="M381 250L383.3 251.8L384.8 253.8L385.3 256L384.8 258.2L383.3 260.2L381 262L320.4 297L317.3 298.3L313.8 299.2L310 299.5L306.2 299.2L302.7 298.3L299.6 297L239 262L236.7 260.2L235.2 258.2L234.7 256L235.2 253.8L236.7 251.8L239 250L299.6 215L302.7 213.7L306.2 212.8L310 212.5L313.8 212.8L317.3 213.7L320.4 215z"/><g class="lift" style="--d:0s"><path class="t-l" d="M310 291.1L310 291.1L306.8 290.8L303.9 290.1L301.3 289L242.5 255L240.5 253.5L239.3 251.8L238.9 250L238.9 236L239.3 237.8L240.5 239.5L242.5 241L301.3 275L303.9 276.1L306.8 276.8L310 277.1L310 277.1z"/><path class="t-r" d="M381.1 250L380.7 251.8L379.5 253.5L377.5 255L318.7 289L316.1 290.1L313.2 290.8L310 291.1L310 291.1L310 277.1L310 277.1L313.2 276.8L316.1 276.1L318.7 275L377.5 241L379.5 239.5L380.7 237.8L381.1 236z"/><path class="t-t" d="M377.5 231L379.5 232.5L380.7 234.2L381.1 236L380.7 237.8L379.5 239.5L377.5 241L318.7 275L316.1 276.1L313.2 276.8L310 277.1L306.8 276.8L303.9 276.1L301.3 275L242.5 241L240.5 239.5L239.3 237.8L238.9 236L239.3 234.2L240.5 232.5L242.5 231L301.3 197L303.9 195.9L306.8 195.2L310 194.9L313.2 195.2L316.1 195.9L318.7 197z"/><g transform="matrix(.866 .5 -.866 .5 310 236)"><svg x="-40" y="-40" width="80" height="80" viewBox="-3.8 -2.9 47.6 47.6"><rect x="-3.8" y="-2.9" width="47.6" height="47.6" rx="10.5" fill="#0B3C49"/><path d="M16 14h8l3 20H13z" fill="#2FA4B5"/><path d="M15 20h10v3H15zM14 27h12v3H14z" fill="#0B3C49"/><rect x="16" y="8" width="8" height="6" rx="1" fill="#F2A31B"/><path d="M15 8l5-6 5 6z" fill="#2FA4B5"/><path d="M5 37q3.5-3 7 0t7 0 7 0 7 0" fill="none" stroke="#2FA4B5" stroke-width="2" stroke-linecap="round"/></svg></g></g></a>
+<a class="tile" href="bridgeview.html" aria-label="Bridgeview" data-i="1"><path class="pad" d="M488.4 312L490.7 313.8L492.2 315.8L492.7 318L492.2 320.2L490.7 322.2L488.4 324L427.8 359L424.7 360.3L421.2 361.2L417.4 361.5L413.6 361.2L410 360.3L407 359L346.4 324L344 322.2L342.6 320.2L342.1 318L342.6 315.8L344 313.8L346.4 312L407 277L410 275.7L413.6 274.8L417.4 274.5L421.2 274.8L424.7 275.7L427.8 277z"/><g class="lift" style="--d:0.14s"><path class="t-l" d="M417.4 353.1L417.4 353.1L414.2 352.8L411.3 352.1L408.7 351L349.8 317L347.9 315.5L346.7 313.8L346.2 312L346.2 298L346.7 299.8L347.9 301.5L349.8 303L408.7 337L411.3 338.1L414.2 338.8L417.4 339.1L417.4 339.1z"/><path class="t-r" d="M488.5 312L488.1 313.8L486.9 315.5L484.9 317L426 351L423.5 352.1L420.6 352.8L417.4 353.1L417.4 353.1L417.4 339.1L417.4 339.1L420.6 338.8L423.5 338.1L426 337L484.9 303L486.9 301.5L488.1 299.8L488.5 298z"/><path class="t-t" d="M484.9 293L486.9 294.5L488.1 296.2L488.5 298L488.1 299.8L486.9 301.5L484.9 303L426 337L423.5 338.1L420.6 338.8L417.4 339.1L414.2 338.8L411.3 338.1L408.7 337L349.8 303L347.9 301.5L346.7 299.8L346.2 298L346.7 296.2L347.9 294.5L349.8 293L408.7 259L411.3 257.9L414.2 257.2L417.4 256.9L420.6 257.2L423.5 257.9L426 259z"/><g transform="matrix(.866 .5 -.866 .5 417.4 298)"><svg x="-40" y="-40" width="80" height="80" viewBox="-3.26 -3.26 46.52 46.52"><rect x="-3.26" y="-3.26" width="46.52" height="46.52" rx="10.2" fill="#0B3C49"/><path d="M3 5h34l-1.69 9H4.69z" fill="#2FA4B5"/><path d="M4.69 14h30.62L34 21H6z" fill="#13808E"/><circle cx="31.2" cy="10.2" r="2.2" fill="#F2A31B"/><path d="M3 5h34l-3 16H6zM14.33 5l1 16M25.67 5l-1 16" fill="none" stroke="#C9E0E4" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 21.5v18M11 30.5h18M13.64 24.14l12.72 12.72M26.36 24.14L13.64 36.86" fill="none" stroke="#F2A31B" stroke-width="1.7" stroke-linecap="round"/><circle cx="20" cy="30.5" r="6.5" fill="none" stroke="#F2A31B" stroke-width="2.2"/><circle cx="20" cy="30.5" r="2" fill="#F2A31B"/></svg></g></g></a>
+<a class="tile" href="#huislast" aria-label="HuisLast" data-i="2"><path class="pad" d="M273.6 312L276 313.8L277.4 315.8L277.9 318L277.4 320.2L276 322.2L273.6 324L213 359L210 360.3L206.4 361.2L202.6 361.5L198.8 361.2L195.3 360.3L192.2 359L131.6 324L129.3 322.2L127.8 320.2L127.3 318L127.8 315.8L129.3 313.8L131.6 312L192.2 277L195.3 275.7L198.8 274.8L202.6 274.5L206.4 274.8L210 275.7L213 277z"/><g class="lift" style="--d:0.28s"><path class="t-l" d="M202.6 353.1L202.6 353.1L199.4 352.8L196.5 352.1L194 351L135.1 317L133.1 315.5L131.9 313.8L131.5 312L131.5 298L131.9 299.8L133.1 301.5L135.1 303L194 337L196.5 338.1L199.4 338.8L202.6 339.1L202.6 339.1z"/><path class="t-r" d="M273.8 312L273.3 313.8L272.1 315.5L270.2 317L211.3 351L208.7 352.1L205.8 352.8L202.6 353.1L202.6 353.1L202.6 339.1L202.6 339.1L205.8 338.8L208.7 338.1L211.3 337L270.2 303L272.1 301.5L273.3 299.8L273.8 298z"/><path class="t-t" d="M270.2 293L272.1 294.5L273.3 296.2L273.8 298L273.3 299.8L272.1 301.5L270.2 303L211.3 337L208.7 338.1L205.8 338.8L202.6 339.1L199.4 338.8L196.5 338.1L194 337L135.1 303L133.1 301.5L131.9 299.8L131.5 298L131.9 296.2L133.1 294.5L135.1 293L194 259L196.5 257.9L199.4 257.2L202.6 256.9L205.8 257.2L208.7 257.9L211.3 259z"/><g transform="matrix(.866 .5 -.866 .5 202.6 298)"><svg x="-40" y="-40" width="80" height="80" viewBox="0 0 40 40"><rect width="40" height="40" rx="8.8" fill="#143D2C"/><path d="M7 20L20 8.5 33 20" fill="none" stroke="#5FC49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 20.5V32h18V20.5" fill="none" stroke="#5FC49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 16.5l-5 7h3.6l-1.4 5.5 5.3-7.5h-3.7z" fill="#F2C21B"/></svg></g></g></a>
+<a class="tile" href="https://www.sowly.eu" aria-label="Sowly" data-i="3"><path class="pad" d="M381 374L383.3 375.8L384.8 377.8L385.3 380L384.8 382.2L383.3 384.2L381 386L320.4 421L317.3 422.3L313.8 423.2L310 423.5L306.2 423.2L302.7 422.3L299.6 421L239 386L236.7 384.2L235.2 382.2L234.7 380L235.2 377.8L236.7 375.8L239 374L299.6 339L302.7 337.7L306.2 336.8L310 336.5L313.8 336.8L317.3 337.7L320.4 339z"/><g class="lift" style="--d:0.42000000000000004s"><path class="t-l" d="M310 415.1L310 415.1L306.8 414.8L303.9 414.1L301.3 413L242.5 379L240.5 377.5L239.3 375.8L238.9 374L238.9 360L239.3 361.8L240.5 363.5L242.5 365L301.3 399L303.9 400.1L306.8 400.8L310 401.1L310 401.1z"/><path class="t-r" d="M381.1 374L380.7 375.8L379.5 377.5L377.5 379L318.7 413L316.1 414.1L313.2 414.8L310 415.1L310 415.1L310 401.1L310 401.1L313.2 400.8L316.1 400.1L318.7 399L377.5 365L379.5 363.5L380.7 361.8L381.1 360z"/><path class="t-t" d="M377.5 355L379.5 356.5L380.7 358.2L381.1 360L380.7 361.8L379.5 363.5L377.5 365L318.7 399L316.1 400.1L313.2 400.8L310 401.1L306.8 400.8L303.9 400.1L301.3 399L242.5 365L240.5 363.5L239.3 361.8L238.9 360L239.3 358.2L240.5 356.5L242.5 355L301.3 321L303.9 319.9L306.8 319.2L310 318.9L313.2 319.2L316.1 319.9L318.7 321z"/><g transform="matrix(.866 .5 -.866 .5 310 360)"><svg x="-40" y="-40" width="80" height="80" viewBox="0 0 40 40"><rect width="40" height="40" rx="8.8" fill="#E7F4E8"/><path d="M20 32V18" stroke="#2F8F46" stroke-width="3" stroke-linecap="round"/><path d="M20 21C12 22 7 17 6.500 10 14.500 9.500 19.500 13.500 20 21z" fill="#57B84F"/><path d="M20 18c.3-6.500 5-11 13-11 .3 7.500-5 12-13 11z" fill="#2F8F46"/><path d="M10 32h20" stroke="#7A5238" stroke-width="4" stroke-linecap="round"/></svg></g></g></a>
         </svg>
-        <p style="margin-top:6px;text-align:center;font-family:var(--display);font-size:.95rem;color:var(--muted)" data-i18n="hero.cap">Alles wat we maken landt op hetzelfde stevige fundament.</p>
+        <p class="readout"><strong id="roName">Harborlight</strong><span id="roWhat" data-i18n="hero.l2">Meldingen uit Zabbix</span></p>
       </div>
     </div>
-
-    <svg class="waterline" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 64 V30 q25 -22 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V64 Z" fill="#1B242B"/>
-    </svg>
   </section>
 
-  <!-- WAT WE MAKEN: VOOR THUIS EN VOOR IT-BEHEER -->
-  <section class="layer s-diensten" id="werk" style="margin-top:-2px;padding-top:clamp(32px,5vw,56px)">
+  <!-- WAT WE MAKEN -->
+  <section class="layer s1" id="werk">
     <div class="wrap">
       <div class="head">
         <h2 data-i18n="tools.h2">Wat we maken</h2>
         <p class="lead" data-i18n="tools.lead">Tools voor IT-beheer en apps voor thuis. Ze beginnen allemaal bij iets waar mensen nu te veel gedoe mee hebben.</p>
       </div>
 
-      <h3 class="group" id="it" data-i18n="grp.tools">Voor IT-beheer</h3>
-      <p class="group-lead" data-i18n="grp.toolsp">Desktop-apps voor wie servers en netwerken beheert.</p>
-      <div class="work pair">
-        <article class="card">
-          <div class="card-top">
-            <span class="status" data-i18n="status">Beschikbaar</span>
-            <a class="btn" href="https://apps.microsoft.com/detail/9N11666V11QB?hl=nl-NL&amp;gl=NL" data-i18n="hl.dl">Downloaden</a>
-          </div>
-          <div class="prod-head">
-            <svg class="app-icon" viewBox="-3.8 -2.9 47.6 47.6" aria-hidden="true">
-              <rect x="-3.8" y="-2.9" width="47.6" height="47.6" rx="10.5" fill="#0B3C49"/>
-              <polygon points="16,14 24,14 27,34 13,34" fill="#2FA4B5"/>
-              <rect x="15" y="20" width="10" height="3" fill="#0B3C49"/>
-              <rect x="14" y="27" width="12" height="3" fill="#0B3C49"/>
-              <rect x="16" y="8" width="8" height="6" rx="1" fill="#F2A31B"/>
-              <polygon points="15,8 20,2 25,8" fill="#2FA4B5"/>
-              <path d="M5,37 q3.5,-3 7,0 t7,0 t7,0 t7,0" fill="none" stroke="#2FA4B5" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <h3>Harborlight</h3>
-          </div>
-          <p class="sub" data-i18n="hl.sub">Notifier for Zabbix</p>
-          <p data-i18n="hl.p">Een desktop-app die je Zabbix-meldingen in één rustig overzicht bij elkaar brengt, met tabs per hostgroep, filters op severity, een pop-up bij nieuwe problemen en een snooze-knop. Hij laat ook zien welke problemen eraan zitten te komen.</p>
-          <ul class="chips" style="justify-self:start">
-            <li data-i18n="hl.plat">Nu voor Windows, later ook Mac en Linux.</li>
-            <li data-i18n="hl.free">Gratis tot 25 hosts</li>
-            <li data-i18n="bv.c3">Nederlands, Engels, Duits en Frans</li>
-          </ul>
-          <ol class="track">
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="hlx.t2h">Eerste versie voor Windows</strong><span data-i18n="hlx.t2p">Meldingenpaneel, pop-ups, snooze, instellingen en vier talen.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="hlx.t6h">Eerste release</strong><span data-i18n="hlx.t6p">In de Microsoft Store, met automatische updates.</span></li>
-            <li><span class="tag" data-i18n="hlx.t3tag">Daarna</span><strong data-i18n="hlx.t3h">Mac en Linux</strong><span data-i18n="hlx.t3p">Na de Windows-versie.</span></li>
-          </ol>
-          <a class="more" href="harborlight.html" data-i18n="hl.more">Meer over Harborlight →</a>
-          <div class="viz thumb" aria-hidden="true">
-            <img src="../img/harborlight/panel-dark.png" alt="" loading="lazy" style="object-position:0 50%">
+      <div class="group" id="it">
+        <h3 data-i18n="grp.tools">Voor IT-beheer</h3>
+        <p data-i18n="grp.toolsp">Desktop-apps voor wie servers en netwerken beheert.</p>
+      </div>
+      <div class="pair">
+        <article class="pcard" id="harborlight">
+          <a class="view" href="harborlight.html" tabindex="-1" aria-hidden="true"><img src="../img/harborlight/panel-dark.png" width="1104" height="872" alt="" loading="lazy"></a>
+          <div class="txt">
+            <div class="top">
+              <svg viewBox="-3.8 -2.9 47.6 47.6" aria-hidden="true"><rect x="-3.8" y="-2.9" width="47.6" height="47.6" rx="10.5" fill="#0B3C49"/><path d="M16 14h8l3 20H13z" fill="#2FA4B5"/><path d="M15 20h10v3H15zM14 27h12v3H14z" fill="#0B3C49"/><rect x="16" y="8" width="8" height="6" rx="1" fill="#F2A31B"/><path d="M15 8l5-6 5 6z" fill="#2FA4B5"/><path d="M5 37q3.5-3 7 0t7 0 7 0 7 0" fill="none" stroke="#2FA4B5" stroke-width="2" stroke-linecap="round"/></svg>
+              <div><h3>Harborlight</h3><p class="sub" data-i18n="hl.sub">Notifier for Zabbix</p></div>
+              <span class="status" data-i18n="status">Beschikbaar</span>
+            </div>
+            <p data-i18n="hl.p">Een desktop-app die je Zabbix-meldingen in één rustig overzicht bij elkaar brengt, met tabs per hostgroep, filters op severity, een pop-up bij nieuwe problemen en een snooze-knop. Hij laat ook zien welke problemen eraan zitten te komen.</p>
+            <ul class="chips">
+              <li data-i18n="hl.free">Gratis tot 25 hosts</li>
+              <li data-i18n="hl.plat">Nu voor Windows, later ook Mac en Linux</li>
+              <li data-i18n="bv.c3">Nederlands, Engels, Duits en Frans</li>
+            </ul>
+            <div class="go">
+              <a class="btn" href="harborlight.html" data-i18n="hl.more">Meer over Harborlight</a>
+              <a class="more" href="https://apps.microsoft.com/detail/9N11666V11QB?hl=nl-NL&amp;gl=NL" data-i18n="hl.dl">Download in de Microsoft Store</a>
+            </div>
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="status" data-i18n="bv.status">Beschikbaar</span>
-            <a class="btn" href="https://apps.microsoft.com/detail/9MTFKFBT6FST?hl=nl-NL&amp;gl=NL" data-i18n="bv.dl">Downloaden</a>
-          </div>
-          <div class="prod-head">
-            <svg class="app-icon" viewBox="-3.26 -3.26 46.52 46.52" aria-hidden="true">
-              <rect x="-3.26" y="-3.26" width="46.52" height="46.52" rx="10.2" fill="#0B3C49"/>
-              <path d="M3,5 L37,5 L35.31,14 L4.69,14 Z" fill="#2FA4B5"/>
-              <path d="M4.69,14 L35.31,14 L34,21 L6,21 Z" fill="#13808E"/>
-              <circle cx="31.2" cy="10.2" r="2.2" fill="#F2A31B"/>
-              <path d="M9,17.6 q2,-1.4 4,0 t4,0 t4,0 t4,0 t4,0" fill="none" stroke="#8FDCE5" stroke-width="1" stroke-linecap="round"/>
-              <path d="M3,5 L37,5 L34,21 L6,21 Z M14.33,5 L15.33,21 M25.67,5 L24.67,21" fill="none" stroke="#C9E0E4" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M20,21.5 V39.5 M11,30.5 H29 M13.64,24.14 L26.36,36.86 M26.36,24.14 L13.64,36.86" fill="none" stroke="#F2A31B" stroke-width="1.7" stroke-linecap="round"/>
-              <circle cx="20" cy="30.5" r="6.5" fill="none" stroke="#F2A31B" stroke-width="2.2"/>
-              <circle cx="20" cy="30.5" r="2" fill="#F2A31B"/>
-            </svg>
-            <h3>Bridgeview</h3>
-          </div>
-          <p class="sub" data-i18n="bv.sub">Verbindingsmanager voor Windows</p>
-          <p data-i18n="bv.p">Al je servers in één venster. Open RDP- en SSH-sessies als tabbladen, sleep een tab naar een eigen venster en haal een verbroken sessie met één klik terug. Je team deelt één lijst met verbindingen, en iedereen logt in met zijn eigen beheeraccount: met een wachtwoord uit 1Password, of helemaal zonder wachtwoord.</p>
-          <ul class="chips" style="justify-self:start">
-            <li data-i18n="bv.c1">RDP en SSH in tabbladen</li>
-            <li data-i18n="bv.c4">Eén lijst voor je team</li>
-            <li data-i18n="bv.c3">Nederlands, Engels, Duits en Frans</li>
-          </ul>
-          <ol class="track">
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="bv.t1h">Prototype voor teams</strong><span data-i18n="bv.t1p">Tabs, opgeslagen verbindingen, een gedeelde lijst en veilig aanmelden.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="bv.t2h">Eerste release</strong><span data-i18n="bv.t2p">In de Microsoft Store, met automatische updates.</span></li>
-            <li class="now"><span class="tag" data-i18n="hlx.t2tag">Nu</span><strong data-i18n="bv.t3h">Licenties voor teams</strong><span data-i18n="bv.t3p">Voor een gedeelde database. Vraag er nu een aan; later via een webshop.</span></li>
-          </ol>
-          <a class="more" href="bridgeview.html" data-i18n="bv.more">Meer over Bridgeview →</a>
-          <div class="viz thumb" aria-hidden="true">
-            <img src="../img/bridgeview/session.png" alt="" loading="lazy" style="object-position:0 0">
+        <article class="pcard" id="bridgeview">
+          <a class="view" href="bridgeview.html" tabindex="-1" aria-hidden="true"><img src="../img/bridgeview/session.png" width="1584" height="992" alt="" loading="lazy"></a>
+          <div class="txt">
+            <div class="top">
+              <svg viewBox="-3.26 -3.26 46.52 46.52" aria-hidden="true"><rect x="-3.26" y="-3.26" width="46.52" height="46.52" rx="10.2" fill="#0B3C49"/><path d="M3 5h34l-1.69 9H4.69z" fill="#2FA4B5"/><path d="M4.69 14h30.62L34 21H6z" fill="#13808E"/><circle cx="31.2" cy="10.2" r="2.2" fill="#F2A31B"/><path d="M3 5h34l-3 16H6zM14.33 5l1 16M25.67 5l-1 16" fill="none" stroke="#C9E0E4" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 21.5v18M11 30.5h18M13.64 24.14l12.72 12.72M26.36 24.14L13.64 36.86" fill="none" stroke="#F2A31B" stroke-width="1.7" stroke-linecap="round"/><circle cx="20" cy="30.5" r="6.5" fill="none" stroke="#F2A31B" stroke-width="2.2"/><circle cx="20" cy="30.5" r="2" fill="#F2A31B"/></svg>
+              <div><h3>Bridgeview</h3><p class="sub" data-i18n="bv.sub">Verbindingsmanager voor Windows</p></div>
+              <span class="status" data-i18n="status">Beschikbaar</span>
+            </div>
+            <p data-i18n="bv.p">Al je servers in één venster. RDP- en SSH-sessies openen als tabbladen, en een verbroken sessie haal je met één klik terug. Je team deelt één lijst met verbindingen, en iedereen logt in met zijn eigen beheeraccount.</p>
+            <ul class="chips">
+              <li data-i18n="bv.free">Gratis voor eigen gebruik</li>
+              <li data-i18n="bv.c4">Eén lijst voor je team</li>
+              <li data-i18n="bv.c3">Nederlands, Engels, Duits en Frans</li>
+            </ul>
+            <div class="go">
+              <a class="btn" href="bridgeview.html" data-i18n="bv.more">Meer over Bridgeview</a>
+              <a class="more" href="https://apps.microsoft.com/detail/9MTFKFBT6FST?hl=nl-NL&amp;gl=NL" data-i18n="hl.dl">Download in de Microsoft Store</a>
+            </div>
           </div>
         </article>
       </div>
 
-      <h3 class="group second" id="thuis" data-i18n="grp.apps">Voor thuis</h3>
-      <p class="group-lead" data-i18n="grp.appsp">Werkt in je browser, ook op je telefoon.</p>
-      <div class="work pair">
-        <article class="card big">
-          <span class="status live" data-i18n="wlho.status">Live sinds november 2026</span>
-          <h3>HuisLast</h3>
-          <p data-i18n="wlho.p">Een onafhankelijke duurzaamheidscheck voor huiseigenaren en huizenkopers. Kies je energielabel, vul een paar gegevens in en zie wat een warmtepomp, isolatie, zonnepanelen of een thuisbatterij jou echt oplevert na het einde van de saldering op 1 januari 2027. Eerlijk, ook als het antwoord is: niet de moeite waard.</p>
-          <ul class="chips" style="justify-self:start">
-            <li data-i18n="wlho.c1">Warmtepomp, hybride of airco</li>
-            <li data-i18n="wlho.c2">Isolatie</li>
-            <li data-i18n="wlho.c3">Zonnepanelen en thuisbatterij</li>
-            <li data-i18n="wlho.c4">Gasloos wonen</li>
-          </ul>
-          <ol class="track">
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="wlho.t1h">Rekenmodel</strong><span data-i18n="wlho.t1p">Gebouwd op openbare gegevens van CBS, PBL, RVO en Milieu Centraal.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="wlho.t2h">App en betaald rapport</strong><span data-i18n="wlho.t2p">Inclusief betalen met iDEAL.</span></li>
-            <li class="now"><span class="tag" data-i18n="wlho.t4tag">Live</span><strong data-i18n="wlho.t4h">HuisLast is live</strong><span data-i18n="wlho.t4p">Doe de gratis check op huislast.nl.</span></li>
-          </ol>
-          <a class="btn" href="https://huislast.nl/" style="align-self:flex-start" data-i18n="wlho.cta">Doe de gratis check</a>
-          <a class="more" href="#huislast" data-i18n="wlho.more">Meer over HuisLast →</a>
-          <div class="viz thumb" aria-hidden="true">
-            <img src="../img/huislast/home.png" alt="" loading="lazy" style="object-position:100% 40%">
+      <div class="group second" id="thuis">
+        <h3 data-i18n="grp.apps">Voor thuis</h3>
+        <p data-i18n="grp.appsp">Werkt in je browser, ook op je telefoon.</p>
+      </div>
+      <div class="pair">
+        <article class="pcard">
+          <a class="view" href="#huislast" tabindex="-1" aria-hidden="true"><img src="../img/huislast/home.png" width="1280" height="820" alt="" loading="lazy" style="object-position:0 30%"></a>
+          <div class="txt">
+            <div class="top">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8.8" fill="#143D2C"/><path d="M7 20L20 8.5 33 20" fill="none" stroke="#5FC49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 20.5V32h18V20.5" fill="none" stroke="#5FC49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 16.5l-5 7h3.6l-1.4 5.5 5.3-7.5h-3.7z" fill="#F2C21B"/></svg>
+              <div><h3>HuisLast</h3><p class="sub" data-i18n="hero.hu">Duurzaamheidscheck</p></div>
+              <span class="status" data-i18n="wlho.status">Live</span>
+            </div>
+            <p data-i18n="wlho.p">Een onafhankelijke duurzaamheidscheck voor huiseigenaren en huizenkopers. Zie wat isolatie, een warmtepomp, zonnepanelen of een thuisbatterij jou echt oplevert. Eerlijk, ook als het antwoord is: niet de moeite waard.</p>
+            <ul class="chips">
+              <li data-i18n="wlho.c1">Warmtepomp, hybride of airco</li>
+              <li data-i18n="wlho.c2">Isolatie</li>
+              <li data-i18n="wlho.c3">Zonnepanelen en thuisbatterij</li>
+              <li data-i18n="wlho.c4">Gasloos wonen</li>
+            </ul>
+            <div class="go">
+              <a class="btn" href="https://huislast.nl/" data-i18n="wlho.cta">Doe de gratis check</a>
+              <a class="more" href="#huislast" data-i18n="wlho.more">Meer over HuisLast</a>
+            </div>
           </div>
         </article>
 
-        <article class="card sowly">
-          <div class="txt">
-            <span class="status live" data-i18n="sw.status">Live op 25 oktober 2026</span>
-            <h3>Sowly</h3>
-            <p class="sub" data-i18n="sw.sub">Moestuinplanner</p>
-            <p data-i18n="sw.p">Zie per maand wat je in je moestuin zaait, verpot, uitplant en oogst. Houd je eigen tuin bij met een tijdlijn per gewas en tuinier samen door iemand uit te nodigen met een link. Bij elk gewas zie je hoeveel licht, water en voeding het nodig heeft, en met welke buren het wel en niet goed gaat. De teeltgegevens komen uit Nederlandse en Belgische bronnen; wat nog niet bevestigd is, staat er duidelijk bij. En de planten zijn tekenfilmfiguurtjes die bewegen.</p>
-            <ul class="chips" style="justify-self:start">
-              <li data-i18n="sw.c1">Maandkalender</li>
-              <li data-i18n="sw.c2">Tijdlijn per gewas</li>
-              <li data-i18n="sw.c3">Samen tuinieren</li>
-              <li data-i18n="sw.c4">Voor Nederland en België</li>
-            </ul>
-            <a class="btn" href="https://www.sowly.eu" style="align-self:flex-start" data-i18n="sw.cta">Plan je moestuin in Sowly</a>
-          </div>
-          <figure class="garden" style="margin:0">
+        <article class="pcard" id="sowly">
+          <figure class="view garden">
             <div class="kiempje" id="kiempje" role="img" data-i18n-aria="sw.alt" aria-label="Kiempje, de mascotte van Sowly">
               <svg viewBox="0 0 120 124" aria-hidden="true"><ellipse class="mshadow" cx="60" cy="114" rx="30" ry="6" style="fill:#000;stroke:none;opacity:.28"/><g class="mbody mz"><path class="marmL" d="M38 84 C26 86 20 78 22 70 C30 70 36 74 40 80Z" style="fill:var(--k-leaf)"/><path class="marmR" d="M82 84 C94 86 100 78 98 70 C90 70 84 74 80 80Z" style="fill:var(--k-leaf)"/><path d="M26 112 C22 92 34 60 60 60 C86 60 98 92 94 112 C80 118 40 118 26 112Z" style="fill:var(--k-leaf3)"/><path d="M30 106 C40 112 80 112 90 106" style="fill:none;stroke:var(--k-soil);stroke-width:7"/><path d="M24 114 C34 106 86 106 96 114 C86 120 34 120 24 114Z" style="fill:var(--k-soil)"/><g class="mhead"><path d="M60 62 C60 52 59 46 60 38" style="fill:none;stroke-width:4"/><path class="mleafL" d="M60 42 C46 44 32 36 30 22 C46 20 58 28 60 42Z" style="fill:var(--k-leaf)"/><path class="mleafR" d="M60 42 C74 40 90 32 92 18 C76 16 62 26 60 42Z" style="fill:var(--k-leaf2)"/><path class="vein" d="M58 40 C50 34 42 28 36 24"/><path class="vein" d="M62 40 C70 32 80 26 88 20"/></g><circle cx="48" cy="80" r="9" style="fill:#fff"/><circle cx="72" cy="80" r="9" style="fill:#fff"/><g class="mpupil"><circle cx="50" cy="81" r="4.6" style="fill:var(--k-line);stroke:none"/><circle cx="51.6" cy="79.2" r="1.5" style="fill:#fff;stroke:none"/><g class="mwink"><circle cx="74" cy="81" r="4.6" style="fill:var(--k-line);stroke:none"/><circle cx="75.6" cy="79.2" r="1.5" style="fill:#fff;stroke:none"/></g></g><ellipse cx="38" cy="93" rx="5" ry="3.2" style="fill:#F4958C;stroke:none;opacity:.8"/><ellipse cx="82" cy="93" rx="5" ry="3.2" style="fill:#F4958C;stroke:none;opacity:.8"/><path d="M52 93 Q60 102 68 93Z" style="fill:#B3392F;stroke-width:2.2"/></g><path class="mheart" d="M92 42 C86 36 80 42 92 52 C104 42 98 36 92 42Z" style="fill:var(--k-radish);stroke-width:2"/></svg>
             </div>
             <figcaption data-i18n="sw.cap">Dit is Kiempje. Tik er maar eens op.</figcaption>
           </figure>
+          <div class="txt">
+            <div class="top">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8.8" fill="#E7F4E8"/><path d="M20 32V18" stroke="#2F8F46" stroke-width="3" stroke-linecap="round"/><path d="M20 21C12 22 7 17 6.500 10 14.500 9.500 19.500 13.500 20 21z" fill="#57B84F"/><path d="M20 18c.3-6.500 5-11 13-11 .3 7.500-5 12-13 11z" fill="#2F8F46"/><path d="M10 32h20" stroke="#7A5238" stroke-width="4" stroke-linecap="round"/></svg>
+              <div><h3>Sowly</h3><p class="sub" data-i18n="sw.sub">Moestuinplanner</p></div>
+              <span class="status" data-i18n="sw.status">Live</span>
+            </div>
+            <p data-i18n="sw.p">Zie per maand wat je zaait, verpot, uitplant en oogst, met een tijdlijn per gewas. Nodig iemand uit met een link en tuinier samen. De teeltgegevens komen uit Nederlandse en Belgische bronnen; wat nog niet bevestigd is, staat er duidelijk bij.</p>
+            <ul class="chips">
+              <li data-i18n="sw.c1">Maandkalender</li>
+              <li data-i18n="sw.c2">Tijdlijn per gewas</li>
+              <li data-i18n="sw.c3">Samen tuinieren</li>
+              <li data-i18n="sw.c4">Voor Nederland en België</li>
+            </ul>
+            <div class="go">
+              <a class="btn" href="https://www.sowly.eu" data-i18n="sw.cta">Plan je moestuin in Sowly</a>
+            </div>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
+  <!-- HUISLAST: heeft geen eigen productpagina, dus hier uitgelicht -->
+  <section class="layer s3" id="huislast">
+    <div class="wrap">
+      <div class="feature">
+        <div>
+          <h2 data-i18n="hux.h2">HuisLast: wat loont er nog in jouw huis?</h2>
+          <p class="lead" data-i18n="hux.lead">Op 1 januari 2027 stopt de salderingsregeling. HuisLast rekent voor jouw eigen huis uit wat dat je kost, en welke maatregelen nog lonen. Je kiest je energielabel, vult een paar gegevens in en ziet per maatregel de investering na subsidie, de besparing per jaar en de terugverdientijd.</p>
+          <div class="go">
+            <a class="btn" href="https://huislast.nl/" data-i18n="wlho.cta">Doe de gratis check</a>
+            <a class="btn ghost" href="https://huislast.nl/hoe-we-rekenen/" data-i18n="hux.how">Zo rekenen we</a>
+          </div>
+        </div>
+        <a class="shot" href="https://huislast.nl/">
+          <img src="../img/huislast/home.png" width="1280" height="820" loading="lazy" alt="De homepage van HuisLast met een snelle rekenhulp: bij 10 zonnepanelen en 3.000 kWh per jaar betaal je vanaf 2027 €498 per jaar meer aan stroom." data-i18n-alt="hux.alt">
+        </a>
+      </div>
+
+      <ul class="principles gap">
+        <li>
+          <h3 data-i18n="hux.c1h">Onafhankelijk</h3>
+          <p data-i18n="hux.c1p">HuisLast verkoopt geen installaties of energiecontracten, toont geen advertenties en geeft je gegevens niet door aan installateurs of offertesites. Het verdient alleen aan het persoonlijke rapport.</p>
+        </li>
+        <li>
+          <h3 data-i18n="hux.c2h">Gerekend in je browser</h3>
+          <p data-i18n="hux.c2p">De berekening draait in je eigen browser; wat je invult, komt niet bij ons. Alleen als je het rapport koopt, ontvangen we je keuzes en je e-mailadres. De site gebruikt geen cookies.</p>
+        </li>
+        <li>
+          <h3 data-i18n="hux.c3h">Alle bronnen op tafel</h3>
+          <p data-i18n="hux.c3p">Prijzen, subsidies, rendementen en levensduur komen uit openbare bronnen, en de site laat precies zien welke. Het gasverbruik volgt het gemeten verbruik, dus isolatie levert minder op dan in veel folders.</p>
+        </li>
+      </ul>
+
+      <div class="editions gap">
+        <article>
+          <h3 data-i18n="hux.e1h">Gratis check</h3>
+          <p class="sub" data-i18n="hux.e1sub">Zonder account</p>
+          <ul>
+            <li data-i18n="hux.e1a">Je energiekosten nu en vanaf 2027</li>
+            <li data-i18n="hux.e1b">Per maatregel: investering na subsidie, besparing per jaar en terugverdientijd</li>
+            <li data-i18n="hux.e1c">Een terugverdiengrafiek over 15 jaar, en CO₂</li>
+            <li data-i18n="hux.e1d">Een duidelijk oordeel per maatregel, ook als het niet loont</li>
+          </ul>
+        </article>
+        <article class="pro">
+          <h3 data-i18n="hux.e2h">Persoonlijk rapport</h3>
+          <p class="sub" data-i18n="hux.e2sub">€8,99, eenmalig</p>
+          <ul>
+            <li data-i18n="hux.e2a">Alles uit de gratis check</li>
+            <li data-i18n="hux.e2b">Al je gekozen maatregelen samen doorgerekend, in een stappenplan</li>
+            <li data-i18n="hux.e2c">Subsidies met bedragen, en een scenario voor een stijgende of dalende gasprijs</li>
+            <li data-i18n="hux.e2d">Als pdf in je mailbox, betaald met iDEAL, geen abonnement</li>
+          </ul>
+        </article>
+      </div>
+      <p class="disclaimer" data-i18n="hux.disc">HuisLast is een onafhankelijk product van BedrockDock en is niet verbonden aan CBS, Milieu Centraal, PBL of RVO.</p>
+    </div>
+  </section>
+
   <!-- AANPAK -->
-  <section class="layer s-werkwijze" id="aanpak">
+  <section class="layer s2" id="aanpak">
     <div class="wrap">
       <div class="head">
         <h2 data-i18n="ap.h2">Zo bouwen we een app of tool</h2>
         <p class="lead" data-i18n="ap.lead">We maken tools waarvan we vinden dat ze iets toevoegen, en bouwen ze zoals we ze zelf willen gebruiken.</p>
       </div>
-      <ul class="principles three">
+      <ul class="principles">
         <li>
           <h3 data-i18n="ap.1h">Een eigen probleem</h3>
           <p data-i18n="ap.1p">Elke tool begint bij iets waar we zelf tegenaan lopen.</p>
@@ -632,266 +444,13 @@ footer .brand span { color: #FF8A4D; }
     </div>
   </section>
 
-  <!-- HARBORLIGHT -->
-  <section class="layer s-werk" id="harborlight">
-    <div class="wrap">
-      <div class="head">
-        <h2 data-i18n="hlx.h2">Harborlight: de eerste release is uit</h2>
-        <p class="lead" data-i18n="hlx.lead">Harborlight is een desktop-app die je Zabbix-meldingen overzichtelijk bij elkaar brengt. Je krijgt een eigen meldingenpaneel met tabs per hostgroep, filters op severity, per-host uitzonderingen, een pop-up bij elk nieuw probleem en een snooze-knop voor als je even geen meldingen wilt. Harborlight kijkt ook vooruit: je ziet welke problemen de komende week waarschijnlijk optreden. Geen ruis van losse Windows-notificaties, maar één rustig overzicht van wat er écht speelt.</p>
-      </div>
-
-      <div class="hl-now">
-        <figure class="shot">
-          <img src="../img/harborlight/panel-dark.png" width="1104" height="872" loading="lazy" alt="Het Harborlight-paneel: zeven open problemen met een gekleurd label per severity, en tabs voor de hostgroepen Network, Office en Production." data-i18n-alt="hlx.alt">
-        </figure>
-
-        <div>
-          <h3 class="sh" data-i18n="hlx.nowh">Waar we nu staan</h3>
-          <p data-i18n="hlx.nowp">Harborlight is uit, in de Microsoft Store met automatische updates. Hij is er in het Nederlands, Engels, Duits en Frans, en is getest tegen Zabbix 7.0 en 8.0.</p>
-          <ol class="track">
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="hlx.t1h">Ontwerp</strong><span data-i18n="hlx.t1p">Uiterlijk, functies en omgang met je gegevens.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="hlx.t2h">Eerste versie voor Windows</strong><span data-i18n="hlx.t2p">Meldingenpaneel, pop-ups, snooze, instellingen en vier talen.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="hlx.t5h">Aankomende problemen en licenties</strong><span data-i18n="hlx.t5p">Een blik op de komende 7 dagen, en gratis tot 25 hosts.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="hlx.t7h">Claude en Zabbix 8.0</strong><span data-i18n="hlx.t7p">Ask, Explain with AI en Claude Desktop, getest tegen Zabbix 8.0.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="hlx.t6h">Eerste release</strong><span data-i18n="hlx.t6p">In de Microsoft Store, met automatische updates.</span></li>
-            <li><span class="tag" data-i18n="hlx.t3tag">Daarna</span><strong data-i18n="hlx.t3h">Mac en Linux</strong><span data-i18n="hlx.t3p">Na de Windows-versie.</span></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="hl-block">
-        <h3 data-i18n="hlx.careh">Waar we op letten</h3>
-        <ul class="principles three">
-          <li>
-            <h3 data-i18n="hlx.c1h">Standaard alleen lezen</h3>
-            <p data-i18n="hlx.c1p">Harborlight leest uit Zabbix en wijzigt daar niets. Een probleem bevestigen vanuit de app kan pas als je dat zelf aanzet. Je instellingen en uitzonderingen staan lokaal op je eigen computer.</p>
-          </li>
-          <li>
-            <h3 data-i18n="hlx.c2h">Werkt in afgesloten netwerken</h3>
-            <p data-i18n="hlx.c2p">De licentiesleutel wordt offline op je eigen computer gecontroleerd. Harborlight hoeft ons niet te bereiken om te blijven werken.</p>
-          </li>
-          <li>
-            <h3 data-i18n="hlx.c3h">Jouw AI, jouw data</h3>
-            <p data-i18n="hlx.c3p">In de Pro-versie vraag je Claude naar je monitoring: in Claude Desktop op je eigen abonnement, of in Harborlight met je eigen API-sleutel. Wij leveren geen AI-dienst en ontvangen niets, en Claude kan alleen lezen.</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="hl-block">
-        <h3 data-i18n="hlx.nexth">Gratis en Pro</h3>
-        <div class="editions">
-          <article class="card">
-            <h3 data-i18n="hlx.e1h">Gratis</h3>
-            <p class="sub" data-i18n="hlx.e1sub">Tot 25 hosts</p>
-            <ul>
-              <li data-i18n="hlx.e1a">Meldingenpaneel met tabs per hostgroep</li>
-              <li data-i18n="hlx.e1b">Filters op severity en per-host uitzonderingen</li>
-              <li data-i18n="hlx.e1c">Pop-up bij nieuwe problemen en een snooze-knop</li>
-              <li data-i18n="hlx.e1d">Problemen bevestigen in Zabbix, als je dat aanzet</li>
-            </ul>
-          </article>
-          <article class="card pro">
-            <h3>Pro</h3>
-            <p class="sub" data-i18n="hlx.e2sub">Met licentie</p>
-            <ul>
-              <li data-i18n="hlx.e2a">Alles uit Gratis, zonder de grens van 25 hosts</li>
-              <li data-i18n="hlx.e2c">Upcoming: problemen die de komende 7 dagen verwacht worden</li>
-              <li data-i18n="hlx.e2b">Claude vragen en "Explain with AI", met je eigen Claude-account of sleutel</li>
-              <li data-i18n="hlx.e2d">Later: inloggen via Entra ID</li>
-              <li data-i18n="hlx.e2e">30 dagen gratis uit te proberen</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-
-      <div class="hl-block">
-        <div class="hl-cta">
-          <p data-i18n="hlx.cta">Een vraag, of een licentie voor meer dan 25 hosts? Stuur ons een bericht.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:14px">
-            <a class="btn ghost" href="harborlight.html" data-i18n="hlx.page">Het hele verhaal, met screenshots</a>
-            <a class="btn ghost" href="#contact" data-topic="Harborlight" data-i18n="hlx.notify">Neem contact op</a>
-            <a class="btn" href="https://apps.microsoft.com/detail/9N11666V11QB?hl=nl-NL&amp;gl=NL" data-i18n="hlx.dl">Download in de Microsoft Store</a>
-          </div>
-        </div>
-        <p class="disclaimer" data-i18n="hlx.disc">Harborlight is een onafhankelijk product van BedrockDock en is niet verbonden aan Zabbix LLC.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- BRIDGEVIEW -->
-  <section class="layer s-bv" id="bridgeview">
-    <div class="wrap">
-      <div class="head">
-        <h2 data-i18n="bvx.h2">Bridgeview: de eerste release is uit</h2>
-        <p class="lead" data-i18n="bvx.lead">Bridgeview is een verbindingsmanager voor Windows die al je servers in één venster samenbrengt. RDP- en SSH-sessies openen als tabbladen, je wisselt ertussen zonder dat de verbinding wegvalt, en je sleept een tab naar een eigen venster, bijvoorbeeld op een tweede scherm. Je opgeslagen verbindingen staan in mappen met een filter, dus de juiste server is altijd een paar toetsaanslagen weg. Met een gedeelde lijst werkt je hele team vanuit dezelfde verbindingen, en een blauw bolletje laat zien wanneer een collega al in een sessie zit.</p>
-      </div>
-
-      <div class="hl-now">
-        <figure class="shot">
-          <img src="../img/bridgeview/session.png" width="1584" height="992" loading="lazy" alt="Bridgeview met opgeslagen verbindingen in mappen links en rechts een open SSH-sessie met htop." data-i18n-alt="bvx.alt">
-        </figure>
-
-        <div>
-          <h3 class="sh" data-i18n="hlx.nowh">Waar we nu staan</h3>
-          <p data-i18n="bvx.nowp">Bridgeview is uit, met een Windows-installer en automatische updates. Naast RDP- en SSH-tabs, opgeslagen verbindingen, een gedeelde lijst en veilig aanmelden heeft hij scherpe RDP-sessies op schermen met hoge DPI, passkeys voor SSH en je tabbladen van de vorige keer.</p>
-          <ol class="track">
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="bvx.t1h">RDP en SSH in tabbladen</strong><span data-i18n="bvx.t1p">Opnieuw verbinden met één klik, instellingen, systeemvak en vier talen, in de stijl van Harborlight.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="bvx.t2h">Tabs in een eigen venster</strong><span data-i18n="bvx.t2p">Sleep een tab los en zet hem weer terug. De verbinding blijft open.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="bvx.t3h">Opgeslagen verbindingen</strong><span data-i18n="bvx.t3p">Mappen, een filter, een wizard voor nieuwe servers en een standaardaccount per map.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="bvx.t4h">Samenwerken en veilig aanmelden</strong><span data-i18n="bvx.t4p">Een gedeelde lijst met een blauw bolletje voor collega’s, en aanmelden via 1Password, een passkey of een smartcard.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="bv.t2h">Eerste release</strong><span data-i18n="bv.t2p">In de Microsoft Store, met automatische updates.</span></li>
-            <li class="now"><span class="tag" data-i18n="hlx.t2tag">Nu</span><strong data-i18n="bv.t3h">Licenties voor teams</strong><span data-i18n="bv.t3p">Voor een gedeelde database. Vraag er nu een aan; later via een webshop.</span></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="hl-block">
-        <h3 data-i18n="hlx.careh">Waar we op letten</h3>
-        <ul class="principles three">
-          <li>
-            <h3 data-i18n="bvx.c1h">Geen wachtwoorden in de lijst</h3>
-            <p data-i18n="bvx.c1p">De gedeelde lijst bevat servers, mappen en welk account je gebruikt, nooit wachtwoorden. Iedereen logt in met zijn eigen beheeraccount. Bridgeview houdt geen eigen kluis bij.</p>
-          </li>
-          <li>
-            <h3 data-i18n="bvx.c2h">Aanmelden zonder wachtwoord te typen</h3>
-            <p data-i18n="bvx.c2p">Bridgeview haalt je wachtwoord uit 1Password op het moment dat je verbindt, ontgrendeld met Windows Hello. Bij RDP kan het ook helemaal zonder wachtwoord, met een passkey via Microsoft Entra ID, een smartcard of Windows Hello for Business.</p>
-          </li>
-          <li>
-            <h3 data-i18n="bvx.c3h">Je account blijft veilig op de server</h3>
-            <p data-i18n="bvx.c3p">Met Remote Credential Guard of Restricted Admin mode kan je account op een gecompromitteerde server niet misbruikt worden. Is de gekozen bescherming niet beschikbaar, dan verbindt Bridgeview niet, in plaats van stilletjes zonder te verbinden.</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="hl-block">
-        <h3 data-i18n="bvx.nexth">Nu en straks</h3>
-        <div class="editions">
-          <article class="card">
-            <h3 data-i18n="bvx.e1h">In de huidige versie</h3>
-            <p class="sub" data-i18n="bvx.e1sub">Werkt nu al</p>
-            <ul>
-              <li data-i18n="bvx.e1a">RDP en SSH als tabbladen, of in een eigen venster</li>
-              <li data-i18n="bvx.e1b">Een verbroken of vergrendelde sessie terug met één klik of Ctrl+Shift+R, ook vanuit de sessie zelf</li>
-              <li data-i18n="bvx.e1c">Mappen met een filter, een wizard en een standaardaccount per map</li>
-              <li data-i18n="bvx.e1d">Een gedeelde lijst, met een blauw bolletje als een collega verbonden is</li>
-              <li data-i18n="bvx.e1e">Je eigen beheeraccount, via 1Password, een passkey of een smartcard</li>
-              <li data-i18n="bvx.e1f">Scherpe RDP-sessies op schermen met hoge DPI, en passkeys voor SSH</li>
-              <li data-i18n="bvx.e1g">Je tabbladen van de vorige keer terug, en SQL Server of PostgreSQL voor grotere teams</li>
-            </ul>
-          </article>
-          <article class="card pro">
-            <h3 data-i18n="bvx.e2h">Binnenkort</h3>
-            <p class="sub" data-i18n="bvx.e2sub">Volgende stappen</p>
-            <ul>
-              <li data-i18n="bvx.e2c">Een duidelijke melding als de server een sessie beëindigt</li>
-              <li data-i18n="bvx.e2f">Een licentie direct kopen in onze webshop</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-
-      <div class="hl-block">
-        <div class="hl-cta">
-          <p data-i18n="bvx.cta">Gratis voor eigen gebruik. Voor een gedeelde database met je team vraag je een licentie aan.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:14px">
-            <a class="btn ghost" href="bridgeview.html" data-i18n="bvx.page">Alles over Bridgeview</a>
-            <a class="btn ghost" href="bridgeview.html#license" data-i18n="bvx.license">Licentie aanvragen</a>
-            <a class="btn" href="https://apps.microsoft.com/detail/9MTFKFBT6FST?hl=nl-NL&amp;gl=NL" data-i18n="bvx.dl">Download in de Microsoft Store</a>
-          </div>
-        </div>
-        <p class="disclaimer" data-i18n="bvx.disc">Bridgeview is een onafhankelijk product van BedrockDock en is niet verbonden aan Microsoft of 1Password.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- HUISLAST -->
-  <section class="layer s-werk" id="huislast">
-    <div class="wrap">
-      <div class="head">
-        <h2 data-i18n="hux.h2">HuisLast: nu live</h2>
-        <p class="lead" data-i18n="hux.lead">Op 1 januari 2027 stopt de salderingsregeling. HuisLast rekent voor jouw eigen huis uit wat dat je kost, en wat isolatie, een warmtepomp, airco, zonnepanelen of een thuisbatterij je vanaf dan nog oplevert. Je kiest je energielabel, vult een paar gegevens in en ziet per maatregel de investering na subsidie, de besparing per jaar en de terugverdientijd. Eerlijk, ook als het antwoord is: doe het niet.</p>
-      </div>
-
-      <div class="hl-now">
-        <figure class="shot">
-          <img src="../img/huislast/home.png" width="1280" height="820" loading="lazy" alt="De homepage van HuisLast met een snelle rekenhulp: bij 10 zonnepanelen en 3.000 kWh per jaar betaal je vanaf 2027 €498 per jaar meer aan stroom." data-i18n-alt="hux.alt">
-        </figure>
-
-        <div>
-          <h3 class="sh" data-i18n="hlx.nowh">Waar we nu staan</h3>
-          <p data-i18n="hux.nowp">HuisLast staat live op huislast.nl. De check is gratis en zonder account. Wil je alles samen doorgerekend zien? Dan bestel je het persoonlijke rapport.</p>
-          <ol class="track">
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="wlho.t1h">Rekenmodel</strong><span data-i18n="wlho.t1p">Gebouwd op openbare gegevens van CBS, PBL, RVO en Milieu Centraal.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="wlho.t2h">App en betaald rapport</strong><span data-i18n="wlho.t2p">Inclusief betalen met iDEAL.</span></li>
-            <li class="done"><span class="tag" data-i18n="hlx.t1tag">Klaar</span><strong data-i18n="wlho.t3h">Hosting en mail</strong><span data-i18n="hux.t3p">Het rapport komt als pdf in je mailbox.</span></li>
-            <li class="now"><span class="tag" data-i18n="wlho.t4tag">Live</span><strong data-i18n="wlho.t4h">HuisLast is live</strong><span data-i18n="wlho.t4p">Doe de gratis check op huislast.nl.</span></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="hl-block">
-        <h3 data-i18n="hlx.careh">Waar we op letten</h3>
-        <ul class="principles three">
-          <li>
-            <h3 data-i18n="hux.c1h">Onafhankelijk</h3>
-            <p data-i18n="hux.c1p">HuisLast verkoopt geen installaties of energiecontracten, toont geen advertenties en geeft je gegevens niet door aan installateurs of offertesites. Het verdient alleen aan het persoonlijke rapport.</p>
-          </li>
-          <li>
-            <h3 data-i18n="hux.c2h">Gerekend in je browser</h3>
-            <p data-i18n="hux.c2p">De berekening draait in je eigen browser; wat je invult, komt niet bij ons. Alleen als je het rapport koopt, ontvangen we je keuzes en je e-mailadres. De site gebruikt geen cookies.</p>
-          </li>
-          <li>
-            <h3 data-i18n="hux.c3h">Alle bronnen op tafel</h3>
-            <p data-i18n="hux.c3p">Prijzen, subsidies, rendementen en levensduur komen uit openbare bronnen, en de site laat precies zien welke. Het gasverbruik volgt het gemeten verbruik, dus isolatie levert minder op dan in veel folders.</p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="hl-block">
-        <h3 data-i18n="hux.nexth">Gratis check en rapport</h3>
-        <div class="editions">
-          <article class="card">
-            <h3 data-i18n="hux.e1h">Gratis check</h3>
-            <p class="sub" data-i18n="hux.e1sub">Zonder account</p>
-            <ul>
-              <li data-i18n="hux.e1a">Je energiekosten nu en vanaf 2027</li>
-              <li data-i18n="hux.e1b">Per maatregel: investering na subsidie, besparing per jaar en terugverdientijd</li>
-              <li data-i18n="hux.e1c">Een terugverdiengrafiek over 15 jaar, en CO₂</li>
-              <li data-i18n="hux.e1d">Een duidelijk oordeel per maatregel, ook als het niet loont</li>
-            </ul>
-          </article>
-          <article class="card pro">
-            <h3 data-i18n="hux.e2h">Persoonlijk rapport</h3>
-            <p class="sub" data-i18n="hux.e2sub">€8,99, eenmalig</p>
-            <ul>
-              <li data-i18n="hux.e2a">Alles uit de gratis check</li>
-              <li data-i18n="hux.e2b">Al je gekozen maatregelen samen doorgerekend, in een stappenplan</li>
-              <li data-i18n="hux.e2c">Subsidies met bedragen, en een scenario voor een stijgende of dalende gasprijs</li>
-              <li data-i18n="hux.e2d">Als pdf in je mailbox, betaald met iDEAL, geen abonnement</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-
-      <div class="hl-block">
-        <div class="hl-cta">
-          <p data-i18n="hux.cta">Op 1 januari 2027 stopt de saldering. Zie wat dat betekent voor jouw huis.</p>
-          <div class="btns">
-            <a class="btn ghost" href="https://huislast.nl/hoe-we-rekenen/" data-i18n="hux.how">Zo rekenen we</a>
-            <a class="btn" href="https://huislast.nl/" data-i18n="wlho.cta">Doe de gratis check</a>
-          </div>
-        </div>
-        <p class="disclaimer" data-i18n="hux.disc">HuisLast is een onafhankelijk product van BedrockDock en is niet verbonden aan CBS, Milieu Centraal, PBL of RVO.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- CONTACT -->
-  <section class="layer s-contact" id="contact">
+  <section class="layer s4" id="contact">
     <div class="wrap contact">
       <div>
         <h2 data-i18n="ct.h2">Blijf op de hoogte.</h2>
         <p class="lead" data-i18n="ct.lead">Laat weten welke app of tool je interesseert, of welke vraag jij graag beantwoord zou zien. Dan hoor je het als er iets te proberen valt.</p>
+        <p class="direct"><span data-i18n="ct.direct">Liever zelf mailen?</span> <a href="mailto:info@bedrockdock.com">info@bedrockdock.com</a></p>
       </div>
 
       <form id="contactForm" novalidate>
@@ -918,19 +477,46 @@ footer .brand span { color: #FF8A4D; }
   </section>
 </main>
 
+<!-- FOOTER -->
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top" data-i18n-aria="aria.top" aria-label="BedrockDock, naar boven">
-      <svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true">
-        <rect x="0" y="80" width="120" height="36" rx="6" fill="#8896A0"/>
-        <rect x="12" y="42" width="96" height="34" rx="6" fill="#C2CCD2"/>
-        <rect x="28" y="4" width="64" height="34" rx="6" fill="#FF8A4D"/>
-      </svg>
-      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
-    </a>
-    <p>Built on solid ground. © 2026 BedrockDock</p>
+    <div class="foot">
+      <div class="foot-about">
+        <a class="brand" href="#top" aria-label="BedrockDock, naar boven"><svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><rect y="80" width="120" height="36" rx="6" fill="#6B7983"/><rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/><rect x="28" y="4" width="64" height="34" rx="6" fill="#F0620F"/></svg><span><b>Bedrock</b><i>Dock</i></span></a>
+        <p>Eigen apps en tools, op vaste grond gebouwd.</p>
+      </div>
+      <div>
+        <h2>Producten</h2>
+        <ul>
+          <li><a href="harborlight.html">Harborlight</a></li>
+          <li><a href="bridgeview.html">Bridgeview</a></li>
+          <li><a href="https://huislast.nl/">HuisLast</a></li>
+          <li><a href="https://www.sowly.eu">Sowly</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="support.html">Alle support</a></li>
+          <li><a href="bridgeview-help.html">Handleiding Bridgeview</a></li>
+          <li><a href="bridgeview-help.html#faq">Vragen en antwoorden</a></li>
+          <li><a href="bridgeview-1password.html">Handleiding 1Password</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>BedrockDock</h2>
+        <ul>
+          <li><a href="#aanpak">Aanpak</a></li>
+          <li><a href="#contact">Stuur een bericht</a></li>
+          <li><a href="bridgeview-privacy.html">Privacy Bridgeview</a></li>
+          <li><a href="harborlight-privacy.html">Privacy Harborlight</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-end">© 2026 BedrockDock</p>
   </div>
 </footer>
+<!-- /FOOTER -->
 
 <script>
 (function () {
@@ -938,107 +524,46 @@ footer .brand span { color: #FF8A4D; }
     nl: {
       'title': 'BedrockDock – eigen apps en tools, op vaste grond gebouwd',
       'desc': 'BedrockDock ontwikkelt eigen tools voor IT-beheer (Harborlight en Bridgeview) en apps voor thuis (HuisLast en Sowly).',
-      'aria.top': 'BedrockDock, naar boven', 'aria.menu': 'Hoofdmenu',
-      'hero.alt': 'Onze producten landen één voor één op een kade, met wat ze doen en voor wie ze zijn',
-      'nav.apps': 'Voor thuis', 'nav.tools': 'Voor IT', 'nav.approach': 'Aanpak', 'nav.support': 'Support', 'nav.cta': 'Blijf op de hoogte',
+      'hero.alt': 'Onze vier producten, naast elkaar op één stevig fundament',
       'hero.h1': 'Tools voor IT-beheerders. Apps voor thuis. Eenvoudig in gebruik, degelijk gebouwd.',
       'hero.lead': 'BedrockDock ontwikkelt zelf apps en tools: ze nemen een lastige keuze of een lastig moment uit handen en geven een uitkomst die klopt.',
       'hero.cta1': 'Bekijk wat we maken', 'hero.cta2': 'Zo bouwen we',
-      'hero.l1': 'Voor IT-beheer', 'hero.l2': 'Meldingen uit Zabbix',
-      'hero.home': 'Voor thuis', 'hero.bv': 'Verbindingsbeheer', 'hero.hu': 'Duurzaamheidscheck', 'hero.sw': 'Moestuinplanner',
-      'hero.cap': 'Alles wat we maken landt op hetzelfde stevige fundament.',
+      'hero.l2': 'Meldingen uit Zabbix',
+      'hero.bv': 'Verbindingsbeheer', 'hero.hu': 'Duurzaamheidscheck', 'hero.sw': 'Moestuinplanner',
       'tools.h2': 'Wat we maken',
       'grp.apps': 'Voor thuis', 'grp.appsp': 'Werkt in je browser, ook op je telefoon.',
       'grp.tools': 'Voor IT-beheer', 'grp.toolsp': 'Desktop-apps voor wie servers en netwerken beheert.',
       'tools.lead': 'Tools voor IT-beheer en apps voor thuis. Ze beginnen allemaal bij iets waar mensen nu te veel gedoe mee hebben.',
-      'status': 'Beschikbaar', 'hl.dl': 'Downloaden',
-      'wlho.status': 'Live sinds november 2026',
-      'wlho.p': 'Een onafhankelijke duurzaamheidscheck voor huiseigenaren en huizenkopers. Kies je energielabel, vul een paar gegevens in en zie wat een warmtepomp, isolatie, zonnepanelen of een thuisbatterij jou echt oplevert na het einde van de saldering op 1 januari 2027. Eerlijk, ook als het antwoord is: niet de moeite waard.',
-      'wlho.t1h': 'Rekenmodel', 'wlho.t1p': 'Gebouwd op openbare gegevens van CBS, PBL, RVO en Milieu Centraal.',
-      'wlho.t2h': 'App en betaald rapport', 'wlho.t2p': 'Inclusief betalen met iDEAL.',
-      'wlho.t3h': 'Hosting en mail',
-      'wlho.t4tag': 'Live', 'wlho.t4h': 'HuisLast is live', 'wlho.t4p': 'Doe de gratis check op huislast.nl.',
-      'wlho.cta': 'Doe de gratis check', 'wlho.more': 'Meer over HuisLast →',
-      'hux.h2': 'HuisLast: nu live',
-      'hux.lead': 'Op 1 januari 2027 stopt de salderingsregeling. HuisLast rekent voor jouw eigen huis uit wat dat je kost, en wat isolatie, een warmtepomp, airco, zonnepanelen of een thuisbatterij je vanaf dan nog oplevert. Je kiest je energielabel, vult een paar gegevens in en ziet per maatregel de investering na subsidie, de besparing per jaar en de terugverdientijd. Eerlijk, ook als het antwoord is: doe het niet.',
-      'hux.now': 'Energiekosten nu', 'hux.from': 'Vanaf 2027',
-      'hux.v1': '€1.818', 'hux.v2': '€2.440',
-      'hux.r1': 'Volledige warmtepomp', 'hux.r2': 'Gevelisolatie', 'hux.r3': 'Plug-in batterij', 'hux.r4': 'Vaste batterij',
-      'hux.pays': 'Loont', 'hux.no': 'Loont niet',
-      'hux.nowp': 'HuisLast staat live op huislast.nl. De check is gratis en zonder account. Wil je alles samen doorgerekend zien? Dan bestel je het persoonlijke rapport.',
-      'hux.t3p': 'Het rapport komt als pdf in je mailbox.',
+      'status': 'Beschikbaar', 'hl.dl': 'Download in de Microsoft Store',
+      'wlho.status': 'Live',
+      'wlho.p': 'Een onafhankelijke duurzaamheidscheck voor huiseigenaren en huizenkopers. Zie wat isolatie, een warmtepomp, zonnepanelen of een thuisbatterij jou echt oplevert. Eerlijk, ook als het antwoord is: niet de moeite waard.',
+      'wlho.cta': 'Doe de gratis check', 'wlho.more': 'Meer over HuisLast',
+      'hux.h2': 'HuisLast: wat loont er nog in jouw huis?',
+      'hux.lead': 'Op 1 januari 2027 stopt de salderingsregeling. HuisLast rekent voor jouw eigen huis uit wat dat je kost, en welke maatregelen nog lonen. Je kiest je energielabel, vult een paar gegevens in en ziet per maatregel de investering na subsidie, de besparing per jaar en de terugverdientijd.',
       'hux.c1h': 'Onafhankelijk', 'hux.c1p': 'HuisLast verkoopt geen installaties of energiecontracten, toont geen advertenties en geeft je gegevens niet door aan installateurs of offertesites. Het verdient alleen aan het persoonlijke rapport.',
       'hux.c2h': 'Gerekend in je browser', 'hux.c2p': 'De berekening draait in je eigen browser; wat je invult, komt niet bij ons. Alleen als je het rapport koopt, ontvangen we je keuzes en je e-mailadres. De site gebruikt geen cookies.',
       'hux.c3h': 'Alle bronnen op tafel', 'hux.c3p': 'Prijzen, subsidies, rendementen en levensduur komen uit openbare bronnen, en de site laat precies zien welke. Het gasverbruik volgt het gemeten verbruik, dus isolatie levert minder op dan in veel folders.',
-      'hux.nexth': 'Gratis check en rapport',
       'hux.e1h': 'Gratis check', 'hux.e1sub': 'Zonder account',
       'hux.e1a': 'Je energiekosten nu en vanaf 2027', 'hux.e1b': 'Per maatregel: investering na subsidie, besparing per jaar en terugverdientijd', 'hux.e1c': 'Een terugverdiengrafiek over 15 jaar, en CO₂', 'hux.e1d': 'Een duidelijk oordeel per maatregel, ook als het niet loont',
       'hux.e2h': 'Persoonlijk rapport', 'hux.e2sub': '€8,99, eenmalig',
       'hux.e2a': 'Alles uit de gratis check', 'hux.e2b': 'Al je gekozen maatregelen samen doorgerekend, in een stappenplan', 'hux.e2c': 'Subsidies met bedragen, en een scenario voor een stijgende of dalende gasprijs', 'hux.e2d': 'Als pdf in je mailbox, betaald met iDEAL, geen abonnement',
-      'hux.cta': 'Op 1 januari 2027 stopt de saldering. Zie wat dat betekent voor jouw huis.',
       'hux.how': 'Zo rekenen we',
       'hux.disc': 'HuisLast is een onafhankelijk product van BedrockDock en is niet verbonden aan CBS, Milieu Centraal, PBL of RVO.',
       'wlho.c1': 'Warmtepomp, hybride of airco', 'wlho.c2': 'Isolatie', 'wlho.c3': 'Zonnepanelen en thuisbatterij', 'wlho.c4': 'Gasloos wonen',
       'hl.sub': 'Notifier for Zabbix',
       'hl.p': 'Een desktop-app die je Zabbix-meldingen in één rustig overzicht bij elkaar brengt, met tabs per hostgroep, filters op severity, een pop-up bij nieuwe problemen en een snooze-knop. Hij laat ook zien welke problemen eraan zitten te komen.',
-      'hl.plat': 'Nu voor Windows, later ook Mac en Linux.', 'hl.free': 'Gratis tot 25 hosts',
-      'hl.more': 'Meer over Harborlight →',
-      'bv.status': 'Beschikbaar', 'bv.dl': 'Downloaden', 'bv.sub': 'Verbindingsmanager voor Windows',
-      'bv.p': 'Al je servers in één venster. Open RDP- en SSH-sessies als tabbladen, sleep een tab naar een eigen venster en haal een verbroken sessie met één klik terug. Je team deelt één lijst met verbindingen, en iedereen logt in met zijn eigen beheeraccount: met een wachtwoord uit 1Password, of helemaal zonder wachtwoord.',
-      'bv.c1': 'RDP en SSH in tabbladen', 'bv.c4': 'Eén lijst voor je team', 'bv.c3': 'Nederlands, Engels, Duits en Frans',
-      'bv.t1h': 'Prototype voor teams', 'bv.t1p': 'Tabs, opgeslagen verbindingen, een gedeelde lijst en veilig aanmelden.',
-      'bv.t2h': 'Eerste release', 'bv.t2p': 'In de Microsoft Store, met automatische updates.',
-      'bv.t3h': 'Licenties voor teams', 'bv.t3p': 'Voor een gedeelde database. Vraag er nu een aan; later via een webshop.',
-      'bv.more': 'Meer over Bridgeview →',
-      'sw.status': 'Live op 25 oktober 2026', 'sw.sub': 'Moestuinplanner',
-      'sw.p': 'Zie per maand wat je in je moestuin zaait, verpot, uitplant en oogst. Houd je eigen tuin bij met een tijdlijn per gewas en tuinier samen door iemand uit te nodigen met een link. Bij elk gewas zie je hoeveel licht, water en voeding het nodig heeft, en met welke buren het wel en niet goed gaat. De teeltgegevens komen uit Nederlandse en Belgische bronnen; wat nog niet bevestigd is, staat er duidelijk bij. En de planten zijn tekenfilmfiguurtjes die bewegen.',
+      'hl.plat': 'Nu voor Windows, later ook Mac en Linux', 'hl.free': 'Gratis tot 25 hosts',
+      'hl.more': 'Meer over Harborlight',
+      'bv.sub': 'Verbindingsmanager voor Windows',
+      'bv.p': 'Al je servers in één venster. RDP- en SSH-sessies openen als tabbladen, en een verbroken sessie haal je met één klik terug. Je team deelt één lijst met verbindingen, en iedereen logt in met zijn eigen beheeraccount.',
+      'bv.c4': 'Eén lijst voor je team', 'bv.c3': 'Nederlands, Engels, Duits en Frans',
+      'bv.more': 'Meer over Bridgeview',
+      'sw.status': 'Live', 'sw.sub': 'Moestuinplanner',
+      'sw.p': 'Zie per maand wat je zaait, verpot, uitplant en oogst, met een tijdlijn per gewas. Nodig iemand uit met een link en tuinier samen. De teeltgegevens komen uit Nederlandse en Belgische bronnen; wat nog niet bevestigd is, staat er duidelijk bij.',
       'sw.c1': 'Maandkalender', 'sw.c2': 'Tijdlijn per gewas', 'sw.c3': 'Samen tuinieren', 'sw.c4': 'Voor Nederland en België',
       'sw.alt': 'Kiempje, de mascotte van Sowly', 'sw.cap': 'Dit is Kiempje. Tik er maar eens op.',
-      'hlx.h2': 'Harborlight: de eerste release is uit',
-      'hlx.lead': 'Harborlight is een desktop-app die je Zabbix-meldingen overzichtelijk bij elkaar brengt. Je krijgt een eigen meldingenpaneel met tabs per hostgroep, filters op severity, per-host uitzonderingen, een pop-up bij elk nieuw probleem en een snooze-knop voor als je even geen meldingen wilt. Harborlight kijkt ook vooruit: je ziet welke problemen de komende week waarschijnlijk optreden. Geen ruis van losse Windows-notificaties, maar één rustig overzicht van wat er écht speelt.',
-      'hlx.tab1': 'Productie', 'hlx.tab2': 'Netwerk', 'hlx.tab3': 'Kantoor', 'hlx.snooze': 'Snooze 1 u',
-      'hux.alt': 'De homepage van HuisLast met een snelle rekenhulp: bij 10 zonnepanelen en 3.000 kWh per jaar betaal je vanaf 2027 €498 per jaar meer aan stroom.', 'hlx.alt': 'Het Harborlight-paneel: zeven open problemen met een gekleurd label per severity, en tabs voor de hostgroepen Network, Office en Production.', 'bvx.alt': 'Bridgeview met opgeslagen verbindingen in mappen links en rechts een open SSH-sessie met htop.',
-      'hlx.nowh': 'Waar we nu staan',
-      'hlx.nowp': 'Harborlight is uit, in de Microsoft Store met automatische updates. Hij is er in het Nederlands, Engels, Duits en Frans, en is getest tegen Zabbix 7.0 en 8.0.',
-      'hlx.t1tag': 'Klaar', 'hlx.t1h': 'Ontwerp', 'hlx.t1p': 'Uiterlijk, functies en omgang met je gegevens.',
-      'hlx.t2tag': 'Nu', 'hlx.t2h': 'Eerste versie voor Windows', 'hlx.t2p': 'Meldingenpaneel, pop-ups, snooze, instellingen en vier talen.',
-      'hlx.t7h': 'Claude en Zabbix 8.0', 'hlx.t7p': 'Ask, Explain with AI en Claude Desktop, getest tegen Zabbix 8.0.',
-      'hlx.page': 'Het hele verhaal, met screenshots',
-      'hlx.t5h': 'Aankomende problemen en licenties', 'hlx.t5p': 'Een blik op de komende 7 dagen, en gratis tot 25 hosts.',
-      'hlx.t6h': 'Eerste release', 'hlx.t6p': 'In de Microsoft Store, met automatische updates.',
-      'hlx.t3tag': 'Daarna', 'hlx.t3h': 'Mac en Linux', 'hlx.t3p': 'Na de Windows-versie.',
-      'hlx.careh': 'Waar we op letten',
-      'hlx.c1h': 'Standaard alleen lezen', 'hlx.c1p': 'Harborlight leest uit Zabbix en wijzigt daar niets. Een probleem bevestigen vanuit de app kan pas als je dat zelf aanzet. Je instellingen en uitzonderingen staan lokaal op je eigen computer.',
-      'hlx.c2h': 'Werkt in afgesloten netwerken', 'hlx.c2p': 'De licentiesleutel wordt offline op je eigen computer gecontroleerd. Harborlight hoeft ons niet te bereiken om te blijven werken.',
-      'hlx.c3h': 'Jouw AI, jouw data', 'hlx.c3p': 'In de Pro-versie vraag je Claude naar je monitoring: in Claude Desktop op je eigen abonnement, of in Harborlight met je eigen API-sleutel. Wij leveren geen AI-dienst en ontvangen niets, en Claude kan alleen lezen.',
-      'hlx.nexth': 'Gratis en Pro',
-      'hlx.e1h': 'Gratis', 'hlx.e1sub': 'Tot 25 hosts',
-      'hlx.e1a': 'Meldingenpaneel met tabs per hostgroep', 'hlx.e1b': 'Filters op severity en per-host uitzonderingen', 'hlx.e1c': 'Pop-up bij nieuwe problemen en een snooze-knop', 'hlx.e1d': 'Problemen bevestigen in Zabbix, als je dat aanzet',
-      'hlx.e2sub': 'Met licentie',
-      'hlx.e2a': 'Alles uit Gratis, zonder de grens van 25 hosts', 'hlx.e2b': 'Claude vragen en "Explain with AI", met je eigen Claude-account of sleutel', 'hlx.e2c': 'Upcoming: problemen die de komende 7 dagen verwacht worden', 'hlx.e2d': 'Later: inloggen via Entra ID', 'hlx.e2e': '30 dagen gratis uit te proberen',
-      'hlx.cta': 'Een vraag, of een licentie voor meer dan 25 hosts? Stuur ons een bericht.',
-      'hlx.notify': 'Neem contact op', 'hlx.dl': 'Download in de Microsoft Store', 'bvx.license': 'Licentie aanvragen', 'bvx.dl': 'Download in de Microsoft Store', 'bvx.page': 'Alles over Bridgeview', 'sw.cta': 'Plan je moestuin in Sowly',
-      'hlx.disc': 'Harborlight is een onafhankelijk product van BedrockDock en is niet verbonden aan Zabbix LLC.',
-      'bvx.h2': 'Bridgeview: de eerste release is uit',
-      'bvx.lead': 'Bridgeview is een verbindingsmanager voor Windows die al je servers in één venster samenbrengt. RDP- en SSH-sessies openen als tabbladen, je wisselt ertussen zonder dat de verbinding wegvalt, en je sleept een tab naar een eigen venster, bijvoorbeeld op een tweede scherm. Je opgeslagen verbindingen staan in mappen met een filter, dus de juiste server is altijd een paar toetsaanslagen weg. Met een gedeelde lijst werkt je hele team vanuit dezelfde verbindingen, en een blauw bolletje laat zien wanneer een collega al in een sessie zit.',
-      'bvx.nowp': 'Bridgeview is uit, met een Windows-installer en automatische updates. Naast RDP- en SSH-tabs, opgeslagen verbindingen, een gedeelde lijst en veilig aanmelden heeft hij scherpe RDP-sessies op schermen met hoge DPI, passkeys voor SSH en je tabbladen van de vorige keer.',
-      'bvx.t1h': 'RDP en SSH in tabbladen', 'bvx.t1p': 'Opnieuw verbinden met één klik, instellingen, systeemvak en vier talen, in de stijl van Harborlight.',
-      'bvx.t2h': 'Tabs in een eigen venster', 'bvx.t2p': 'Sleep een tab los en zet hem weer terug. De verbinding blijft open.',
-      'bvx.t3h': 'Opgeslagen verbindingen', 'bvx.t3p': 'Mappen, een filter, een wizard voor nieuwe servers en een standaardaccount per map.',
-      'bvx.t4h': 'Samenwerken en veilig aanmelden', 'bvx.t4p': 'Een gedeelde lijst met een blauw bolletje voor collega’s, en aanmelden via 1Password, een passkey of een smartcard.',
-      'bvx.c1h': 'Geen wachtwoorden in de lijst', 'bvx.c1p': 'De gedeelde lijst bevat servers, mappen en welk account je gebruikt, nooit wachtwoorden. Iedereen logt in met zijn eigen beheeraccount. Bridgeview houdt geen eigen kluis bij.',
-      'bvx.c2h': 'Aanmelden zonder wachtwoord te typen', 'bvx.c2p': 'Bridgeview haalt je wachtwoord uit 1Password op het moment dat je verbindt, ontgrendeld met Windows Hello. Bij RDP kan het ook helemaal zonder wachtwoord, met een passkey via Microsoft Entra ID, een smartcard of Windows Hello for Business.',
-      'bvx.c3h': 'Je account blijft veilig op de server', 'bvx.c3p': 'Met Remote Credential Guard of Restricted Admin mode kan je account op een gecompromitteerde server niet misbruikt worden. Is de gekozen bescherming niet beschikbaar, dan verbindt Bridgeview niet, in plaats van stilletjes zonder te verbinden.',
-      'bvx.nexth': 'Nu en straks',
-      'bvx.e1h': 'In de huidige versie', 'bvx.e1sub': 'Werkt nu al',
-      'bvx.e1a': 'RDP en SSH als tabbladen, of in een eigen venster', 'bvx.e1b': 'Een verbroken of vergrendelde sessie terug met één klik of Ctrl+Shift+R, ook vanuit de sessie zelf', 'bvx.e1c': 'Mappen met een filter, een wizard en een standaardaccount per map', 'bvx.e1d': 'Een gedeelde lijst, met een blauw bolletje als een collega verbonden is', 'bvx.e1e': 'Je eigen beheeraccount, via 1Password, een passkey of een smartcard',
-      'bvx.e2h': 'Binnenkort', 'bvx.e2sub': 'Volgende stappen',
-      'bvx.e2c': 'Een duidelijke melding als de server een sessie beëindigt',
-      'bvx.e1f': 'Scherpe RDP-sessies op schermen met hoge DPI, en passkeys voor SSH',
-      'bvx.e1g': 'Je tabbladen van de vorige keer terug, en SQL Server of PostgreSQL voor grotere teams',
-      'bvx.e2f': 'Een licentie direct kopen in onze webshop',
-      'bvx.cta': 'Gratis voor eigen gebruik. Voor een gedeelde database met je team vraag je een licentie aan.',
-      'bvx.disc': 'Bridgeview is een onafhankelijk product van BedrockDock en is niet verbonden aan Microsoft of 1Password.',
+      'hux.alt': 'De homepage van HuisLast met een snelle rekenhulp: bij 10 zonnepanelen en 3.000 kWh per jaar betaal je vanaf 2027 €498 per jaar meer aan stroom.',
+      'sw.cta': 'Plan je moestuin in Sowly',
       'ap.h2': 'Zo bouwen we een app of tool', 'ap.lead': 'We maken tools waarvan we vinden dat ze iets toevoegen, en bouwen ze zoals we ze zelf willen gebruiken.',
       'ap.1h': 'Een eigen probleem', 'ap.1p': 'Elke tool begint bij iets waar we zelf tegenaan lopen.',
       'ap.2h': 'Moet het bestaan?', 'ap.2p': 'Voordat we beginnen, kijken we of het er al is. Bestaat er al iets goeds, dan bouwen we het niet nog een keer.',
@@ -1051,112 +576,53 @@ footer .brand span { color: #FF8A4D; }
       'ct.hint': 'Dit opent je eigen e-mailprogramma met alles al ingevuld.',
       'ct.err': 'Vul je naam en een bericht in, dan kan de e-mail worden geopend.',
       'ct.ok': 'Je e-mailprogramma wordt geopend. Staat er niets? Mail dan naar ',
+      'bv.free': 'Gratis voor eigen gebruik',
+      'ct.direct': 'Liever zelf mailen?',
       'mail.subj': 'BedrockDock: ', 'mail.hi': 'Hallo,', 'mail.bye': 'Groet,'
     },
     en: {
       'title': 'BedrockDock – our own apps and tools, built on solid ground',
       'desc': 'BedrockDock builds its own tools for IT management (Harborlight and Bridgeview) and apps for home (HuisLast and Sowly).',
-      'aria.top': 'BedrockDock, back to top', 'aria.menu': 'Main menu',
-      'hero.alt': 'Our products land on a quay one by one, each showing what it does and who it is for',
-      'nav.apps': 'For home', 'nav.tools': 'For IT', 'nav.approach': 'Approach', 'nav.support': 'Support', 'nav.cta': 'Stay in the loop',
+      'hero.alt': 'Our four products, side by side on one solid foundation',
       'hero.h1': 'Tools for IT admins. Apps for home. Simple to use, solidly built.',
       'hero.lead': 'BedrockDock builds apps and tools of its own: they take a hard choice or a hard moment off your hands and give an answer you can trust.',
       'hero.cta1': 'See what we build', 'hero.cta2': 'How we build',
-      'hero.l1': 'For IT management', 'hero.l2': 'Notifier for Zabbix',
-      'hero.home': 'For home', 'hero.bv': 'Connection manager', 'hero.hu': 'Home sustainability check', 'hero.sw': 'Vegetable garden planner',
-      'hero.cap': 'Everything we make lands on the same solid foundation.',
+      'hero.l2': 'Notifier for Zabbix',
+      'hero.bv': 'Connection manager', 'hero.hu': 'Home sustainability check', 'hero.sw': 'Vegetable garden planner',
       'tools.h2': 'What we build',
       'grp.apps': 'For home', 'grp.appsp': 'Works in your browser, on your phone too.',
       'grp.tools': 'For IT management', 'grp.toolsp': 'Desktop apps for people who manage servers and networks.',
       'tools.lead': 'Tools for IT management and apps for home. Each one starts with something people currently find too much hassle.',
-      'status': 'Available', 'hl.dl': 'Download',
-      'wlho.status': 'Live since November 2026',
-      'wlho.p': 'An independent sustainability check for Dutch homeowners and house buyers. Pick your energy label, fill in a few details and see what a heat pump, insulation, solar panels or a home battery really earn you once net metering ends on 1 January 2027. Honest, also when the answer is: not worth it.',
-      'wlho.t1h': 'Calculation model', 'wlho.t1p': 'Built on public data from CBS, PBL, RVO and Milieu Centraal.',
-      'wlho.t2h': 'App and paid report', 'wlho.t2p': 'Including payment through iDEAL.',
-      'wlho.t3h': 'Hosting and mail',
-      'wlho.t4tag': 'Live', 'wlho.t4h': 'HuisLast is live', 'wlho.t4p': 'Do the free check at huislast.nl.',
-      'wlho.cta': 'Do the free check', 'wlho.more': 'More about HuisLast →',
-      'hux.h2': 'HuisLast: live now',
-      'hux.lead': 'On 1 January 2027 net metering ends in the Netherlands. HuisLast calculates for your own home what that costs you, and what insulation, a heat pump, air conditioning, solar panels or a home battery still earn you from then on. You pick your energy label, fill in a few details and see per measure the investment after subsidy, the yearly saving and the payback time. Honest, also when the answer is: don\'t do it.',
-      'hux.now': 'Energy costs now', 'hux.from': 'From 2027',
-      'hux.v1': '€1,818', 'hux.v2': '€2,440',
-      'hux.r1': 'Full heat pump', 'hux.r2': 'Facade insulation', 'hux.r3': 'Plug-in battery', 'hux.r4': 'Fixed battery',
-      'hux.pays': 'Pays off', 'hux.no': 'Not worth it',
-      'hux.nowp': 'HuisLast is live at huislast.nl. The check is free and needs no account. Want everything worked out together? Then you order the personal report.',
-      'hux.t3p': 'The report arrives as a PDF in your mailbox.',
+      'status': 'Available', 'hl.dl': 'Download from the Microsoft Store',
+      'wlho.status': 'Live',
+      'wlho.p': 'An independent sustainability check for Dutch homeowners and house buyers. See what insulation, a heat pump, solar panels or a home battery really earn you. Honest, also when the answer is: not worth it.',
+      'wlho.cta': 'Do the free check', 'wlho.more': 'More about HuisLast',
+      'hux.h2': 'HuisLast: what still pays off for your home?',
+      'hux.lead': 'On 1 January 2027 net metering ends in the Netherlands. HuisLast calculates for your own home what that costs you, and which measures still pay off. You pick your energy label, fill in a few details and see per measure the investment after subsidy, the yearly saving and the payback time.',
       'hux.c1h': 'Independent', 'hux.c1p': 'HuisLast sells no installations or energy contracts, shows no ads and does not pass your details on to installers or quote sites. It earns money only with the personal report.',
       'hux.c2h': 'Calculated in your browser', 'hux.c2p': 'The calculation runs in your own browser; what you fill in does not reach us. Only when you buy the report do we receive your choices and email address. The site uses no cookies.',
       'hux.c3h': 'Every source on the table', 'hux.c3p': 'Prices, subsidies, efficiencies and lifetimes come from public sources, and the site shows exactly which. Gas use follows measured consumption, so insulation savings come out lower than in many brochures.',
-      'hux.nexth': 'Free check and report',
       'hux.e1h': 'Free check', 'hux.e1sub': 'No account needed',
       'hux.e1a': 'Your energy costs now and from 2027', 'hux.e1b': 'Per measure: investment after subsidy, yearly saving and payback time', 'hux.e1c': 'A payback chart over 15 years, and CO₂', 'hux.e1d': 'A clear verdict per measure, also when it does not pay off',
       'hux.e2h': 'Personal report', 'hux.e2sub': '€8.99, one-off',
       'hux.e2a': 'Everything from the free check', 'hux.e2b': 'All chosen measures worked out together, in a step-by-step plan', 'hux.e2c': 'Subsidies with amounts, and a scenario for rising or falling gas prices', 'hux.e2d': 'As a PDF in your mailbox, paid through iDEAL, no subscription',
-      'hux.cta': 'Net metering ends on 1 January 2027. See what it means for your home.',
       'hux.how': 'How we calculate',
       'hux.disc': 'HuisLast is an independent product by BedrockDock and is not affiliated with CBS, Milieu Centraal, PBL or RVO.',
       'wlho.c1': 'Heat pump, hybrid or air conditioning', 'wlho.c2': 'Insulation', 'wlho.c3': 'Solar panels and home battery', 'wlho.c4': 'Going gas-free',
       'hl.sub': 'Notifier for Zabbix',
       'hl.p': 'A desktop app that brings your Zabbix alerts together in one calm overview, with tabs per host group, severity filters, a pop-up for new problems and a snooze button. It also shows which problems are on their way.',
-      'hl.plat': 'Windows now, Mac and Linux later.', 'hl.free': 'Free up to 25 hosts',
-      'hl.more': 'More about Harborlight →',
-      'bv.status': 'Available', 'bv.dl': 'Download', 'bv.sub': 'Connection manager for Windows',
-      'bv.p': 'All your servers in one window. Open RDP and SSH sessions as tabs, drag a tab into its own window and get a dropped session back with one click. Your team shares one list of connections, and everyone signs in with their own admin account: with a password from 1Password, or without a password at all.',
-      'bv.c1': 'RDP and SSH in tabs', 'bv.c4': 'One list for your team', 'bv.c3': 'English, Dutch, German and French',
-      'bv.t1h': 'Prototype for teams', 'bv.t1p': 'Tabs, saved connections, a shared list and secure sign-in.',
-      'bv.t2h': 'First release', 'bv.t2p': 'In the Microsoft Store, with automatic updates.',
-      'bv.t3h': 'Licenses for teams', 'bv.t3p': 'For a shared database. Request one now; later through a webshop.',
-      'bv.more': 'More about Bridgeview →',
-      'sw.status': 'Live on 25 October 2026', 'sw.sub': 'Vegetable garden planner',
-      'sw.p': 'See each month what to sow, repot, plant out and harvest in your vegetable garden. Keep track of your own garden with a timeline per crop, and garden together by sending an invite link. For every crop you see how much light, water and feeding it needs, and which neighbours it does or does not get along with. The growing data comes from Dutch and Belgian sources; anything not yet confirmed is clearly marked. And the plants are cartoon characters that move.',
+      'hl.plat': 'Windows now, Mac and Linux later', 'hl.free': 'Free up to 25 hosts',
+      'hl.more': 'More about Harborlight',
+      'bv.sub': 'Connection manager for Windows',
+      'bv.p': 'All your servers in one window. RDP and SSH sessions open as tabs, and a dropped session comes back with one click. Your team shares one list of connections, and everyone signs in with their own admin account.',
+      'bv.c4': 'One list for your team', 'bv.c3': 'English, Dutch, German and French',
+      'bv.more': 'More about Bridgeview',
+      'sw.status': 'Live', 'sw.sub': 'Vegetable garden planner',
+      'sw.p': 'See each month what to sow, repot, plant out and harvest, with a timeline per crop. Invite someone with a link to garden together. The growing data comes from Dutch and Belgian sources; anything not yet confirmed is clearly marked.',
       'sw.c1': 'Monthly calendar', 'sw.c2': 'Timeline per crop', 'sw.c3': 'Garden together', 'sw.c4': 'For the Netherlands and Belgium',
       'sw.alt': 'Sprout, the Sowly mascot', 'sw.cap': 'Meet Sprout. Give it a tap.',
-      'hlx.h2': 'Harborlight: the first release is out',
-      'hlx.lead': 'Harborlight is a desktop app that brings your Zabbix alerts together in one clear place. You get your own alert panel with tabs per host group, severity filters, per-host exceptions, a pop-up for each new problem and a snooze button for when you need a moment without alerts. Harborlight also looks ahead: it shows which problems are likely to occur in the coming week. No noise from separate Windows notifications, just one calm overview of what is really going on.',
-      'hlx.tab1': 'Production', 'hlx.tab2': 'Network', 'hlx.tab3': 'Office', 'hlx.snooze': 'Snooze 1 h',
-      'hux.alt': 'The HuisLast homepage with a quick calculator: 10 solar panels and 3,000 kWh a year cost you €498 a year more for electricity from 2027.', 'hlx.alt': 'The Harborlight panel: seven open problems with a coloured label per severity, and tabs for the host groups Network, Office and Production.', 'bvx.alt': 'Bridgeview with saved connections in folders on the left and an open SSH session running htop on the right.',
-      'hlx.nowh': 'Where we are now',
-      'hlx.nowp': 'Harborlight is out, in the Microsoft Store with automatic updates. It is available in English, Dutch, German and French, and tested against Zabbix 7.0 and 8.0.',
-      'hlx.t1tag': 'Done', 'hlx.t1h': 'Design', 'hlx.t1p': 'Look, features and data handling.',
-      'hlx.t2tag': 'Now', 'hlx.t2h': 'First version for Windows', 'hlx.t2p': 'Alert panel, pop-ups, snooze, settings and four languages.',
-      'hlx.t7h': 'Claude and Zabbix 8.0', 'hlx.t7p': 'Ask, Explain with AI and Claude Desktop, tested against Zabbix 8.0.',
-      'hlx.page': 'The full story, with screenshots',
-      'hlx.t5h': 'Upcoming problems and licenses', 'hlx.t5p': 'A look ahead at the next 7 days, and free up to 25 hosts.',
-      'hlx.t6h': 'First release', 'hlx.t6p': 'In the Microsoft Store, with automatic updates.',
-      'hlx.t3tag': 'Next', 'hlx.t3h': 'Mac and Linux', 'hlx.t3p': 'After the Windows version.',
-      'hlx.careh': 'What we pay attention to',
-      'hlx.c1h': 'Read-only by default', 'hlx.c1p': 'Harborlight reads from Zabbix and changes nothing there. Acknowledging a problem from the app only works once you switch it on yourself. Your settings and exceptions are stored locally on your own computer.',
-      'hlx.c2h': 'Works in closed networks', 'hlx.c2p': 'The license key is checked offline on your own computer. Harborlight does not need to reach us to keep working.',
-      'hlx.c3h': 'Your AI, your data', 'hlx.c3p': 'In the Pro version you ask Claude about your monitoring: in Claude Desktop on your own subscription, or in Harborlight with your own API key. We provide no AI service and receive nothing, and Claude can only read.',
-      'hlx.nexth': 'Free and Pro',
-      'hlx.e1h': 'Free', 'hlx.e1sub': 'Up to 25 hosts',
-      'hlx.e1a': 'Alert panel with tabs per host group', 'hlx.e1b': 'Severity filters and per-host exceptions', 'hlx.e1c': 'Pop-up for new problems and a snooze button', 'hlx.e1d': 'Acknowledge problems in Zabbix, if you switch it on',
-      'hlx.e2sub': 'With a license',
-      'hlx.e2a': 'Everything in Free, without the 25-host limit', 'hlx.e2b': 'Ask Claude and "Explain with AI", with your own Claude account or key', 'hlx.e2c': 'Upcoming: problems expected in the next 7 days', 'hlx.e2d': 'Later: sign-in with Entra ID', 'hlx.e2e': 'Try it free for 30 days',
-      'hlx.cta': 'A question, or a license for more than 25 hosts? Send us a message.',
-      'hlx.notify': 'Contact us', 'hlx.dl': 'Download from the Microsoft Store', 'bvx.license': 'Request a license', 'bvx.dl': 'Download from the Microsoft Store', 'bvx.page': 'Everything about Bridgeview', 'sw.cta': 'Plan your garden in Sowly',
-      'hlx.disc': 'Harborlight is an independent product by BedrockDock and is not affiliated with Zabbix LLC.',
-      'bvx.h2': 'Bridgeview: the first release is out',
-      'bvx.lead': 'Bridgeview is a connection manager for Windows that brings all your servers together in one window. RDP and SSH sessions open as tabs, you switch between them without the connection dropping, and you can drag a tab into its own window, for example on a second screen. Your saved connections are in folders with a filter, so the right server is always a few keystrokes away. With a shared list, your whole team works from the same connections, and a blue dot shows when a colleague is already in a session.',
-      'bvx.nowp': 'Bridgeview is out, with a Windows installer and automatic updates. Besides RDP and SSH tabs, saved connections, a shared list and secure sign-in, it has sharp RDP sessions on high-DPI screens, passkeys for SSH and your tabs from last time.',
-      'bvx.t1h': 'RDP and SSH in tabs', 'bvx.t1p': 'Reconnect with one click, settings, system tray and four languages, in the Harborlight look.',
-      'bvx.t2h': 'Tabs in their own window', 'bvx.t2p': 'Drag a tab out and put it back. The connection stays open.',
-      'bvx.t3h': 'Saved connections', 'bvx.t3p': 'Folders, a filter, a wizard for new servers and a default account per folder.',
-      'bvx.t4h': 'Working together and signing in safely', 'bvx.t4p': 'A shared list with a blue dot for colleagues, and sign-in through 1Password, a passkey or a smartcard.',
-      'bvx.c1h': 'No passwords in the list', 'bvx.c1p': 'The shared list holds servers, folders and which account to use, never passwords. Everyone signs in with their own admin account. Bridgeview does not keep a vault of its own.',
-      'bvx.c2h': 'Sign in without typing a password', 'bvx.c2p': 'Bridgeview fetches your password from 1Password at the moment you connect, unlocked with Windows Hello. For RDP you can also skip the password entirely, with a passkey through Microsoft Entra ID, a smartcard or Windows Hello for Business.',
-      'bvx.c3h': 'Your account stays safe on the server', 'bvx.c3p': 'With Remote Credential Guard or Restricted Admin mode, your account cannot be misused on a compromised server. If the protection you chose is not available, Bridgeview does not connect, instead of quietly connecting without it.',
-      'bvx.nexth': 'Now and next',
-      'bvx.e1h': 'In the current version', 'bvx.e1sub': 'Works today',
-      'bvx.e1a': 'RDP and SSH as tabs, or in their own window', 'bvx.e1b': 'A dropped or locked session back with one click or Ctrl+Shift+R, also from inside the session', 'bvx.e1c': 'Folders with a filter, a wizard and a default account per folder', 'bvx.e1d': 'A shared list, with a blue dot when a colleague is connected', 'bvx.e1e': 'Your own admin account, through 1Password, a passkey or a smartcard',
-      'bvx.e2h': 'Coming', 'bvx.e2sub': 'Next steps',
-      'bvx.e2c': 'A clear message when the server ends a session',
-      'bvx.e1f': 'Sharp RDP sessions on high-DPI screens, and passkeys for SSH',
-      'bvx.e1g': 'Your tabs from last time back, and SQL Server or PostgreSQL for larger teams',
-      'bvx.e2f': 'Buy a license directly in our webshop',
-      'bvx.cta': 'Free for personal use. For a shared database with your team, request a license.',
-      'bvx.disc': 'Bridgeview is an independent product by BedrockDock and is not affiliated with Microsoft or 1Password.',
+      'hux.alt': 'The HuisLast homepage with a quick calculator: 10 solar panels and 3,000 kWh a year cost you €498 a year more for electricity from 2027.',
+      'sw.cta': 'Plan your garden in Sowly',
       'ap.h2': 'How we build an app or tool', 'ap.lead': 'We make tools we think add something, and build them the way we want to use them ourselves.',
       'ap.1h': 'A problem of our own', 'ap.1p': 'Every tool starts with something we run into ourselves.',
       'ap.2h': 'Should it exist?', 'ap.2p': 'Before we start, we check whether it is already out there. If something good exists, we don\'t build it again.',
@@ -1169,6 +635,8 @@ footer .brand span { color: #FF8A4D; }
       'ct.hint': 'This opens your own email app with everything filled in.',
       'ct.err': 'Fill in your name and a message so the email can be opened.',
       'ct.ok': 'Your email app is opening. Nothing happened? Email ',
+      'bv.free': 'Free for personal use',
+      'ct.direct': 'Prefer your own email?',
       'mail.subj': 'BedrockDock: ', 'mail.hi': 'Hello,', 'mail.bye': 'Regards,'
     }
   };
@@ -1214,22 +682,13 @@ footer .brand span { color: #FF8A4D; }
     });
   });
 
-  document.querySelectorAll('[data-topic]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var sel = form.elements['type'];
-      for (var i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].text === a.getAttribute('data-topic')) sel.selectedIndex = i;
-      }
-    });
-  });
-
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = new FormData(form);
     var naam = (d.get('naam') || '').toString().trim();
     var bericht = (d.get('bericht') || '').toString().trim();
     if (!naam || !bericht) {
-      hintState = 'ct.err'; apply(); hint.style.color = '#FF8A4D';
+      hintState = 'ct.err'; apply(); hint.style.color = '#FF8A47';
       return;
     }
     var sel = form.elements['type'];
@@ -1248,37 +707,24 @@ footer .brand span { color: #FF8A4D; }
     }
   } catch (e) {}
 
-  // Hero: elke paar seconden landt er een ander product op de kade.
-  var crate = document.getElementById('crate');
-  var crateName = document.getElementById('crateName');
-  var labels = document.querySelector('.layer-labels');
-  var who = document.getElementById('layerWho');
-  var what = document.getElementById('layerWhat');
-  var PRODUCTS = [
-    { name: 'Harborlight', what: 'hero.l2', who: 'hero.l1' },
-    { name: 'Bridgeview', what: 'hero.bv', who: 'hero.l1' },
-    { name: 'HuisLast', what: 'hero.hu', who: 'hero.home' },
-    { name: 'Sowly', what: 'hero.sw', who: 'hero.home' }
-  ];
-  var current = 0;
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!still) {
-    setInterval(function () {
-      if (document.hidden) return;
-      current = (current + 1) % PRODUCTS.length;
-      var p = PRODUCTS[current];
-      crate.setAttribute('class', 'lift');
-      labels.classList.add('out');
-      setTimeout(function () {
-        crateName.textContent = p.name;
-        what.textContent = t(p.what);
-        who.textContent = t(p.who);
-        what.setAttribute('data-i18n', p.what);
-        who.setAttribute('data-i18n', p.who);
-        crate.setAttribute('class', 'drop now');
-        labels.classList.remove('out');
-      }, 380);
-    }, 4200);
+  // Hero: om de beurt licht een product op. Aanwijzen of er met Tab naartoe gaan kiest er zelf een.
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+  var roName = document.getElementById('roName'), roWhat = document.getElementById('roWhat');
+  var WHAT = ['hero.l2', 'hero.bv', 'hero.hu', 'hero.sw'];
+  var current = 0, held = false;
+  function show(i) {
+    current = i;
+    tiles.forEach(function (el, j) { el.classList.toggle('on', j === i); });
+    roName.textContent = tiles[i].getAttribute('aria-label');
+    roWhat.setAttribute('data-i18n', WHAT[i]);
+    roWhat.textContent = t(WHAT[i]);
+  }
+  tiles.forEach(function (el, i) {
+    ['pointerenter', 'focus'].forEach(function (ev) { el.addEventListener(ev, function () { held = true; show(i); }); });
+    ['pointerleave', 'blur'].forEach(function (ev) { el.addEventListener(ev, function () { held = false; }); });
+  });
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    setInterval(function () { if (!document.hidden && !held) show((current + 1) % tiles.length); }, 3600);
   }
 
   var kiem = document.getElementById('kiempje');
@@ -1291,16 +737,6 @@ footer .brand span { color: #FF8A4D; }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6e8fa0dc9674dd8b993070d1430c759"}'></script><!-- End Cloudflare Web Analytics -->
-<script>
-(function () {
-  var nav = document.querySelector('.nav'), btn = nav && nav.querySelector('.menu-btn');
-  if (!btn) return;
-  function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
-  nav.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
-  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
-})();
-</script>
+<script src="../js/site.js"></script>
 </body>
 </html>

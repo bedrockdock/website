@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#161D23">
+<meta name="theme-color" content="#0A1015">
 <title>Bridgeview – connection manager for Windows | BedrockDock</title>
 <meta name="description" content="Bridgeview brings all your servers together in one window: RDP and SSH sessions as tabs, one shared list for your team and sign-in with your own admin account, through 1Password or without a password at all.">
 <link rel="canonical" href="https://bedrockdock.com/bridgeview.html">
@@ -62,130 +62,30 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
 <style>
-:root {
-  --l0: #161D23;
-  --l1: #1B242B;
-  --l2: #212C34;
-  --l3: #28353E;
-  --l4: #2F3E48;
-  --line: #3A4A55;
-  --text: #E8ECEE;
-  --muted: #9FACB4;
-  --stone: #6B7983;
-  --stone-dark: #4A5760;
-  --accent: #E8590C;
-  --accent-text: #FF7A33;
-  --blue: #4C8DF6;
-  --ok: #3F7F6A;
-  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --body: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --wrap: 1180px;
-
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-*, *::before, *::after { box-sizing: inherit; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px); color-scheme: dark; }
-body {
-  margin: 0;
-  background: var(--l0);
-  color: var(--text);
-  font-family: var(--body);
-  font-size: 1.1875rem;
-  line-height: 1.62;
-  -webkit-font-smoothing: antialiased;
-}
-img, svg { max-width: 100%; display: block; }
-a { color: inherit; }
-.wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
-:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
-
-h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.025em; line-height: 1.08; }
 h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 700; max-width: 18ch; }
-p { margin: 0; }
-.lead { color: var(--muted); max-width: 46ch; }
-
-/* ---------- Nav ---------- */
-.nav {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  background: rgba(22, 29, 35, .86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(58, 74, 85, .55);
-}
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.03em; }
-.brand b { font-weight: 700; }
-.brand span { font-weight: 500; color: var(--accent-text); }
-.nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-family: var(--display); font-size: .95rem; font-weight: 500; }
-.nav ul a { text-decoration: none; color: var(--muted); transition: color .2s; }
-.nav ul a:hover { color: var(--text); }
-.nav-right { display: flex; align-items: center; gap: 14px; }
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  font-family: var(--display); font-weight: 700; font-size: 1rem;
-  padding: 15px 26px; border-radius: 10px; text-decoration: none; cursor: pointer; border: 0;
-  background: var(--accent); color: #161D23;
-  transition: background .2s, transform .2s;
-}
-.btn:hover { background: #FF6B1F; transform: translateY(-2px); }
-.btn.ghost { background: transparent; color: var(--text); border: 1.5px solid var(--line); }
-.btn.ghost:hover { border-color: var(--stone); background: rgba(255,255,255,.04); transform: none; }
-.nav .btn { padding: 10px 18px; font-size: .92rem; }
-
-.lang { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
-.lang button {
-  font-family: var(--display); font-weight: 700; font-size: .82rem; letter-spacing: .02em;
-  color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer;
-  transition: background .2s, color .2s;
-}
-.lang button:hover { color: var(--text); }
-.lang button[aria-pressed="true"] { background: var(--accent); color: #161D23; }
 
 /* ---------- Hero ---------- */
 .hero { padding: clamp(40px, 7vw, 88px) 0 clamp(72px, 10vw, 120px); background: var(--l0); overflow: hidden; }
-.crumb { font-family: var(--display); font-size: .95rem; font-weight: 500; color: var(--muted); text-decoration: none; display: inline-flex; gap: 8px; margin-bottom: 28px; }
-.crumb:hover { color: var(--text); }
 .hero-top { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
 .prod-head { display: flex; align-items: center; gap: 20px; }
 .app-icon { width: 72px; height: 72px; flex: none; }
 .hero h1 { font-size: clamp(2.7rem, 6.4vw, 5.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
-.sub { font-family: var(--display); font-weight: 500; font-size: 1.1rem; color: var(--accent-text); }
 .hero .claim { font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem, 2.8vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.2; margin-top: 32px; max-width: 26ch; }
 .hero .lead { margin-top: 20px; font-size: 1.25rem; max-width: 54ch; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-.status { align-self: flex-start; justify-self: start; font-family: var(--display); font-size: .85rem; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent-text); white-space: nowrap; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 36px 0 0; padding: 0; }
-.chips li { font-family: var(--display); font-size: .88rem; font-weight: 500; padding: 7px 14px; border-radius: 999px; background: var(--l2); border: 1px solid var(--line); color: var(--text); }
 
 /* Screenshots */
 .stage { margin-top: clamp(48px, 7vw, 80px); }
-.shot { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.45); background: var(--l1); }
-.shot img { width: 100%; height: auto; }
 .stage .shot { width: min(100%, 1060px); }
 .zoom { text-decoration: none; cursor: zoom-in; }
-figure { margin: 0; }
 figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; color: var(--stone); max-width: 70ch; }
 .gallery { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 40px); align-items: start; margin-top: clamp(56px, 8vw, 96px); }
 .gallery .full { grid-column: 1 / -1; }
 .gallery .shot { box-shadow: 0 24px 60px rgba(0,0,0,.35); }
-
-/* ---------- Sections ---------- */
-section { position: relative; }
-.layer { padding: clamp(72px, 10vw, 128px) 0; }
-.s1 { background: var(--l1); }
-.s2 { background: var(--l2); }
-.s3 { background: var(--l3); }
-.s4 { background: var(--l4); }
-.head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: clamp(40px, 6vw, 72px); }
-.head .lead { justify-self: end; }
-.eyebrow { font-family: var(--display); font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 16px; }
 
 /* Waarom: verhaal */
 .story { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
@@ -284,42 +184,18 @@ section { position: relative; }
 .steps li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; font-family: var(--display); font-weight: 700; font-size: .95rem; background: var(--l2); border: 1.5px solid var(--line); color: var(--text); transform: translateY(6px); }
 form { display: grid; gap: 18px; background: var(--l3); border: 1px solid var(--line); border-radius: 18px; padding: clamp(24px, 4vw, 40px); }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-label { display: grid; gap: 8px; font-family: var(--display); font-weight: 500; font-size: .95rem; align-content: start; }
 label .opt { color: var(--stone); font-weight: 400; }
-input, textarea, select {
-  font: inherit; font-family: var(--body); font-size: 1.1rem; color: var(--text);
-  background: var(--l1); border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 16px; width: 100%;
-  transition: border-color .2s;
-}
-input:hover, textarea:hover, select:hover { border-color: var(--stone); }
-input:focus, textarea:focus, select:focus { border-color: var(--accent); outline: none; }
-input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #FF8A4D; }
-textarea { min-height: 130px; resize: vertical; }
 form .btn { justify-self: start; }
-.hint { font-size: .95rem; color: var(--muted); }
-.hint.err { color: #FF8A4D; }
-.disclaimer { margin-top: clamp(40px, 6vw, 64px); color: var(--muted); font-size: .95rem; }
-
-/* Footer = bedrock */
-footer { background: #34444F; padding: 44px 0 48px; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
-footer p { color: #C2CCD2; font-size: 1rem; }
-footer .brand { font-size: 1.25rem; }
-footer .brand span { color: #FF8A4D; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .head, .story, .editions, .now-grid, .hero-top, .license, .principles, .gallery, .compare-notes, .pricing { grid-template-columns: 1fr; }
+  .story, .editions, .now-grid, .hero-top, .license, .principles, .gallery, .compare-notes, .pricing { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr 1fr; }
-  .head .lead { justify-self: start; }
-  .nav ul { display: none; }
 }
-@media (max-width: 560px) { .nav .btn { display: none; } }
 @media (max-width: 620px) {
   .features, .row { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
-  body { font-size: 1.125rem; }
   .app-icon { width: 56px; height: 56px; }
   .track li { grid-template-columns: 1fr; }
   .track .tag { grid-row: auto; }
@@ -328,54 +204,38 @@ footer .brand span { color: #FF8A4D; }
   .compare td { width: 26%; font-size: .92rem; }
   .compare thead th { font-size: 1rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
-}
-
-/* ---------- Mobiel menu ---------- */
-.menu-btn { display: none; width: 42px; height: 42px; padding: 0; border-radius: 10px; border: 1.5px solid var(--line); background: transparent; color: var(--text); cursor: pointer; align-items: center; justify-content: center; }
-.menu-btn svg { width: 20px; height: 20px; }
-.menu-btn .x, .nav.open .menu-btn .bars { display: none; }
-.nav.open .menu-btn .x { display: block; }
-@media (max-width: 900px) {
-  .menu-btn { display: inline-flex; }
-  .nav.open nav ul {
-    display: flex; flex-direction: column; gap: 0;
-    position: absolute; left: 0; right: 0; top: 100%;
-    padding: 4px 24px 12px; background: rgba(22, 29, 35, .98);
-    border-bottom: 1px solid rgba(58, 74, 85, .55);
-    max-height: calc(100vh - 68px); overflow-y: auto;
-  }
-  .nav.open nav ul li + li { border-top: 1px solid rgba(58, 74, 85, .55); }
-  .nav.open nav ul a { display: block; padding: 14px 0; font-size: 1.08rem; color: var(--text); }
-}
 </style>
 </head>
 <body>
 
+<!-- HEADER -->
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, home">
-      <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true">
-        <rect x="0" y="80" width="120" height="36" rx="6" fill="#6B7983"/>
-        <rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/>
-        <rect x="28" y="4" width="64" height="34" rx="6" fill="#E8590C"/>
-      </svg>
-      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
-    </a>
-    <nav aria-label="Bridgeview">
-      <ul id="menu">
-        <li><a href="#why" data-i18n="nav.why">Why</a></li>
-        <li><a href="#how" data-i18n="nav.how">How it works</a></li>
-        <li><a href="#care" data-i18n="nav.care">Security</a></li>
-        <li><a href="#status" data-i18n="nav.status">Where we are</a></li>
-        <li><a href="#compare" data-i18n="nav.license">License</a></li>
-        <li><a href="support.html" data-i18n="nav.support">Support</a></li>
+    <a class="brand" href="index.html" aria-label="BedrockDock, home"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><rect y="80" width="120" height="36" rx="6" fill="#6B7983"/><rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/><rect x="28" y="4" width="64" height="34" rx="6" fill="#F0620F"/></svg><span><b>Bedrock</b><i>Dock</i></span></a>
+    <nav id="menu" aria-label="Main menu">
+      <ul class="menu">
+        <li>
+          <button class="dd-btn here" type="button" aria-expanded="false" aria-controls="products">Products<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+          <div class="dd" id="products">
+            <div>
+            <p>For IT management</p>
+            <a href="harborlight.html"><svg viewBox="-3.8 -2.9 47.6 47.6" aria-hidden="true"><rect x="-3.8" y="-2.9" width="47.6" height="47.6" rx="10.5" fill="#0B3C49"/><path d="M16 14h8l3 20H13z" fill="#2FA4B5"/><path d="M15 20h10v3H15zM14 27h12v3H14z" fill="#0B3C49"/><rect x="16" y="8" width="8" height="6" rx="1" fill="#F2A31B"/><path d="M15 8l5-6 5 6z" fill="#2FA4B5"/><path d="M5 37q3.5-3 7 0t7 0 7 0 7 0" fill="none" stroke="#2FA4B5" stroke-width="2" stroke-linecap="round"/></svg><span><strong>Harborlight</strong><small>Notifier for Zabbix</small></span></a>
+            <a href="bridgeview.html" aria-current="page"><svg viewBox="-3.26 -3.26 46.52 46.52" aria-hidden="true"><rect x="-3.26" y="-3.26" width="46.52" height="46.52" rx="10.2" fill="#0B3C49"/><path d="M3 5h34l-1.69 9H4.69z" fill="#2FA4B5"/><path d="M4.69 14h30.62L34 21H6z" fill="#13808E"/><circle cx="31.2" cy="10.2" r="2.2" fill="#F2A31B"/><path d="M3 5h34l-3 16H6zM14.33 5l1 16M25.67 5l-1 16" fill="none" stroke="#C9E0E4" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 21.5v18M11 30.5h18M13.64 24.14l12.72 12.72M26.36 24.14L13.64 36.86" fill="none" stroke="#F2A31B" stroke-width="1.7" stroke-linecap="round"/><circle cx="20" cy="30.5" r="6.5" fill="none" stroke="#F2A31B" stroke-width="2.2"/><circle cx="20" cy="30.5" r="2" fill="#F2A31B"/></svg><span><strong>Bridgeview</strong><small>Connection manager for Windows</small></span></a>
+            </div>
+            <div>
+            <p>For home</p>
+            <a href="index.html#huislast"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8.8" fill="#143D2C"/><path d="M7 20L20 8.5 33 20" fill="none" stroke="#5FC49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 20.5V32h18V20.5" fill="none" stroke="#5FC49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 16.5l-5 7h3.6l-1.4 5.5 5.3-7.5h-3.7z" fill="#F2C21B"/></svg><span><strong>HuisLast</strong><small>Home sustainability check</small></span></a>
+            <a href="https://www.sowly.eu"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8.8" fill="#E7F4E8"/><path d="M20 32V18" stroke="#2F8F46" stroke-width="3" stroke-linecap="round"/><path d="M20 21C12 22 7 17 6.500 10 14.500 9.500 19.500 13.500 20 21z" fill="#57B84F"/><path d="M20 18c.3-6.500 5-11 13-11 .3 7.500-5 12-13 11z" fill="#2F8F46"/><path d="M10 32h20" stroke="#7A5238" stroke-width="4" stroke-linecap="round"/></svg><span><strong>Sowly</strong><small>Vegetable garden planner</small></span></a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#aanpak">Approach</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li class="only-small"><a href="index.html?topic=Bridgeview#contact">Contact</a></li>
       </ul>
     </nav>
     <div class="nav-right">
-      <a class="btn" href="#license" data-i18n="cta">Request a license</a>
+      <a class="btn ghost small" href="index.html?topic=Bridgeview#contact">Contact</a>
       <div class="lang" role="group" aria-label="Taal / Language" data-alt="nl/bridgeview.html">
         <button type="button" data-lang="nl" aria-pressed="false">NL</button>
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -387,6 +247,23 @@ footer .brand span { color: #FF8A4D; }
     </div>
   </div>
 </header>
+<div class="subnav">
+  <div class="wrap">
+    <a class="subnav-name" href="#top" aria-label="Bridgeview"><svg viewBox="-3.26 -3.26 46.52 46.52" aria-hidden="true"><rect x="-3.26" y="-3.26" width="46.52" height="46.52" rx="10.2" fill="#0B3C49"/><path d="M3 5h34l-1.69 9H4.69z" fill="#2FA4B5"/><path d="M4.69 14h30.62L34 21H6z" fill="#13808E"/><circle cx="31.2" cy="10.2" r="2.2" fill="#F2A31B"/><path d="M3 5h34l-3 16H6zM14.33 5l1 16M25.67 5l-1 16" fill="none" stroke="#C9E0E4" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 21.5v18M11 30.5h18M13.64 24.14l12.72 12.72M26.36 24.14L13.64 36.86" fill="none" stroke="#F2A31B" stroke-width="1.7" stroke-linecap="round"/><circle cx="20" cy="30.5" r="6.5" fill="none" stroke="#F2A31B" stroke-width="2.2"/><circle cx="20" cy="30.5" r="2" fill="#F2A31B"/></svg><span>Bridgeview</span></a>
+    <nav aria-label="On this page" style="flex:1;min-width:0">
+      <ul>
+        <li><a href="#why">Why</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#care">Security</a></li>
+        <li><a href="#status">Where we are</a></li>
+        <li><a href="#compare">Free or licensed</a></li>
+        <li><a href="#pricing">Prices</a></li>
+      </ul>
+    </nav>
+    <a class="btn small" href="#license">Request a license</a>
+  </div>
+</div>
+<!-- /HEADER -->
 
 <main id="top">
 
@@ -790,19 +667,46 @@ footer .brand span { color: #FF8A4D; }
   </section>
 </main>
 
+<!-- FOOTER -->
 <footer>
   <div class="wrap">
-    <a class="brand" href="index.html" data-i18n-aria="aria.home" aria-label="BedrockDock, home">
-      <svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true">
-        <rect x="0" y="80" width="120" height="36" rx="6" fill="#8896A0"/>
-        <rect x="12" y="42" width="96" height="34" rx="6" fill="#C2CCD2"/>
-        <rect x="28" y="4" width="64" height="34" rx="6" fill="#FF8A4D"/>
-      </svg>
-      <span style="color:inherit"><b>Bedrock</b><span>Dock</span></span>
-    </a>
-    <p><a href="bridgeview-privacy.html" data-i18n="foot.privacy">Privacy statement</a> · <a href="bridgeview-help.html" data-i18n="foot.help">Manual and FAQ</a> · <a href="bridgeview-1password.html" data-i18n="foot.1p">1Password guide</a> · Built on solid ground. © 2026 BedrockDock</p>
+    <div class="foot">
+      <div class="foot-about">
+        <a class="brand" href="index.html" aria-label="BedrockDock, home"><svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><rect y="80" width="120" height="36" rx="6" fill="#6B7983"/><rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/><rect x="28" y="4" width="64" height="34" rx="6" fill="#F0620F"/></svg><span><b>Bedrock</b><i>Dock</i></span></a>
+        <p>Our own apps and tools, built on solid ground.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="harborlight.html">Harborlight</a></li>
+          <li><a href="bridgeview.html">Bridgeview</a></li>
+          <li><a href="https://huislast.nl/">HuisLast</a></li>
+          <li><a href="https://www.sowly.eu">Sowly</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="support.html">All support</a></li>
+          <li><a href="bridgeview-help.html">Bridgeview manual</a></li>
+          <li><a href="bridgeview-help.html#faq">Questions and answers</a></li>
+          <li><a href="bridgeview-1password.html">1Password guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>BedrockDock</h2>
+        <ul>
+          <li><a href="index.html#aanpak">Approach</a></li>
+          <li><a href="index.html#contact">Send a message</a></li>
+          <li><a href="bridgeview-privacy.html">Bridgeview privacy</a></li>
+          <li><a href="harborlight-privacy.html">Harborlight privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-end">© 2026 BedrockDock</p>
   </div>
 </footer>
+<!-- /FOOTER -->
 
 <script>
 (function () {
@@ -811,9 +715,9 @@ footer .brand span { color: #FF8A4D; }
     'title': 'Bridgeview – verbindingsmanager voor Windows | BedrockDock',
     'og.alt': 'Bridgeview met de opgeslagen verbindingen in mappen en een SSH-sessie naar monitor-01.',
     'desc': 'Bridgeview brengt al je servers samen in één venster: RDP- en SSH-sessies als tabbladen, één gedeelde lijst voor je team en aanmelden met je eigen beheeraccount, via 1Password of helemaal zonder wachtwoord.',
-    'aria.home': 'BedrockDock, naar de homepage',
-    'nav.why': 'Waarom', 'nav.how': 'Zo werkt het', 'nav.care': 'Veiligheid', 'nav.status': 'Waar we staan', 'nav.license': 'Licentie', 'nav.support': 'Support',
-    'cta': 'Licentie aanvragen',
+
+
+
     'crumb': '← Alle apps en tools',
     'sub': 'Verbindingsmanager voor Windows',
     'status': 'Beschikbaar',
@@ -917,9 +821,9 @@ footer .brand span { color: #FF8A4D; }
     'f.msg': 'Nog iets wat we moeten weten?', 'f.optional': '(optioneel)',
     'f.send': 'Verstuur licentieaanvraag',
     'f.hint': 'Dit opent je eigen e-mailprogramma met alles al ingevuld.',
-    'foot.privacy': 'Privacyverklaring',
-    'foot.help': 'Handleiding en vragen',
-    'foot.1p': 'Handleiding 1Password',
+
+
+
     'disc': 'Bridgeview is een onafhankelijk product van BedrockDock en is niet verbonden aan Microsoft of 1Password.'
   };
 
@@ -1032,17 +936,7 @@ footer .brand span { color: #FF8A4D; }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6e8fa0dc9674dd8b993070d1430c759"}'></script><!-- End Cloudflare Web Analytics -->
-<script>
-(function () {
-  var nav = document.querySelector('.nav'), btn = nav && nav.querySelector('.menu-btn');
-  if (!btn) return;
-  function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
-  nav.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
-  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
-})();
-</script>
+<script src="js/site.js"></script>
 <script>
 (function () {
   // Het hele team betaalt de prijs van zijn trap, maar nooit meer dan een groter team; zoals Pricing.cs in het licentiebeheer.

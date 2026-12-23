@@ -10,6 +10,7 @@ Bedrijfswebsite van BedrockDock: statische pagina's, tweetalig. Engels staat in 
 | `bridgeview-help.html` | Handleiding Bridgeview met veelgestelde vragen |
 | `bridgeview-1password.html` | Handleiding: aanmelden met 1Password in Bridgeview |
 | `bridgeview-privacy.html` | Privacyverklaring Bridgeview (de app linkt hiernaar) |
+| `harborlight-privacy.html` | Privacyverklaring Harborlight |
 | `support.html` | Support: per app de handleidingen, en de contactadressen |
 
 ## Werkwijze
@@ -29,7 +30,9 @@ Gebruik de Live Server-extensie in VS Code. Een los geopend bestand werkt ook, m
 - Een nieuwe tekst die vertaald moet worden krijgt een `data-i18n="sleutel"` en die sleutel in de NL-lijst. Het script meldt sleutels zonder vertaling.
 - In een tekst tussen enkele aanhalingstekens in het script moet een apostrof als `\'` staan (bijvoorbeeld `don\'t`), anders werkt het hele script niet meer.
 - Het mailadres van het contactformulier staat in dezelfde script-sectie (`TO`).
-- Kleuren staan bovenaan in `:root`.
+- **Menu, subbalk en footer** staan op één plek: `tools/partials.js`, in beide talen. Draai daarna `node tools/build-nl.js`; dat zet ze in alle pagina's tussen `<!-- HEADER -->` en `<!-- FOOTER -->`. Pas ze niet in de pagina's zelf aan.
+- **Gedeelde stijl** (kleuren in `:root`, lettertypen, menu, knoppen, formulieren) staat in `css/site.css`. Het `<style>`-blok van een pagina bevat alleen wat bij die pagina hoort. Het menuscript staat in `js/site.js`.
+- De lettertypen staan in `fonts/` op de eigen server, dus de site stuurt geen bezoekersgegevens naar Google Fonts.
 - `harborlight.html` is de productpagina van Harborlight. Screenshots staan in `img/harborlight/`.
 - `bridgeview.html` is de productpagina van Bridgeview, met onderaan het licentieformulier. Screenshots staan in `img/bridgeview/`. Het mailadres staat in het script als `TO`. Vul je `ENDPOINT` in (bijvoorbeeld een Formspree-adres), dan verstuurt het formulier de aanvraag echt in plaats van de mailapp te openen.
 - `img/og-home.png` en `img/og-home-nl.png` zijn de afbeeldingen die je ziet als iemand de homepage deelt.
