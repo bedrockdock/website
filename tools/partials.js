@@ -8,7 +8,7 @@ const T = {
     it: 'For IT management', thuis: 'For home',
     hl: 'Notifier for Zabbix', bv: 'Connection manager for Windows', hu: 'Home sustainability check', sw: 'Vegetable garden planner',
     about: 'Our own apps and tools, built on solid ground.',
-    help: 'Bridgeview manual', faq: 'Questions and answers', onep: '1Password guide',
+    help: 'Bridgeview manual', helpHl: 'Harborlight manual', onep: '1Password guide',
     privBv: 'Bridgeview privacy', privHl: 'Harborlight privacy', all: 'All support', write: 'Send a message',
     why: 'Why', how: 'How it works', care: 'Security', status: 'Where we are', compare: 'Free or licensed', prices: 'Prices', editions: 'Free and Pro',
     license: 'Request a license', download: 'Download',
@@ -19,7 +19,7 @@ const T = {
     it: 'Voor IT-beheer', thuis: 'Voor thuis',
     hl: 'Notifier for Zabbix', bv: 'Verbindingsmanager voor Windows', hu: 'Duurzaamheidscheck voor je huis', sw: 'Moestuinplanner',
     about: 'Eigen apps en tools, op vaste grond gebouwd.',
-    help: 'Handleiding Bridgeview', faq: 'Vragen en antwoorden', onep: 'Handleiding 1Password',
+    help: 'Handleiding Bridgeview', helpHl: 'Handleiding Harborlight', onep: 'Handleiding 1Password',
     privBv: 'Privacy Bridgeview', privHl: 'Privacy Harborlight', all: 'Alle support', write: 'Stuur een bericht',
     why: 'Waarom', how: 'Zo werkt het', care: 'Veiligheid', status: 'Waar we staan', compare: 'Gratis of licentie', prices: 'Prijzen', editions: 'Gratis en Pro',
     license: 'Licentie aanvragen', download: 'Downloaden',
@@ -128,7 +128,7 @@ ${[li('harborlight.html', 'Harborlight'), li('bridgeview.html', 'Bridgeview'), l
       <div>
         <h2>${t.support}</h2>
         <ul>
-${[li('support.html', t.all), li('bridgeview-help.html', t.help), li('bridgeview-help.html#faq', t.faq), li('bridgeview-1password.html', t.onep)].join('\n')}
+${[li('support.html', t.all), li('harborlight-help.html', t.helpHl), li('bridgeview-help.html', t.help), li('bridgeview-1password.html', t.onep)].join('\n')}
         </ul>
       </div>
       <div>

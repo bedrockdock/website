@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A1015">
+<title>Harborlight manual and FAQ | BedrockDock</title>
+<meta name="description" content="How Harborlight works: connecting to Zabbix, the panel, notifications and snooze, filters, upcoming problems, Claude Desktop, the license and settings. With answers to common questions.">
+<link rel="canonical" href="https://bedrockdock.com/harborlight-help.html">
+<link rel="alternate" hreflang="en" href="https://bedrockdock.com/harborlight-help.html">
+<link rel="alternate" hreflang="nl" href="https://bedrockdock.com/nl/harborlight-help.html">
+<link rel="alternate" hreflang="x-default" href="https://bedrockdock.com/harborlight-help.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3.8 -2.9 47.6 47.6'%3E%3Crect x='-3.8' y='-2.9' width='47.6' height='47.6' rx='10.5' fill='%230B3C49'/%3E%3Cpolygon points='16,14 24,14 27,34 13,34' fill='%232FA4B5'/%3E%3Crect x='15' y='20' width='10' height='3' fill='%230B3C49'/%3E%3Crect x='14' y='27' width='12' height='3' fill='%230B3C49'/%3E%3Crect x='16' y='8' width='8' height='6' rx='1' fill='%23F2A31B'/%3E%3Cpolygon points='15,8 20,2 25,8' fill='%232FA4B5'/%3E%3Cpath d='M5,37 q3.5,-3 7,0 t7,0 t7,0 t7,0' fill='none' stroke='%232FA4B5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BedrockDock">
+<meta property="og:url" content="https://bedrockdock.com/harborlight-help.html">
+<meta property="og:title" content="Harborlight manual and FAQ | BedrockDock">
+<meta property="og:description" content="How Harborlight works: connecting to Zabbix, the panel, notifications and snooze, filters, upcoming problems, Claude Desktop, the license and settings. With answers to common questions.">
+<meta property="og:image" content="https://bedrockdock.com/img/harborlight/help/panel-light.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nl_NL">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* ---------- Pagina ---------- */
+.page { padding: clamp(40px, 7vw, 88px) 0 clamp(72px, 10vw, 120px); }
+h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; max-width: 16ch; }
+
+/* Inhoud links, tekst rechts */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 780px); gap: clamp(32px, 5vw, 64px); margin-top: clamp(40px, 6vw, 64px); align-items: start; }
+.toc { position: sticky; top: 100px; font-family: var(--display); font-size: .95rem; }
+.toc p { font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--stone); margin-bottom: 12px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+.toc a { display: block; text-decoration: none; color: var(--muted); padding: 6px 12px; border-left: 2px solid var(--line); transition: color .2s, border-color .2s; }
+.toc a:hover { color: var(--text); }
+.toc a.on { color: var(--text); border-left-color: var(--accent); }
+.doc { display: grid; gap: clamp(28px, 4vw, 40px); }
+.card { background: var(--l2); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 4vw, 34px); display: grid; gap: 14px; }
+.step-head { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center; }
+.num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+h2 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; margin-top: 8px; }
+.card p, .card li { color: var(--muted); }
+.card ol, .card ul { margin: 0; padding-left: 1.25em; display: grid; gap: 8px; }
+.card li::marker { color: var(--accent-text); font-family: var(--display); font-weight: 700; }
+.why { font-size: 1rem; color: var(--stone) !important; }
+.path { font-family: var(--display); font-weight: 500; color: var(--text); background: var(--l1); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.ext { color: var(--accent-text); font-family: var(--display); font-weight: 500; text-underline-offset: 3px; }
+.note { border-left: 3px solid var(--accent); padding-left: 16px; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 0; }
+.keys dt { font-family: var(--mono); font-size: .92rem; color: var(--text); background: var(--l1); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; justify-self: start; white-space: nowrap; }
+.keys dd { margin: 0; color: var(--muted); }
+figure a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--l1); }
+figure img { width: 100%; height: auto; }
+figure.narrow a { max-width: 420px; }
+figcaption { font-size: .95rem; color: var(--stone); }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; }
+.faq details { background: var(--l1); border: 1px solid var(--line); border-radius: 12px; }
+.faq summary { cursor: pointer; list-style: none; font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: var(--text); padding: 14px 44px 14px 18px; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--accent-text); font-weight: 700; font-size: 1.3rem; }
+.faq details[open] summary::after { content: '−'; }
+.faq details p { padding: 0 18px 16px; color: var(--muted); }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static; background: var(--l2); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+@media (max-width: 520px) {
+  .step-head { grid-template-columns: 36px 1fr; gap: 12px; }
+  .num { width: 36px; height: 36px; font-size: 1rem; }
+  .keys { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BedrockDock, home"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><rect y="80" width="120" height="36" rx="6" fill="#6B7983"/><rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/><rect x="28" y="4" width="64" height="34" rx="6" fill="#F0620F"/></svg><span><b>Bedrock</b><i>Dock</i></span></a>
+    <nav id="menu" aria-label="Main menu">
+      <ul class="menu">
+        <li>
+          <button class="dd-btn" type="button" aria-expanded="false" aria-controls="products">Products<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+          <div class="dd" id="products">
+            <div>
+            <p>For IT management</p>
+            <a href="harborlight.html"><svg viewBox="-3.8 -2.9 47.6 47.6" aria-hidden="true"><rect x="-3.8" y="-2.9" width="47.6" height="47.6" rx="10.5" fill="#0B3C49"/><path d="M16 14h8l3 20H13z" fill="#2FA4B5"/><path d="M15 20h10v3H15zM14 27h12v3H14z" fill="#0B3C49"/><rect x="16" y="8" width="8" height="6" rx="1" fill="#F2A31B"/><path d="M15 8l5-6 5 6z" fill="#2FA4B5"/><path d="M5 37q3.5-3 7 0t7 0 7 0 7 0" fill="none" stroke="#2FA4B5" stroke-width="2" stroke-linecap="round"/></svg><span><strong>Harborlight</strong><small>Notifier for Zabbix</small></span></a>
+            <a href="bridgeview.html"><svg viewBox="-3.26 -3.26 46.52 46.52" aria-hidden="true"><rect x="-3.26" y="-3.26" width="46.52" height="46.52" rx="10.2" fill="#0B3C49"/><path d="M3 5h34l-1.69 9H4.69z" fill="#2FA4B5"/><path d="M4.69 14h30.62L34 21H6z" fill="#13808E"/><circle cx="31.2" cy="10.2" r="2.2" fill="#F2A31B"/><path d="M3 5h34l-3 16H6zM14.33 5l1 16M25.67 5l-1 16" fill="none" stroke="#C9E0E4" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 21.5v18M11 30.5h18M13.64 24.14l12.72 12.72M26.36 24.14L13.64 36.86" fill="none" stroke="#F2A31B" stroke-width="1.7" stroke-linecap="round"/><circle cx="20" cy="30.5" r="6.5" fill="none" stroke="#F2A31B" stroke-width="2.2"/><circle cx="20" cy="30.5" r="2" fill="#F2A31B"/></svg><span><strong>Bridgeview</strong><small>Connection manager for Windows</small></span></a>
+            </div>
+            <div>
+            <p>For home</p>
+            <a href="index.html#huislast"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8.8" fill="#143D2C"/><path d="M7 20L20 8.5 33 20" fill="none" stroke="#5FC49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 20.5V32h18V20.5" fill="none" stroke="#5FC49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 16.5l-5 7h3.6l-1.4 5.5 5.3-7.5h-3.7z" fill="#F2C21B"/></svg><span><strong>HuisLast</strong><small>Home sustainability check</small></span></a>
+            <a href="https://www.sowly.eu"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8.8" fill="#E7F4E8"/><path d="M20 32V18" stroke="#2F8F46" stroke-width="3" stroke-linecap="round"/><path d="M20 21C12 22 7 17 6.500 10 14.500 9.500 19.500 13.500 20 21z" fill="#57B84F"/><path d="M20 18c.3-6.500 5-11 13-11 .3 7.500-5 12-13 11z" fill="#2F8F46"/><path d="M10 32h20" stroke="#7A5238" stroke-width="4" stroke-linecap="round"/></svg><span><strong>Sowly</strong><small>Vegetable garden planner</small></span></a>
+            </div>
+          </div>
+        </li>
+        <li><a href="index.html#aanpak">Approach</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li class="only-small"><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="btn ghost small" href="index.html#contact">Contact</a>
+      <div class="lang" role="group" aria-label="Taal / Language" data-alt="nl/harborlight-help.html">
+        <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      </div>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- /HEADER -->
+
+<main class="page">
+  <div class="wrap">
+    <a class="crumb" href="support.html" data-i18n="crumb">← Support</a>
+    <p class="eyebrow" data-i18n="eyebrow">Harborlight manual</p>
+    <h1 data-i18n="h1">How Harborlight works</h1>
+    <p class="lead" data-i18n="lead">Harborlight shows the problems from your Zabbix in one panel on your desktop, and tells you when something new happens. This manual explains everything step by step. At the bottom you find answers to common questions.</p>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Contents" data-i18n-aria="toc.aria">
+        <p data-i18n="toc.h">Contents</p>
+        <ol>
+          <li><a href="#start" data-i18n="s1.t">Install and first start</a></li>
+          <li><a href="#connect" data-i18n="s2.t">Connect to Zabbix</a></li>
+          <li><a href="#panel" data-i18n="s3.t">The panel</a></li>
+          <li><a href="#details" data-i18n="s4.t">Details and acknowledging</a></li>
+          <li><a href="#notifications" data-i18n="s5.t">Pop-ups, sound and snooze</a></li>
+          <li><a href="#filters" data-i18n="s6.t">Filters and overrides</a></li>
+          <li><a href="#upcoming" data-i18n="s7.t">Upcoming problems</a></li>
+          <li><a href="#claude" data-i18n="s8.t">Ask Claude</a></li>
+          <li><a href="#license" data-i18n="s9.t">License</a></li>
+          <li><a href="#settings" data-i18n="s10.t">Settings and more</a></li>
+          <li><a href="#faq" data-i18n="faq.t">Questions and answers</a></li>
+        </ol>
+      </nav>
+
+      <div class="doc">
+
+        <section class="card" id="start">
+          <div class="step-head"><span class="num">1</span><h2 data-i18n="s1.h">Install and first start</h2></div>
+          <p data-i18n="t1">Harborlight works on Windows 10 and 11, with Zabbix 7.0 or newer. Install it from the Microsoft Store. Updates also come through the Store.</p>
+          <p><a href="https://apps.microsoft.com/detail/9N11666V11QB?hl=en-US" class="ext" data-i18n="t2">Harborlight in the Microsoft Store</a></p>
+          <p data-i18n="t3">At the first start you accept the terms of use. After that, Harborlight asks for the connection with your Zabbix server.</p>
+          <p class="note" data-i18n="t4">What you need: the address of Zabbix, and an API token or a username and password. Read permission on the host groups you want to see is enough.</p>
+        </section>
+
+        <section class="card" id="connect">
+          <div class="step-head"><span class="num">2</span><h2 data-i18n="s2.h">Connect to Zabbix</h2></div>
+          <ol>
+            <li data-i18n="t5">API URL: fill in the address of your Zabbix, for example https://zabbix.example.com. Harborlight adds api_jsonrpc.php itself.</li>
+            <li data-i18n="t6">Sign in with: choose API token, or Username and password.</li>
+            <li data-i18n="t7">No token yet? The button Create an API token in Zabbix opens the right page in your browser. Create a token there and paste it into Harborlight.</li>
+            <li data-i18n="t8">Click Test connection, then Save and connect.</li>
+          </ol>
+          <p class="why" data-i18n="t9">The token or password is stored encrypted, and only your own Windows account can read it. An account with multi-factor authentication needs an API token: Zabbix does not allow such accounts to sign in to an app with a password.</p>
+          <h3 data-i18n="t10">Rights in Zabbix</h3>
+          <p data-i18n="t11">The user needs two things: read permission on the host groups, and a user role with access to the API. In a new Zabbix 8.0 installation, API access is off by default. A Zabbix administrator turns it on under Users › User roles › Access to API.</p>
+          <p data-i18n="t12">Want to give only what Harborlight uses? Make a separate role with an allow list of these API methods:</p>
+          <p class="path" style="font-family:var(--mono);font-size:.92rem">hostgroup.get, host.get, problem.get, event.get, trigger.get, item.get, trend.get, history.get</p>
+          <p data-i18n="t13">Add event.acknowledge if you want to acknowledge problems from Harborlight.</p>
+          <h3 data-i18n="t14">Choose host groups</h3>
+          <p data-i18n="t15">Under Settings › Connection you turn off the host groups you do not want to see. Their problems are not fetched and they get no tab. New host groups in Zabbix are included automatically.</p>
+        </section>
+
+        <section class="card" id="panel">
+          <div class="step-head"><span class="num">3</span><h2 data-i18n="s3.h">The panel</h2></div>
+          <p data-i18n="t16">The panel shows all open problems and refreshes every 30 seconds. At the top you see how many there are, with a label per severity. Each host group with problems has its own tab, and the search box searches by hostname.</p>
+          <figure>
+            <a href="img/harborlight/help/panel-light.png"><img src="img/harborlight/help/panel-light.png" width="1104" height="872" loading="lazy" alt="The Harborlight panel with seven open problems, labels per severity and tabs per host group." data-i18n-alt="t17"></a>
+            <figcaption data-i18n="t18">The panel: counters at the top, tabs per host group, and the status of the connection at the bottom.</figcaption>
+          </figure>
+          <ul>
+            <li data-i18n="t19">Hosts in maintenance are grey with a wrench. They give no pop-up and no sound.</li>
+            <li data-i18n="t20">The cross on a problem dismisses it, only in your own Harborlight. Nothing changes in Zabbix. Use the link with the number of dismissed problems to show them again, and Restore to bring one back.</li>
+            <li data-i18n="t21">At the bottom you see whether Harborlight is connected and when it last updated.</li>
+          </ul>
+          <h3 data-i18n="t22">Resolved problems</h3>
+          <p data-i18n="t23">Turn on Show resolved problems in a separate tab under Settings › Behavior. You then get a Resolved tab with the start time, the duration and when each problem was resolved. You choose the last 24 hours, 3 days or 7 days.</p>
+        </section>
+
+        <section class="card" id="details">
+          <div class="step-head"><span class="num">4</span><h2 data-i18n="s4.h">Details and acknowledging</h2></div>
+          <p data-i18n="t24">Click a problem to open it. You see when it started, the description of the trigger, the latest values, the tags and the comments. Open in Zabbix takes you to the same problem in your browser.</p>
+          <figure>
+            <a href="img/harborlight/help/details.png"><img src="img/harborlight/help/details.png" width="1104" height="872" loading="lazy" alt="An opened problem on sql-01 with the start time, description, latest value, tags and the buttons Acknowledge and Open in Zabbix." data-i18n-alt="t25"></a>
+            <figcaption data-i18n="t26">An opened problem. The Acknowledge button only appears once you turn it on.</figcaption>
+          </figure>
+          <h3 data-i18n="t27">Acknowledge a problem</h3>
+          <ol>
+            <li data-i18n="t28">Go to Settings › Behavior and turn on Allow acknowledging problems in Zabbix. It is off by default.</li>
+            <li data-i18n="t29">Open a problem and click Acknowledge. Add a message if you like, for example: looking into it.</li>
+            <li data-i18n="t30">Confirm with Acknowledge in Zabbix.</li>
+          </ol>
+          <p class="note" data-i18n="t31">Careful: this is saved in Zabbix under your own Zabbix user, and everyone can see it. It is the only thing Harborlight can change in Zabbix.</p>
+        </section>
+
+        <section class="card" id="notifications">
+          <div class="step-head"><span class="num">5</span><h2 data-i18n="s5.h">Pop-ups, sound and snooze</h2></div>
+          <p data-i18n="t32">A new problem gives a pop-up at the bottom right of your screen, with a sound. Click it to open that problem. The pop-up closes by itself after 8 seconds, but stays as long as your mouse is on it.</p>
+          <figure class="narrow">
+            <a href="img/harborlight/popup.png"><img src="img/harborlight/popup.png" width="360" height="146" loading="lazy" alt="A pop-up for a new problem: Disaster on sql-01." data-i18n-alt="t33"></a>
+            <figcaption data-i18n="t34">A pop-up for a new problem.</figcaption>
+          </figure>
+          <ul>
+            <li data-i18n="t35">Problems that were already open when you start Harborlight give no pop-up. You see them in the panel.</li>
+            <li data-i18n="t36">More than three new problems at once? Then you get one summary.</li>
+            <li data-i18n="t37">You change the duration, the sound and the volume under Settings › Behavior.</li>
+          </ul>
+          <h3 data-i18n="t38">Snooze</h3>
+          <p data-i18n="t39">Click Snooze at the top right to pause pop-ups and sound for an hour. The arrow next to it offers other durations: from 15 minutes to 4 hours, Until tomorrow 08:00, Until I turn it off, or your own number of minutes. The panel keeps updating, and the snooze also lasts after a restart. Resume notifications ends it earlier.</p>
+          <h3 data-i18n="t40">Connection lost</h3>
+          <p data-i18n="t41">If Harborlight cannot reach Zabbix several times in a row, you get a message, even during a snooze. Without a connection you would otherwise miss new problems without knowing it. When the connection is back, you get a message too.</p>
+        </section>
+
+        <section class="card" id="filters">
+          <div class="step-head"><span class="num">6</span><h2 data-i18n="s6.h">Filters and overrides</h2></div>
+          <p data-i18n="t42">Filters and overrides decide which problems give a pop-up and a sound. All problems stay visible in the panel.</p>
+          <ul>
+            <li data-i18n="t43">Settings › Filters: the minimum severity for notifications. Choose High, for example, and you only get pop-ups for High and Disaster.</li>
+            <li data-i18n="t44">Settings › Overrides: exceptions per host or per host group. Always notify, notify from a certain severity, or ignore. You also choose whether there is a sound.</li>
+          </ul>
+          <p class="why" data-i18n="t45">An override for a host goes before one for a host group, and that goes before the general filter. If a problem is in several host groups with an override, the most permissive rule applies.</p>
+        </section>
+
+        <section class="card" id="upcoming">
+          <div class="step-head"><span class="num">7</span><h2 data-i18n="s7.h">Upcoming problems</h2></div>
+          <p data-i18n="t46">With a license, the Upcoming tab shows which triggers are expected to fire within 7 days, such as a disk that is slowly filling up. Harborlight calculates this from the trend of the past 7 days and updates it every 15 minutes. You do not have to set up anything in Zabbix.</p>
+          <figure>
+            <a href="img/harborlight/help/upcoming.png"><img src="img/harborlight/help/upcoming.png" width="1104" height="872" loading="lazy" alt="The Upcoming tab: a chart of the data volume of sql-01 with the measurements, the trend line and the trigger threshold." data-i18n-alt="t47"></a>
+            <figcaption data-i18n="t48">Open an expected problem for the chart: the measurements, the trend and the threshold.</figcaption>
+          </figure>
+          <p data-i18n="t49">It works for triggers that compare one numeric value with a fixed threshold. There must be at least 12 hours of measurements and a clear trend. If the values jump around too much, Harborlight makes no prediction.</p>
+          <p class="note" data-i18n="t50">It is a prediction, not a certainty. Harborlight does not foresee a sudden peak or a cleanup.</p>
+        </section>
+
+        <section class="card" id="claude">
+          <div class="step-head"><span class="num">8</span><h2 data-i18n="s8.h">Ask Claude</h2></div>
+          <p data-i18n="t51">With a license you can ask Claude by Anthropic about your monitoring in Claude Desktop, for example: "Which problems are open in Zabbix?" You use your own Claude account. You do not need an API key.</p>
+          <ol>
+            <li data-i18n="t52">Install Claude Desktop and start it once.</li>
+            <li data-i18n="t53">In Harborlight, go to Settings › AI and click Connect to Claude Desktop.</li>
+            <li data-i18n="t54">Quit Claude Desktop completely, also from the system tray, and start it again.</li>
+            <li data-i18n="t55">Ask your question in Claude Desktop.</li>
+          </ol>
+          <p class="why" data-i18n="t56">Claude can only read and cannot change anything in Zabbix. The data it looks up, such as problem names, host names, values, tags and comments, goes to Anthropic under your own Claude account. It does not go to us. With Disconnect you stop it at any time.</p>
+          <p><a href="harborlight-privacy.html" class="ext" data-i18n="t57">Read the privacy statement</a></p>
+        </section>
+
+        <section class="card" id="license">
+          <div class="step-head"><span class="num">9</span><h2 data-i18n="s9.h">License</h2></div>
+          <p data-i18n="t58">Harborlight is free for up to 25 hosts, counted within the host groups you have turned on. With more hosts, the free version shows the problems of the first 25 by name. A message in the panel tells you so.</p>
+          <p data-i18n="t59">A license removes that limit, and adds upcoming problems and the connection with Claude Desktop. You can try it free for 30 days: ask us for a trial key.</p>
+          <ol>
+            <li data-i18n="t60">Send us a message with your organisation and the number of users.</li>
+            <li data-i18n="t61">You receive a license key that starts with HL1.</li>
+            <li data-i18n="t62">Go to Settings › License, paste the whole key and click Activate. Do this on every computer that uses Harborlight.</li>
+          </ol>
+          <p><a href="index.html?topic=Harborlight#contact" class="ext" data-i18n="t63">Request a license or trial key</a></p>
+          <p data-i18n="t64">Harborlight checks the key on your own computer, without contacting us. It also works in a network without internet. In the last 30 days Harborlight warns you that the license is ending. After the end date it works as the free version again.</p>
+        </section>
+
+        <section class="card" id="settings">
+          <div class="step-head"><span class="num">10</span><h2 data-i18n="s10.h">Settings and more</h2></div>
+          <p data-i18n="t65">Open the settings with the gear at the top right.</p>
+          <ul>
+            <li data-i18n="t66">Connection: the Zabbix server, how you sign in, and the host groups.</li>
+            <li data-i18n="t67">Filters and Overrides: which problems give a notification.</li>
+            <li data-i18n="t68">Behavior: pop-ups, sound, starting with Windows, acknowledging, resolved problems, language, theme and the default snooze duration.</li>
+            <li data-i18n="t69">Storage: take your settings to another computer.</li>
+            <li data-i18n="t70">License, AI, and Updates (the version and the privacy statement).</li>
+          </ul>
+          <figure>
+            <a href="img/harborlight/settings-behavior.png"><img src="img/harborlight/settings-behavior.png" width="1104" height="872" loading="lazy" alt="Settings, Behavior: pop-up duration, sound and volume, starting with Windows, acknowledging, language, theme and snooze duration." data-i18n-alt="t71"></a>
+            <figcaption data-i18n="t72">The Behavior settings. Newer versions have a few more options than this picture shows.</figcaption>
+          </figure>
+          <h3 data-i18n="t73">The system tray</h3>
+          <p data-i18n="t74">The close button hides the window. Harborlight keeps running next to the clock and keeps notifying you. The icon shows the number of open problems. To really quit, right-click the icon and choose Quit Harborlight.</p>
+          <h3 data-i18n="t75">To another computer</h3>
+          <p data-i18n="t76">Under Settings › Storage you choose Export settings, and on the other computer Import settings. The API token, the password and the license key are not in the file: you enter those again.</p>
+        </section>
+
+        <section class="card" id="faq">
+          <h2 data-i18n="faq.h">Questions and answers</h2>
+          <div class="faq">
+            <details><summary data-i18n="q1">Is Harborlight free?</summary><p data-i18n="a1">Yes, for up to 25 hosts and without a time limit. For more hosts, upcoming problems and Claude Desktop you need a license.</p></details>
+            <details><summary data-i18n="q2">Which versions of Zabbix work?</summary><p data-i18n="a2">Zabbix 7.0 and newer. We tested it with 7.0 and 8.0.</p></details>
+            <details><summary data-i18n="q3">Do I have to install or change something on the Zabbix server?</summary><p data-i18n="a3">You do not install anything. The user you sign in with does need access to the API and read permission on the host groups.</p></details>
+            <details><summary data-i18n="q4">Zabbix says this user may not use the API.</summary><p data-i18n="a4">Ask a Zabbix administrator to turn on API access for the role of this user: Users › User roles › Access to API. In a new Zabbix 8.0 installation it is off by default.</p></details>
+            <details><summary data-i18n="q5">Signing in with my password does not work.</summary><p data-i18n="a5">Check the username and password. After several failed attempts, Zabbix can block an account for a while. If your account uses multi-factor authentication, sign in with an API token.</p></details>
+            <details><summary data-i18n="q6">Harborlight cannot reach Zabbix.</summary><p data-i18n="a6">Open the same address in your browser on this computer. If that does not work either, check your network or VPN. If it does work, check that the address in Settings › Connection is exactly the same, including the part after the slash, such as /zabbix.</p></details>
+            <details><summary data-i18n="q7">I see a problem in the panel, but got no pop-up. Why?</summary><p data-i18n="a7">Check these points: a snooze is on, the severity is below your filter, an override ignores the host or host group, the host is in maintenance, or the problem was already open when Harborlight started.</p></details>
+            <details><summary data-i18n="q8">I am missing problems that I do see in Zabbix.</summary><p data-i18n="a8">Check whether the host group is turned on under Settings › Connection, and whether your Zabbix user has read permission on it. With more than 25 hosts and no license you only see the first 25 by name. You may also have dismissed the problem.</p></details>
+            <details><summary data-i18n="q9">Does dismissing also change something in Zabbix?</summary><p data-i18n="a9">No. You only hide the problem in your own Harborlight. If it is resolved and comes back later, you see it again as a new problem. To let colleagues know you are on it, use Acknowledge.</p></details>
+            <details><summary data-i18n="q10">I do not see an Acknowledge button.</summary><p data-i18n="a10">Turn on Allow acknowledging problems in Zabbix under Settings › Behavior. If Zabbix refuses, the role of your user must allow acknowledging, adding comments and the API method event.acknowledge.</p></details>
+            <details><summary data-i18n="q11">Upcoming stays empty. Is something wrong?</summary><p data-i18n="a11">Not necessarily: it can simply mean that nothing is expected within 7 days. Harborlight also needs at least 12 hours of measurements, a clear trend, and a trigger with one fixed threshold.</p></details>
+            <details><summary data-i18n="q12">Does Harborlight send data to BedrockDock?</summary><p data-i18n="a12">No. Harborlight connects directly to your own Zabbix server. No account with us, no telemetry.</p></details>
+            <details><summary data-i18n="q13">I closed the window, but Harborlight is still running.</summary><p data-i18n="a13">That is on purpose, so you keep getting notifications. To quit, right-click the icon in the system tray and choose Quit Harborlight.</p></details>
+            <details><summary data-i18n="q14">Harborlight does not start with Windows.</summary><p data-i18n="a14">Turn on Start automatically with Windows under Settings › Behavior. If Windows blocks it, turn Harborlight on in the Windows settings under Apps › Startup.</p></details>
+            <details><summary data-i18n="q15">Claude Desktop does not know Harborlight.</summary><p data-i18n="a15">Quit Claude Desktop completely, also from the system tray, and start it again. If Harborlight says that Claude Desktop has no settings file yet, open Settings › Developer › Edit Config in Claude Desktop once and connect again. You also need a valid license.</p></details>
+            <details><summary data-i18n="q16">How do I change the language?</summary><p data-i18n="a16">Settings › Behavior › Language, then Restart now. You can choose English, Dutch, German or French. Without a choice, Harborlight uses the language of Windows.</p></details>
+            <details><summary data-i18n="q17">Is there a version for Mac or Linux?</summary><p data-i18n="a17">Not yet. Harborlight is for Windows now; Mac and Linux come later.</p></details>
+          </div>
+        </section>
+
+        <section class="card" id="contact">
+          <h2 data-i18n="ct.h">Still stuck?</h2>
+          <p data-i18n="ct.p">Send an email. Tell us what you did, what you expected and what happened instead. Mention the version of Harborlight (Settings › Updates) and your Zabbix version.</p>
+          <p><a class="ext" href="mailto:support@bedrockdock.com">support@bedrockdock.com</a></p>
+          <p class="why" data-i18n="ct.disc">Harborlight is an independent product by BedrockDock and is not affiliated with Zabbix LLC. Zabbix is a trademark of Zabbix LLC.</p>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-about">
+        <a class="brand" href="index.html" aria-label="BedrockDock, home"><svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><rect y="80" width="120" height="36" rx="6" fill="#6B7983"/><rect x="12" y="42" width="96" height="34" rx="6" fill="#9FACB4"/><rect x="28" y="4" width="64" height="34" rx="6" fill="#F0620F"/></svg><span><b>Bedrock</b><i>Dock</i></span></a>
+        <p>Our own apps and tools, built on solid ground.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="harborlight.html">Harborlight</a></li>
+          <li><a href="bridgeview.html">Bridgeview</a></li>
+          <li><a href="https://huislast.nl/">HuisLast</a></li>
+          <li><a href="https://www.sowly.eu">Sowly</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="support.html">All support</a></li>
+          <li><a href="harborlight-help.html">Harborlight manual</a></li>
+          <li><a href="bridgeview-help.html">Bridgeview manual</a></li>
+          <li><a href="bridgeview-1password.html">1Password guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>BedrockDock</h2>
+        <ul>
+          <li><a href="index.html#aanpak">Approach</a></li>
+          <li><a href="index.html#contact">Send a message</a></li>
+          <li><a href="bridgeview-privacy.html">Bridgeview privacy</a></li>
+          <li><a href="harborlight-privacy.html">Harborlight privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-end">© 2026 BedrockDock</p>
+  </div>
+</footer>
+<!-- /FOOTER -->
+
+<script>
+(function () {
+  // Engels staat in de HTML zelf; hier alleen de Nederlandse vertaling.
+  var NL = {
+    'title': 'Handleiding en veelgestelde vragen over Harborlight | BedrockDock',
+    'desc': 'Zo werkt Harborlight: verbinden met Zabbix, het paneel, meldingen en snooze, filters, verwachte problemen, Claude Desktop, de licentie en de instellingen. Met antwoorden op veelgestelde vragen.',
+    't1': 'Harborlight werkt op Windows 10 en 11, met Zabbix 7.0 of nieuwer. Installeer het uit de Microsoft Store. Updates komen ook via de Store.',
+    't2': 'Harborlight in de Microsoft Store',
+    't3': 'Bij de eerste start ga je akkoord met de gebruiksvoorwaarden. Daarna vraagt Harborlight om de verbinding met je Zabbix-server.',
+    't4': 'Dit heb je nodig: het adres van Zabbix, en een API-token of een gebruikersnaam en wachtwoord. Leesrechten op de hostgroepen die je wilt zien zijn genoeg.',
+    't5': 'API-URL: vul het adres van je Zabbix in, bijvoorbeeld https://zabbix.example.com. Harborlight vult api_jsonrpc.php zelf aan.',
+    't6': 'Aanmelden met: kies API-token, of Gebruikersnaam en wachtwoord.',
+    't7': 'Nog geen token? De knop API-token maken in Zabbix opent de juiste pagina in je browser. Maak daar een token en plak het in Harborlight.',
+    't8': 'Klik op Verbinding testen en daarna op Opslaan en verbinden.',
+    't9': 'Het token of wachtwoord wordt versleuteld opgeslagen, en alleen je eigen Windows-account kan het lezen. Een account met tweestapsverificatie heeft een API-token nodig: Zabbix staat niet toe dat zo\'n account zich met een wachtwoord bij een app aanmeldt.',
+    't10': 'Rechten in Zabbix',
+    't11': 'De gebruiker heeft twee dingen nodig: leesrechten op de hostgroepen, en een gebruikersrol met toegang tot de API. In een nieuwe installatie van Zabbix 8.0 staat API-toegang standaard uit. Een Zabbix-beheerder zet die aan onder Users › User roles › Access to API.',
+    't12': 'Wil je alleen geven wat Harborlight gebruikt? Maak dan een aparte rol met een allow list van deze API-methoden:',
+    't13': 'Voeg event.acknowledge toe als je problemen vanuit Harborlight wilt bevestigen.',
+    't14': 'Hostgroepen kiezen',
+    't15': 'Onder Instellingen › Verbinding zet je hostgroepen uit die je niet wilt zien. De problemen daaruit worden niet opgehaald en ze krijgen geen tab. Nieuwe hostgroepen in Zabbix doen automatisch mee.',
+    't16': 'Het paneel toont alle open problemen en ververst elke 30 seconden. Bovenin zie je hoeveel het er zijn, met een label per severity. Elke hostgroep met problemen heeft een eigen tab, en met het zoekveld zoek je op hostnaam.',
+    't17': 'Het paneel van Harborlight met zeven open problemen, labels per severity en tabs per hostgroep.',
+    't18': 'Het paneel: tellers bovenin, tabs per hostgroep en onderin de status van de verbinding.',
+    't19': 'Hosts in onderhoud zijn grijs met een moersleutel. Ze geven geen pop-up en geen geluid.',
+    't20': 'Het kruisje bij een probleem klikt het weg, alleen in je eigen Harborlight. In Zabbix verandert er niets. Via de link met het aantal weggeklikte problemen toon je ze weer, en met Terugzetten haal je er een terug.',
+    't21': 'Onderin zie je of Harborlight verbonden is en wanneer het voor het laatst is bijgewerkt.',
+    't22': 'Opgeloste problemen',
+    't23': 'Zet onder Instellingen › Gedrag de optie Opgeloste problemen tonen in een eigen tabblad aan. Je krijgt dan een tabblad Opgelost met de starttijd, de duur en het moment waarop elk probleem is opgelost. Je kiest de afgelopen 24 uur, 3 dagen of 7 dagen.',
+    't24': 'Klik op een probleem om het te openen. Je ziet wanneer het begon, de omschrijving van de trigger, de laatste waarden, de tags en de opmerkingen. Openen in Zabbix brengt je naar hetzelfde probleem in je browser.',
+    't25': 'Een geopend probleem op sql-01 met starttijd, omschrijving, laatste waarde, tags en de knoppen Acknowledge en Open in Zabbix.',
+    't26': 'Een geopend probleem. De knop Bevestigen (Acknowledge) verschijnt pas als je dat aanzet.',
+    't27': 'Een probleem bevestigen',
+    't28': 'Ga naar Instellingen › Gedrag en zet Bevestigen van problemen in Zabbix toestaan aan. Standaard staat dit uit.',
+    't29': 'Open een probleem en klik op Bevestigen. Voeg eventueel een bericht toe, bijvoorbeeld: ik kijk ernaar.',
+    't30': 'Rond af met Bevestigen in Zabbix.',
+    't31': 'Let op: dit wordt in Zabbix opgeslagen onder je eigen Zabbix-gebruiker en is voor iedereen zichtbaar. Het is het enige wat Harborlight in Zabbix kan veranderen.',
+    't32': 'Een nieuw probleem geeft een pop-up rechtsonder op je scherm, met een geluid. Klik erop om dat probleem te openen. De pop-up sluit vanzelf na 8 seconden, maar blijft staan zolang je muis erop staat.',
+    't33': 'Een pop-up bij een nieuw probleem: Disaster op sql-01.',
+    't34': 'Een pop-up bij een nieuw probleem.',
+    't35': 'Problemen die al openstonden toen je Harborlight startte, geven geen pop-up. Je ziet ze in het paneel.',
+    't36': 'Meer dan drie nieuwe problemen tegelijk? Dan krijg je één samenvatting.',
+    't37': 'De duur, het geluid en het volume pas je aan onder Instellingen › Gedrag.',
+    't38': 'Snooze',
+    't39': 'Klik rechtsboven op Snooze om pop-ups en geluid een uur te pauzeren. Het pijltje ernaast biedt andere duren: van 15 minuten tot 4 uur, Tot morgen 08:00, Tot ik het uitzet, of een eigen aantal minuten. Het paneel blijft bijwerken, en de snooze geldt ook na een herstart. Met Meldingen hervatten stop je eerder.',
+    't40': 'Verbinding verbroken',
+    't41': 'Kan Harborlight Zabbix een paar keer achter elkaar niet bereiken, dan krijg je een melding, ook tijdens een snooze. Zonder verbinding zou je anders nieuwe problemen missen zonder het te weten. Is de verbinding terug, dan hoor je dat ook.',
+    't42': 'Filters en uitzonderingen bepalen welke problemen een pop-up en geluid geven. In het paneel blijven alle problemen zichtbaar.',
+    't43': 'Instellingen › Filters: de minimale severity voor meldingen. Kies bijvoorbeeld Hoog, en je krijgt alleen pop-ups bij Hoog en Ramp.',
+    't44': 'Instellingen › Uitzonderingen: afwijkende regels per host of per hostgroep. Altijd melden, melden vanaf een bepaalde severity, of negeren. Je kiest ook of er geluid bij hoort.',
+    't45': 'Een uitzondering per host gaat voor een uitzondering per hostgroep, en die gaat voor het algemene filter. Valt een probleem in meerdere hostgroepen met een uitzondering, dan telt de ruimste regel.',
+    't46': 'Met een licentie toont het tabblad Verwacht welke triggers naar verwachting binnen 7 dagen afgaan, zoals een schijf die langzaam volloopt. Harborlight berekent dit uit de trend van de afgelopen 7 dagen en werkt het elk kwartier bij. In Zabbix hoef je niets in te stellen.',
+    't47': 'Het tabblad Verwacht (Upcoming): een grafiek van het datavolume van sql-01 met de metingen, de trendlijn en de triggergrens.',
+    't48': 'Open een verwacht probleem voor de grafiek: de metingen, de trend en de grens.',
+    't49': 'Het werkt bij triggers die één getal met een vaste grens vergelijken. Er moeten minstens 12 uur aan metingen zijn en een duidelijke trend. Springen de waarden te veel heen en weer, dan doet Harborlight geen voorspelling.',
+    't50': 'Het is een voorspelling, geen zekerheid. Een plotselinge piek of een opruimactie ziet Harborlight niet aankomen.',
+    't51': 'Met een licentie stel je Claude van Anthropic in Claude Desktop vragen over je monitoring, bijvoorbeeld: "Welke problemen staan er open in Zabbix?" Je gebruikt je eigen Claude-account. Een API-sleutel is niet nodig.',
+    't52': 'Installeer Claude Desktop en start het één keer.',
+    't53': 'Ga in Harborlight naar Instellingen › AI en klik op Koppelen aan Claude Desktop.',
+    't54': 'Sluit Claude Desktop helemaal af, ook in het systeemvak, en start het opnieuw.',
+    't55': 'Stel je vraag in Claude Desktop.',
+    't56': 'Claude kan alleen lezen en verandert niets in Zabbix. De gegevens die het opzoekt, zoals probleemnamen, hostnamen, waarden, tags en opmerkingen, gaan naar Anthropic onder je eigen Claude-account. Ze gaan niet naar ons. Met Ontkoppelen stop je het op elk moment.',
+    't57': 'Lees de privacyverklaring',
+    't58': 'Harborlight is gratis tot 25 hosts, geteld binnen de hostgroepen die je aan hebt staan. Heb je er meer, dan toont de gratis versie de problemen van de eerste 25 op naam. Een melding in het paneel vertelt je dat.',
+    't59': 'Een licentie heft die grens op, en voegt verwachte problemen en de koppeling met Claude Desktop toe. Je kunt het 30 dagen gratis proberen: vraag ons om een proefsleutel.',
+    't60': 'Stuur ons een bericht met je organisatie en het aantal gebruikers.',
+    't61': 'Je krijgt een licentiesleutel die begint met HL1.',
+    't62': 'Ga naar Instellingen › Licentie, plak de hele sleutel en klik op Activeren. Doe dit op elke computer waarop je Harborlight gebruikt.',
+    't63': 'Vraag een licentie of proefsleutel aan',
+    't64': 'Harborlight controleert de sleutel op je eigen computer, zonder contact met ons. Het werkt dus ook in een netwerk zonder internet. In de laatste 30 dagen waarschuwt Harborlight dat de licentie afloopt. Na de einddatum werkt het weer als de gratis versie.',
+    't65': 'Open de instellingen met het tandwiel rechtsboven.',
+    't66': 'Verbinding: de Zabbix-server, hoe je je aanmeldt, en de hostgroepen.',
+    't67': 'Filters en Uitzonderingen: welke problemen een melding geven.',
+    't68': 'Gedrag: pop-ups, geluid, starten met Windows, bevestigen, opgeloste problemen, taal, thema en de standaardduur van snooze.',
+    't69': 'Opslag: je instellingen meenemen naar een andere computer.',
+    't70': 'Licentie, AI, en Updates (de versie en de privacyverklaring).',
+    't71': 'Instellingen, Gedrag (Behavior): duur van de pop-up, geluid en volume, starten met Windows, bevestigen, taal, thema en snooze-duur.',
+    't72': 'De instellingen onder Gedrag. Nieuwere versies hebben een paar opties meer dan op deze afbeelding.',
+    't73': 'Het systeemvak',
+    't74': 'Het kruisje verbergt het venster. Harborlight blijft naast de klok draaien en blijft je meldingen geven. Het icoon toont het aantal open problemen. Echt afsluiten doe je door met rechts op het icoon te klikken en Harborlight afsluiten te kiezen.',
+    't75': 'Naar een andere computer',
+    't76': 'Onder Instellingen › Opslag kies je Instellingen exporteren, en op de andere computer Instellingen importeren. Het API-token, het wachtwoord en de licentiesleutel zitten niet in het bestand: die vul je daar opnieuw in.',
+    's1.t': 'Installeren en eerste start',
+    's1.h': 'Installeren en eerste start',
+    's2.t': 'Verbinden met Zabbix',
+    's2.h': 'Verbinden met Zabbix',
+    's3.t': 'Het paneel',
+    's3.h': 'Het paneel',
+    's4.t': 'Details en bevestigen',
+    's4.h': 'Details en bevestigen',
+    's5.t': 'Pop-ups, geluid en snooze',
+    's5.h': 'Pop-ups, geluid en snooze',
+    's6.t': 'Filters en uitzonderingen',
+    's6.h': 'Filters en uitzonderingen',
+    's7.t': 'Verwachte problemen',
+    's7.h': 'Verwachte problemen',
+    's8.t': 'Vragen aan Claude',
+    's8.h': 'Vragen aan Claude',
+    's9.t': 'Licentie',
+    's9.h': 'Licentie',
+    's10.t': 'Instellingen en meer',
+    's10.h': 'Instellingen en meer',
+    'faq.t': 'Vragen en antwoorden',
+    'q1': 'Is Harborlight gratis?',
+    'a1': 'Ja, tot 25 hosts en zonder tijdslimiet. Voor meer hosts, verwachte problemen en Claude Desktop heb je een licentie nodig.',
+    'q2': 'Welke versies van Zabbix werken?',
+    'a2': 'Zabbix 7.0 en nieuwer. We hebben het getest met 7.0 en 8.0.',
+    'q3': 'Moet ik iets installeren of aanpassen op de Zabbix-server?',
+    'a3': 'Installeren hoeft niet. De gebruiker waarmee je je aanmeldt, heeft wel toegang tot de API en leesrechten op de hostgroepen nodig.',
+    'q4': 'Zabbix meldt dat deze gebruiker de API niet mag gebruiken.',
+    'a4': 'Vraag een Zabbix-beheerder om API-toegang aan te zetten voor de rol van deze gebruiker: Users › User roles › Access to API. In een nieuwe installatie van Zabbix 8.0 staat die standaard uit.',
+    'q5': 'Aanmelden met mijn wachtwoord lukt niet.',
+    'a5': 'Controleer de gebruikersnaam en het wachtwoord. Na een paar mislukte pogingen kan Zabbix een account tijdelijk blokkeren. Gebruikt je account tweestapsverificatie, meld je dan aan met een API-token.',
+    'q6': 'Harborlight kan Zabbix niet bereiken.',
+    'a6': 'Open hetzelfde adres in je browser op deze computer. Werkt dat ook niet, controleer dan je netwerk of VPN. Werkt het wel, kijk dan of het adres onder Instellingen › Verbinding precies hetzelfde is, ook het deel achter de schuine streep, zoals /zabbix.',
+    'q7': 'Ik zie een probleem in het paneel, maar kreeg geen pop-up. Hoe kan dat?',
+    'a7': 'Loop deze punten na: er staat een snooze aan, de severity ligt onder je filter, een uitzondering negeert de host of hostgroep, de host is in onderhoud, of het probleem stond al open toen Harborlight startte.',
+    'q8': 'Ik mis problemen die ik wel in Zabbix zie.',
+    'a8': 'Kijk of de hostgroep aan staat onder Instellingen › Verbinding, en of je Zabbix-gebruiker er leesrechten op heeft. Met meer dan 25 hosts en zonder licentie zie je alleen de eerste 25 op naam. Misschien heb je het probleem ook weggeklikt.',
+    'q9': 'Verandert wegklikken ook iets in Zabbix?',
+    'a9': 'Nee. Je verbergt het probleem alleen in je eigen Harborlight. Wordt het opgelost en komt het later terug, dan zie je het weer als nieuw probleem. Wil je collega\'s laten weten dat je ermee bezig bent, gebruik dan Bevestigen.',
+    'q10': 'Ik zie geen knop Bevestigen.',
+    'a10': 'Zet onder Instellingen › Gedrag Bevestigen van problemen in Zabbix toestaan aan. Weigert Zabbix, dan moet de rol van je gebruiker bevestigen, opmerkingen toevoegen en de API-methode event.acknowledge toestaan.',
+    'q11': 'Verwacht blijft leeg. Gaat er iets mis?',
+    'a11': 'Niet per se: het kan gewoon betekenen dat er binnen 7 dagen niets verwacht wordt. Harborlight heeft ook minstens 12 uur aan metingen nodig, een duidelijke trend, en een trigger met één vaste grens.',
+    'q12': 'Stuurt Harborlight gegevens naar BedrockDock?',
+    'a12': 'Nee. Harborlight verbindt rechtstreeks met je eigen Zabbix-server. Geen account bij ons, geen telemetrie.',
+    'q13': 'Ik heb het venster gesloten, maar Harborlight draait nog.',
+    'a13': 'Dat is de bedoeling, zodat je meldingen blijft krijgen. Afsluiten doe je met de rechtermuisknop op het icoon in het systeemvak: kies Harborlight afsluiten.',
+    'q14': 'Harborlight start niet mee met Windows.',
+    'a14': 'Zet onder Instellingen › Gedrag Automatisch starten met Windows aan. Houdt Windows het tegen, zet Harborlight dan aan in de Windows-instellingen onder Apps › Opstarten.',
+    'q15': 'Claude Desktop kent Harborlight niet.',
+    'a15': 'Sluit Claude Desktop helemaal af, ook in het systeemvak, en start het opnieuw. Meldt Harborlight dat Claude Desktop nog geen instellingenbestand heeft, open dan in Claude Desktop één keer Settings › Developer › Edit Config en koppel opnieuw. Je hebt ook een geldige licentie nodig.',
+    'q16': 'Hoe verander ik de taal?',
+    'a16': 'Instellingen › Gedrag › Taal, en daarna Nu opnieuw starten. Je kiest uit Nederlands, Engels, Duits en Frans. Zonder keuze gebruikt Harborlight de taal van Windows.',
+    'q17': 'Is er een versie voor Mac of Linux?',
+    'a17': 'Nog niet. Harborlight is er nu voor Windows; Mac en Linux volgen later.',
+    'crumb': '← Support',
+    'eyebrow': 'Handleiding Harborlight',
+    'h1': 'Zo werkt Harborlight',
+    'lead': 'Harborlight toont de problemen uit je Zabbix in één paneel op je bureaublad, en laat het weten als er iets nieuws speelt. Deze handleiding legt alles stap voor stap uit. Onderaan vind je antwoorden op veelgestelde vragen.',
+    'toc.aria': 'Inhoud',
+    'toc.h': 'Inhoud',
+    'faq.h': 'Vragen en antwoorden',
+    'ct.h': 'Kom je er niet uit?',
+    'ct.p': 'Stuur een e-mail. Vertel wat je deed, wat je verwachtte en wat er in plaats daarvan gebeurde. Noem ook de versie van Harborlight (Instellingen › Updates) en je Zabbix-versie.',
+    'ct.disc': 'Harborlight is een onafhankelijk product van BedrockDock en is niet verbonden aan Zabbix LLC. Zabbix is een merk van Zabbix LLC.'
+  };
+
+  // Engelse teksten één keer uit de HTML bewaren, zodat terugschakelen werkt.
+  var EN = { 'title': document.title, 'desc': document.querySelector('meta[name="description"]').getAttribute('content') };
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { EN[el.getAttribute('data-i18n')] = el.textContent; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { EN[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { EN[el.getAttribute('data-i18n-alt')] = el.getAttribute('alt'); });
+
+  // Elke taal heeft een eigen URL. De knop gaat naar de andere versie.
+  var lang = document.documentElement.lang === 'nl' ? 'nl' : 'en';
+  var alt = document.querySelector('.lang').getAttribute('data-alt');
+  try { var saved = localStorage.getItem('bd-lang'); if ((saved === 'nl' || saved === 'en') && saved !== lang) { location.replace(alt + location.hash); return; } } catch (e) {}
+
+  function t(k) { return (lang === 'nl' && NL[k]) || EN[k]; }
+
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = t(el.getAttribute('data-i18n')); if (v) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-aria')); if (v) el.setAttribute('aria-label', v); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { var v = t(el.getAttribute('data-i18n-alt')); if (v) el.setAttribute('alt', v); });
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var to = b.getAttribute('data-lang');
+      try { localStorage.setItem('bd-lang', to); } catch (e) {}
+      if (to !== lang) location.href = alt + location.hash;
+    });
+  });
+
+  // Inhoudsopgave: het hoofdstuk dat in beeld is, oplichten.
+  var links = {};
+  document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === e.target.id); });
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6e8fa0dc9674dd8b993070d1430c759"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="js/site.js"></script>
+</body>
+</html>

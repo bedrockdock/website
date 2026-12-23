@@ -10,6 +10,7 @@ Bedrijfswebsite van BedrockDock: statische pagina's, tweetalig. Engels staat in 
 | `bridgeview-help.html` | Handleiding Bridgeview met veelgestelde vragen |
 | `bridgeview-1password.html` | Handleiding: aanmelden met 1Password in Bridgeview |
 | `bridgeview-privacy.html` | Privacyverklaring Bridgeview (de app linkt hiernaar) |
+| `harborlight-help.html` | Handleiding Harborlight met veelgestelde vragen |
 | `harborlight-privacy.html` | Privacyverklaring Harborlight |
 | `support.html` | Support: per app de handleidingen, en de contactadressen |
 
@@ -38,5 +39,6 @@ Gebruik de Live Server-extensie in VS Code. Een los geopend bestand werkt ook, m
 - `img/og-home.png` en `img/og-home-nl.png` zijn de afbeeldingen die je ziet als iemand de homepage deelt.
 - **Prijzen van Bridgeview** staan in `bridgeview.html` op drie plekken: het blok "Prijzen" (`id="pricing"`), de rekenhulp in het script onderaan (`BANDS`) en de JSON-LD bovenaan. Ze moeten gelijk blijven aan `tools/Bridgeview.LicenseAdmin/Pricing.cs` in de app-repo. Nu (18 dec 2026): € 32 per gebruiker per jaar, € 29 vanaf 6, € 26 vanaf 26, zonder btw; nooit meer dan een groter team; boven de 100 op aanvraag.
 - **Handleiding bijwerken** als Bridgeview iets nieuws krijgt of een knop een andere naam: `bridgeview-help.html`, en bij 1Password ook `bridgeview-1password.html`. Plekken voor nieuwe screenshots markeer je met `<!-- SCREENSHOT LATER: ... -->`.
+- **Handleiding van Harborlight** (`harborlight-help.html`): de knopnamen komen uit `Strings.resx` en `Strings.nl.resx` in de app-repo. De schermafbeeldingen in `img/harborlight/help/` zijn die van de productpagina, zonder Ask en "Explain with AI", want die zijn in de app nog verborgen.
 - Nieuwe pagina? Voeg hem toe aan `sitemap.xml` (met beide talen), aan `PAGES` in `tools/build-nl.js`, en zo nodig aan `support.html`.
 - Openstaande taken staan in `TODO.md`.

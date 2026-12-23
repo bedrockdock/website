@@ -149,12 +149,6 @@
 .principles h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 .principles p { color: var(--muted); }
 .gap { margin-top: clamp(48px, 6vw, 80px); }
-.editions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.editions article { background: var(--l2); border: 1px solid var(--line); border-radius: 16px; padding: clamp(24px, 3vw, 36px); }
-.editions .pro { border-color: var(--accent); }
-.editions h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
-.editions ul { margin: 18px 0 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 8px; }
-.editions li::marker { color: var(--accent-text); }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
@@ -165,7 +159,7 @@ form { display: grid; gap: 18px; }
 form .btn { justify-self: start; }
 
 @media (max-width: 900px) {
-  .hero .wrap, .pair, .feature, .editions, .contact, .principles { grid-template-columns: 1fr; }
+  .hero .wrap, .pair, .feature, .contact, .principles { grid-template-columns: 1fr; }
   .hero-art { max-width: 520px; width: 100%; margin-inline: auto; }
 }
 @media (max-width: 480px) {
@@ -393,28 +387,6 @@ form .btn { justify-self: start; }
         </li>
       </ul>
 
-      <div class="editions gap">
-        <article>
-          <h3 data-i18n="hux.e1h">Free check</h3>
-          <p class="sub" data-i18n="hux.e1sub">No account needed</p>
-          <ul>
-            <li data-i18n="hux.e1a">Your energy costs now and from 2027</li>
-            <li data-i18n="hux.e1b">Per measure: investment after subsidy, yearly saving and payback time</li>
-            <li data-i18n="hux.e1c">A payback chart over 15 years, and CO₂</li>
-            <li data-i18n="hux.e1d">A clear verdict per measure, also when it does not pay off</li>
-          </ul>
-        </article>
-        <article class="pro">
-          <h3 data-i18n="hux.e2h">Personal report</h3>
-          <p class="sub" data-i18n="hux.e2sub">€8.99, one-off</p>
-          <ul>
-            <li data-i18n="hux.e2a">Everything from the free check</li>
-            <li data-i18n="hux.e2b">All chosen measures worked out together, in a step-by-step plan</li>
-            <li data-i18n="hux.e2c">Subsidies with amounts, and a scenario for rising or falling gas prices</li>
-            <li data-i18n="hux.e2d">As a PDF in your mailbox, paid through iDEAL, no subscription</li>
-          </ul>
-        </article>
-      </div>
       <p class="disclaimer" data-i18n="hux.disc">HuisLast is an independent product by BedrockDock and is not affiliated with CBS, Milieu Centraal, PBL or RVO.</p>
     </div>
   </section>
@@ -497,8 +469,8 @@ form .btn { justify-self: start; }
         <h2>Support</h2>
         <ul>
           <li><a href="support.html">All support</a></li>
+          <li><a href="harborlight-help.html">Harborlight manual</a></li>
           <li><a href="bridgeview-help.html">Bridgeview manual</a></li>
-          <li><a href="bridgeview-help.html#faq">Questions and answers</a></li>
           <li><a href="bridgeview-1password.html">1Password guide</a></li>
         </ul>
       </div>
@@ -542,10 +514,6 @@ form .btn { justify-self: start; }
       'hux.c1h': 'Onafhankelijk', 'hux.c1p': 'HuisLast verkoopt geen installaties of energiecontracten, toont geen advertenties en geeft je gegevens niet door aan installateurs of offertesites. Het verdient alleen aan het persoonlijke rapport.',
       'hux.c2h': 'Gerekend in je browser', 'hux.c2p': 'De berekening draait in je eigen browser; wat je invult, komt niet bij ons. Alleen als je het rapport koopt, ontvangen we je keuzes en je e-mailadres. De site gebruikt geen cookies.',
       'hux.c3h': 'Alle bronnen op tafel', 'hux.c3p': 'Prijzen, subsidies, rendementen en levensduur komen uit openbare bronnen, en de site laat precies zien welke. Het gasverbruik volgt het gemeten verbruik, dus isolatie levert minder op dan in veel folders.',
-      'hux.e1h': 'Gratis check', 'hux.e1sub': 'Zonder account',
-      'hux.e1a': 'Je energiekosten nu en vanaf 2027', 'hux.e1b': 'Per maatregel: investering na subsidie, besparing per jaar en terugverdientijd', 'hux.e1c': 'Een terugverdiengrafiek over 15 jaar, en CO₂', 'hux.e1d': 'Een duidelijk oordeel per maatregel, ook als het niet loont',
-      'hux.e2h': 'Persoonlijk rapport', 'hux.e2sub': '€8,99, eenmalig',
-      'hux.e2a': 'Alles uit de gratis check', 'hux.e2b': 'Al je gekozen maatregelen samen doorgerekend, in een stappenplan', 'hux.e2c': 'Subsidies met bedragen, en een scenario voor een stijgende of dalende gasprijs', 'hux.e2d': 'Als pdf in je mailbox, betaald met iDEAL, geen abonnement',
       'hux.how': 'Zo rekenen we',
       'hux.disc': 'HuisLast is een onafhankelijk product van BedrockDock en is niet verbonden aan CBS, Milieu Centraal, PBL of RVO.',
       'wlho.c1': 'Warmtepomp, hybride of airco', 'wlho.c2': 'Isolatie', 'wlho.c3': 'Zonnepanelen en thuisbatterij', 'wlho.c4': 'Gasloos wonen',
@@ -601,10 +569,6 @@ form .btn { justify-self: start; }
       'hux.c1h': 'Independent', 'hux.c1p': 'HuisLast sells no installations or energy contracts, shows no ads and does not pass your details on to installers or quote sites. It earns money only with the personal report.',
       'hux.c2h': 'Calculated in your browser', 'hux.c2p': 'The calculation runs in your own browser; what you fill in does not reach us. Only when you buy the report do we receive your choices and email address. The site uses no cookies.',
       'hux.c3h': 'Every source on the table', 'hux.c3p': 'Prices, subsidies, efficiencies and lifetimes come from public sources, and the site shows exactly which. Gas use follows measured consumption, so insulation savings come out lower than in many brochures.',
-      'hux.e1h': 'Free check', 'hux.e1sub': 'No account needed',
-      'hux.e1a': 'Your energy costs now and from 2027', 'hux.e1b': 'Per measure: investment after subsidy, yearly saving and payback time', 'hux.e1c': 'A payback chart over 15 years, and CO₂', 'hux.e1d': 'A clear verdict per measure, also when it does not pay off',
-      'hux.e2h': 'Personal report', 'hux.e2sub': '€8.99, one-off',
-      'hux.e2a': 'Everything from the free check', 'hux.e2b': 'All chosen measures worked out together, in a step-by-step plan', 'hux.e2c': 'Subsidies with amounts, and a scenario for rising or falling gas prices', 'hux.e2d': 'As a PDF in your mailbox, paid through iDEAL, no subscription',
       'hux.how': 'How we calculate',
       'hux.disc': 'HuisLast is an independent product by BedrockDock and is not affiliated with CBS, Milieu Centraal, PBL or RVO.',
       'wlho.c1': 'Heat pump, hybrid or air conditioning', 'wlho.c2': 'Insulation', 'wlho.c3': 'Solar panels and home battery', 'wlho.c4': 'Going gas-free',
