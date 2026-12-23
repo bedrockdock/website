@@ -36,6 +36,11 @@
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "IT monitoring",
       "operatingSystem": "Windows",
+      "offers": [
+        { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "EUR", "description": "Free up to 25 hosts." },
+        { "@type": "Offer", "name": "Pro license", "priceCurrency": "EUR", "description": "Per user per year, excluding VAT: EUR 32 for 1 to 5 users, EUR 29 from 6 users, EUR 26 from 26 users.",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "26", "priceCurrency": "EUR", "unitText": "user per year", "valueAddedTaxIncluded": false } }
+      ],
       "downloadUrl": "https://apps.microsoft.com/detail/9N11666V11QB",
       "inLanguage": ["en", "nl", "de", "fr"],
       "image": "https://bedrockdock.com/img/harborlight/panel-dark.png",
@@ -483,7 +488,7 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
         </article>
         <article class="card pro">
           <h3>Pro</h3>
-          <p class="sub" data-i18n="e2.sub">With a license</p>
+          <p class="sub" data-i18n="e2.sub">From € 26 per user, per year</p>
           <ul>
             <li data-i18n="e2.a">Everything in Free, without the 25-host limit</li>
             <li data-i18n="e2.b">Upcoming: problems expected in the next 7 days</li>
@@ -494,6 +499,26 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
         </article>
       </div>
       <p class="note" data-i18n="ed.note">The 25 hosts count within the host groups you choose to show.</p>
+
+      <div class="pricing" id="pricing">
+        <div>
+          <h3 data-i18n="pr.h">Prices: the more users, the less each one costs</h3>
+          <p class="price-intro" data-i18n="pr.p">You pay per user, per year: € 32, from 6 users € 29, and from 26 users € 26 per user. Excluding VAT.</p>
+          <ol class="bands">
+            <li class="first"><span class="band-users" data-i18n="pr.b1">1 to 5 users</span><span class="band-price">€ 32</span><span class="band-unit" data-i18n="pr.unit">per user, per year</span></li>
+            <li><span class="band-users" data-i18n="pr.b2">6 to 25 users</span><span class="band-price">€ 29</span><span class="band-unit" data-i18n="pr.unit">per user, per year</span></li>
+            <li><span class="band-users" data-i18n="pr.b3">26 to 100 users</span><span class="band-price">€ 26</span><span class="band-unit" data-i18n="pr.unit">per user, per year</span></li>
+            <li><span class="band-users" data-i18n="pr.b4">More than 100 users</span><span class="band-price" data-i18n="pr.b4.p">Ask us</span><span class="band-unit" data-i18n="pr.b4.u">a price that fits</span></li>
+          </ol>
+        </div>
+        <div class="calc">
+          <label for="calc-users"><span data-i18n="pr.calc">What does it cost for your team?</span></label>
+          <input type="number" id="calc-users" min="1" max="1000" step="1" value="10" inputmode="numeric">
+          <p class="calc-total" id="calc-total" aria-live="polite">€ 290</p>
+          <p class="calc-how" id="calc-how">10 × € 29</p>
+          <p class="calc-note" data-i18n="pr.note">You never pay more than a larger team. Excluding VAT; a free trial for your team first is always possible.</p>
+        </div>
+      </div>
 
       <div class="card lic" id="license">
         <div class="lic-txt">
@@ -659,10 +684,13 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
     'ed.lead': 'De gratis versie is compleet voor kleine omgevingen. Pro is voor grotere netwerken en om vooruit te kijken.',
     'e1.h': 'Gratis', 'e1.sub': 'Tot 25 hosts',
     'e1.a': 'Meldingenpaneel met tabs per hostgroep', 'e1.b': 'Filters op severity en uitzonderingen per host en hostgroep', 'e1.c': 'Pop-up bij nieuwe problemen, geluid en een snooze-knop', 'e1.d': 'Details, Open in Zabbix en bevestigen, als je dat aanzet', 'e1.e': 'Licht en donker thema, vier talen',
-    'e2.sub': 'Met licentie',
+    'e2.sub': 'Vanaf € 26 per gebruiker, per jaar',
     'e2.a': 'Alles uit Gratis, zonder de grens van 25 hosts', 'e2.b': 'Upcoming: problemen die binnen 7 dagen verwacht worden', 'e2.d': 'Koppelen met Claude Desktop, op je eigen Claude-abonnement', 'e2.e': 'Later: aanmelden met Entra ID', 'e2.f': '30 dagen gratis uitproberen',
     'ed.note': 'De 25 hosts tellen binnen de hostgroepen die je kiest om te tonen.',
 
+    'pr.h': 'Prijzen: hoe meer gebruikers, hoe minder per gebruiker', 'pr.p': 'Je betaalt per gebruiker, per jaar: € 32, vanaf 6 gebruikers € 29, en vanaf 26 gebruikers € 26 per gebruiker. Exclusief btw.',
+    'pr.b1': '1 tot en met 5 gebruikers', 'pr.b2': '6 tot en met 25 gebruikers', 'pr.b3': '26 tot en met 100 gebruikers', 'pr.b4': 'Meer dan 100 gebruikers', 'pr.b4.p': 'Vraag het ons', 'pr.b4.u': 'een prijs die past', 'pr.unit': 'per gebruiker, per jaar',
+    'pr.calc': 'Wat kost het voor jouw team?', 'pr.note': 'Je betaalt nooit meer dan een groter team. Exclusief btw; eerst gratis proberen met je team kan altijd.',
     'lic.h': 'Licentie aanvragen',
     'lic.p': 'Stuur ons een bericht en je krijgt je licentiesleutel per e-mail. Nog niet zeker? Vraag dan een proefsleutel aan en gebruik 30 dagen alles uit Pro.',
     'lic.btn': 'Licentie aanvragen', 'lic.trial': '30 dagen gratis proberen',
@@ -722,5 +750,6 @@ figcaption { margin-top: 14px; font-family: var(--display); font-size: .9rem; co
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6e8fa0dc9674dd8b993070d1430c759"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="js/site.js"></script>
+<script src="js/prijzen.js"></script>
 </body>
 </html>
